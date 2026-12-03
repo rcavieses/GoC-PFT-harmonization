@@ -103,13 +103,34 @@ eof_pft:
   # Add log10 of the spectral mean as a predictor (per-spectrum
   # standardization removes brightness). Not in Xi et al. (2020).
   add_magnitude: false
-  compare_rf: true
-  # Random forest on the EOF scores (comparison only). max_samples bounds
-  # the bootstrap size so cross-validation stays tractable at 4 km.
+  # Models compared on the same splits:
+  #   glm = EOF + stepwise AIC (Xi et al. 2020); rf = random forest on EOF scores;
+  #   dnn = multi-output residual network on the full spectrum (src/goc_pft/dnn.py)
+  models: [glm, rf, dnn]
+  learning_curve_models: [glm, dnn]
+  # Random forest on the EOF scores. max_samples bounds the bootstrap size
+  # so cross-validation stays tractable at 4 km.
   rf:
     n_estimators: 50
     min_samples_leaf: 5
     max_samples: 0.2
+  dnn:
+    width: 128
+    n_blocks: 3
+    dropout: 0.1
+    loss: nll              # nll = mean + variance per PFT; mse = mean only
+    mse_warmup_epochs: 5   # fit means with MSE before switching to NLL
+    lr: 1.0e-3
+    weight_decay: 1.0e-4
+    batch_size: 2048
+    max_epochs: 200
+    patience: 10           # early stopping on a random validation split
+    val_fraction: 0.1
+    members: 5             # deep ensemble for the final model
+    cv_members: 1          # cheaper ensemble inside CV and learning curves
+    use_month: true
+    use_coords: false      # lat/lon can memorize places and hurt transfer
+    device: auto           # cuda if available
   learning_curve_fractions: [0.02, 0.05, 0.1, 0.25, 0.5, 1.0]
   learning_curve_repeats: 5
   n_bootstrap_eof: 20

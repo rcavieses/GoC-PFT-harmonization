@@ -13,6 +13,7 @@ dependencies:
   - joblib
   - pyyaml
   - matplotlib
+  - pytorch
   - copernicusmarine
   - earthaccess
   - pytest

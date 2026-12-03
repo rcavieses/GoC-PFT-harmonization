@@ -28,7 +28,13 @@ period when the merged product is built only from MODIS-Aqua and VIIRS
 to MODIS-Aqua and VIIRS reflectances, which continue unchanged through 2016.
 The model follows Xi et al. (2020): each Rrs spectrum is standardized, decomposed
 into EOFs, and log10(PFT) is regressed on the EOF scores with stepwise AIC
-selection. A random forest on the same scores is fitted for comparison.
+selection. Two alternatives are trained and validated on exactly the same splits:
+a random forest on the EOF scores, and a deep-learning model (`dnn`): a
+multi-output residual network that predicts all PFTs jointly from the full
+spectrum (shape and brightness, plus month), with a mean and variance per PFT
+(Gaussian likelihood) and a deep ensemble, so each pixel gets an uncertainty.
+In the uncertain period (2016 onward) the three models are compared with each
+other and with GlobColour, including forced-break tests at May 2016 and May 2018.
 
 **Track B — OLCI correction (Xi et al. 2025).**
 One random forest per PFT maps OLCI PFTs to merged-consistent values. With
@@ -41,7 +47,7 @@ same code harmonizes VIIRS with MODIS over their 2012–2021 overlap.
 |---|---|---|---|
 | 1. Pilot | train 2013, transfer test 2014 (MODIS-Aqua) | pipeline runs, model converges | ready to run |
 | 2. Full teacher period | train 2012-05 → 2015-04, test 2015-05 → 2016-04 | robust model, seasonal/interannual transfer | same script, `--train/--test` |
-| 3. Artifact period | apply to 2016 → 2021 (MODIS) and 2012 → 2025 (VIIRS) | PFTs where the Copernicus product breaks | to do |
+| 3. Artifact period | apply to 2016 → 2021 (MODIS) and 2012 → 2025 (VIIRS); compare glm / rf / dnn / GlobColour | PFTs where the Copernicus product breaks | `eof_03_predict_compare.py` |
 | 4. Sensor harmonization + homogeneity | VIIRS ↔ MODIS 2012–2021; Pettitt and forced breaks | continuous 2002–2025 series | Track B code in place |
 
 **Pilot is successful if** cross-validation and 2014 transfer skill are similar
@@ -73,6 +79,8 @@ conda activate goc-pft
 python scripts/01_download_cmems.py
 python scripts/eof_01_download_rrs.py --sensor modisa --start 2013-01 --end 2014-12
 python scripts/eof_02_train_validate.py                  # results/eof_modisa_2013-01_2013-12/
+python scripts/eof_01_download_rrs.py --sensor modisa --start 2015-01 --end 2018-12
+python scripts/eof_03_predict_compare.py --period 2015-01 2018-12   # models vs GlobColour across 2016
 
 # Full teacher period
 python scripts/eof_01_download_rrs.py --sensor modisa --start 2012-05 --end 2016-04
@@ -97,10 +105,11 @@ pytest
 
 ```
 config/config.yaml           settings
-scripts/eof_01, eof_02       Track A: download NASA Rrs; train + validate EOF-PFT
+scripts/eof_01–03            Track A: download NASA Rrs; train + validate; predict + compare across 2016
 scripts/01–04                CMEMS download; Track B train, apply, homogeneity
 src/goc_pft/eof.py           spectral standardization, EOF, stepwise AIC regression
-src/goc_pft/pilot.py         EOF-PFT model, CV, learning curve, EOF stability, transfer
+src/goc_pft/pilot.py         EOF-PFT model, model factory, CV, learning curve, EOF stability, transfer
+src/goc_pft/dnn.py           multi-output residual network with uncertainty (deep ensemble)
 src/goc_pft/rrs.py           NASA L3m reading and stacking
 src/goc_pft/                 io, masks, features, model, validation, homogeneity
 tests/                       synthetic tests, including end-to-end runs

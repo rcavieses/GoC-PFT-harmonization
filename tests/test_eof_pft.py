@@ -104,6 +104,8 @@ def test_eof_script_end_to_end(tmp_path):
     c["eof_pft"]["sensors"]["modisa"]["file"] = str(tmp_path / "rrs.nc")
     c["eof_pft"].update({"learning_curve_fractions": [0.05, 1.0], "learning_curve_repeats": 2,
                          "n_bootstrap_eof": 3, "rf": {"n_estimators": 10, "min_samples_leaf": 5, "max_samples": 0.5}})
+    c["eof_pft"]["dnn"].update({"members": 2, "max_epochs": 30, "patience": 5, "width": 32, "n_blocks": 2,
+                                "device": "cpu"})
     cfg_file = tmp_path / "config.yaml"
     cfg_file.write_text(yaml.safe_dump(c))
 
@@ -116,8 +118,23 @@ def test_eof_script_end_to_end(tmp_path):
               "glm_terms.csv", "transfer.csv", "fig_learning_curve.png", "fig_transfer_scatter.png"]:
         assert (out / f).exists(), f
     t = pd.read_csv(out / "transfer.csv")
-    allm = t[(t["month"] == "all") & (t["model"] == "glm")].set_index("pft")
-    # synthetic relationship is learnable: transfer to 2014 must be skilful
-    assert (allm["r2"] > 0.5).all(), allm
+    allt = t[t["month"] == "all"].set_index(["model", "pft"])
+    # synthetic relationship is learnable: transfer to 2014 must be skilful for every model
+    assert set(allt.index.get_level_values(0)) == {"glm", "rf", "dnn"}
+    assert (allt["r2"] > 0.5).all(), allt
+    # the network sees brightness that the EOF model discards: it should not be worse
+    assert (allt.loc["dnn", "rmsd_log"] <= allt.loc["glm", "rmsd_log"] * 1.05).all(), allt
+    # DNN uncertainty is roughly calibrated on the transfer year
+    assert allt.loc["dnn", "coverage_95"].between(0.8, 1.0).all(), allt
+    assert (out / "dnn_training_history.csv").exists()
+
+    r = subprocess.run([sys.executable, str(REPO / "scripts" / "eof_03_predict_compare.py"), "--config", str(cfg_file),
+                        "--period", "2013-01", "2014-12"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    nc = xr.open_dataset(out / "predict_modisa_2013-01_2014-12.nc")
+    assert {"DIATO_glm", "DIATO_rf", "DIATO_dnn", "DIATO_dnn_sd_log10"} <= set(nc.data_vars)
+    br = pd.read_csv(out / "compare_breaks.csv")
+    assert set(br["series"]) == {"globcolour", "glm", "rf", "dnn"}
+    assert (out / "fig_compare_GREEN.png").exists()
     stab = pd.read_csv(out / "eof_stability.csv")
     assert stab.groupby("mode")["abs_cosine"].mean().iloc[:2].min() > 0.95

@@ -11,7 +11,8 @@ Checks
 
 Outputs (results/eof_<sensor>_<train>/): cv_folds.csv, cv_summary.csv, learning_curve.csv,
 eof_stability.csv, eof_modes.csv, glm_terms.csv, transfer.csv, fig_learning_curve.png,
-fig_transfer_scatter.png, and the final models (models/eof_<sensor>_<train>.joblib)
+fig_transfer_scatter.png, dnn_training_history.csv, and the final models
+(models/eof_<sensor>_<train>.joblib). Models compared: eof_pft.models (glm, rf, dnn).
 """
 
 import argparse
@@ -55,7 +56,8 @@ def main() -> None:
     args = ap.parse_args()
 
     cfg = load_config(args.config)
-    ecfg, mcfg, vcfg = cfg["eof_pft"], cfg["model"], cfg["validation"]
+    ecfg = {**cfg["eof_pft"], "_region": cfg["region"]}
+    mcfg, vcfg = cfg["model"], cfg["validation"]
     sensor = args.sensor or ecfg["sensor"]
     pfts = args.pfts or cfg["pft"]["variables"]
     tr0, tr1 = period(args.train, ecfg["pilot"]["train_year"])
@@ -89,9 +91,15 @@ def main() -> None:
     lc.to_csv(out / "learning_curve.csv", index=False)
     pilot.eof_stability(df, rcols, ecfg, mcfg.get("random_state", 42)).to_csv(out / "eof_stability.csv", index=False)
 
-    final = {k: pilot.EOFPFT(pfts, ecfg, mcfg, k).fit(df, rcols) for k in pilot.kinds(ecfg)}
-    pilot.eof_summary(final["glm"], rcols).to_csv(out / "eof_modes.csv")
-    pilot.glm_terms(final["glm"]).to_csv(out / "glm_terms.csv", index=False)
+    final = {}
+    for k in pilot.kinds(ecfg):
+        final[k] = pilot.make_model(k, pfts, ecfg, mcfg, final=True).fit(df, rcols)
+        print(f"  final {k}: fitted")
+    if "glm" in final:
+        pilot.eof_summary(final["glm"], rcols).to_csv(out / "eof_modes.csv")
+        pilot.glm_terms(final["glm"]).to_csv(out / "glm_terms.csv", index=False)
+    if "dnn" in final:
+        final["dnn"].training_history().to_csv(out / "dnn_training_history.csv", index=False)
     models_dir = cfg["paths"]["models"]
     models_dir.mkdir(parents=True, exist_ok=True)
     joblib.dump({"rcols": rcols, "pfts": pfts, "models": final}, models_dir / f"{tag}.joblib")
@@ -120,27 +128,28 @@ def main() -> None:
     fig.tight_layout()
     fig.savefig(out / "fig_learning_curve.png", dpi=150)
 
-    pred = final["glm"].predict(df_t, rcols)
     n = len(pfts)
-    cols = min(n, 3)
-    fig, axs = plt.subplots(int(np.ceil(n / cols)), cols, figsize=(3.6 * cols, 3.4 * np.ceil(n / cols)), squeeze=False)
-    for a, p in zip(axs.ravel(), pfts):
-        y, yh = df_t[f"y_{p}"], pred[f"yhat_{p}"]
-        ok = np.isfinite(y) & np.isfinite(yh)
-        a.hexbin(y[ok], yh[ok], gridsize=60, bins="log", mincnt=1)
-        lims = [np.nanpercentile(y[ok], 0.5), np.nanpercentile(y[ok], 99.5)]
-        a.plot(lims, lims, "k--", lw=0.8)
-        a.set_title(p)
-        a.set_xlabel("merged log10 (teacher)")
-        a.set_ylabel("EOF-GLM log10")
-    for a in axs.ravel()[n:]:
-        a.set_axis_off()
+    fig, axs = plt.subplots(len(final), n, figsize=(2.6 * n, 2.6 * len(final)), squeeze=False)
+    for row, (k, m) in zip(axs, final.items()):
+        pred = m.predict(df_t, rcols)
+        for a, p in zip(row, pfts):
+            y, yh = df_t[f"y_{p}"], pred[f"yhat_{p}"]
+            ok = np.isfinite(y) & np.isfinite(yh)
+            a.hexbin(y[ok], yh[ok], gridsize=50, bins="log", mincnt=1)
+            lims = [np.nanpercentile(y[ok], 0.5), np.nanpercentile(y[ok], 99.5)]
+            a.plot(lims, lims, "k--", lw=0.8)
+            a.set_title(f"{k} {p}", fontsize=8)
+            a.tick_params(labelsize=6)
+        row[0].set_ylabel("predicted log10")
+    for a in axs[-1]:
+        a.set_xlabel("merged log10 (teacher)", fontsize=7)
     fig.suptitle(f"Transfer {te0}..{te1}")
     fig.tight_layout()
     fig.savefig(out / "fig_transfer_scatter.png", dpi=150)
 
-    cols = ["model", "pft", "n", "r2", "rmsd_log", "bias_log", "mdapd_pct"]
-    print(transfer[transfer["month"] == "all"][cols].to_string(index=False))
+    cols = [c for c in ["model", "pft", "n", "r2", "rmsd_log", "bias_log", "mdapd_pct", "coverage_68", "coverage_95"]
+            if c in transfer]
+    print(transfer[transfer["month"] == "all"][cols].round(3).to_string(index=False))
     print(f"Results in {out}")
 
 

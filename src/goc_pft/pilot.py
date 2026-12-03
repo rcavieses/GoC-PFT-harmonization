@@ -86,17 +86,33 @@ class EOFPFT:
 
 
 def _score(df: pd.DataFrame, pred: pd.DataFrame, pfts: list[str]) -> list[dict]:
+    """Metrics per PFT; adds interval coverage when the model gives an uncertainty (sd_<PFT>)."""
     rows = []
     for p in pfts:
         y, yh = df[f"y_{p}"].to_numpy(), pred[f"yhat_{p}"].to_numpy()
         ok = np.isfinite(y) & np.isfinite(yh)
         if ok.sum() > 2:
-            rows.append({"pft": p, **metrics(y[ok], yh[ok])})
+            row = {"pft": p, **metrics(y[ok], yh[ok])}
+            if f"sd_{p}" in pred:
+                z = np.abs(y[ok] - yh[ok]) / pred[f"sd_{p}"].to_numpy()[ok]
+                row.update({"coverage_68": float(np.mean(z <= 1.0)), "coverage_95": float(np.mean(z <= 1.96)),
+                            "median_sd_log": float(np.median(pred[f"sd_{p}"].to_numpy()[ok]))})
+            rows.append(row)
     return rows
 
 
 def kinds(ecfg: dict) -> list[str]:
-    return ["glm", "rf"] if ecfg.get("compare_rf", True) else ["glm"]
+    """Models to compare: glm (Xi et al. 2020), rf (on EOF scores), dnn (multi-output network)."""
+    return list(ecfg.get("models", ["glm", "rf"]))
+
+
+def make_model(kind: str, pfts: list[str], ecfg: dict, mcfg: dict, final: bool = True):
+    """Factory: EOF-based models or the network. CV and learning curves use a smaller DNN ensemble."""
+    if kind == "dnn":
+        from .dnn import DNNPFT
+        members = ecfg.get("dnn", {}).get("members" if final else "cv_members", 5 if final else 1)
+        return DNNPFT(pfts, ecfg, mcfg, members=members)
+    return EOFPFT(pfts, ecfg, mcfg, kind)
 
 
 def cross_validate(df, rcols, pfts, ecfg, mcfg, vcfg, scheme) -> pd.DataFrame:
@@ -104,7 +120,7 @@ def cross_validate(df, rcols, pfts, ecfg, mcfg, vcfg, scheme) -> pd.DataFrame:
     rows = []
     for fold, (tr, te) in enumerate(splits(df, scheme, vcfg, mcfg.get("random_state", 42))):
         for kind in kinds(ecfg):
-            m = EOFPFT(pfts, ecfg, mcfg, kind).fit(df.iloc[tr], rcols)
+            m = make_model(kind, pfts, ecfg, mcfg, final=False).fit(df.iloc[tr], rcols)
             test = df.iloc[te]
             for r in _score(test, m.predict(test, rcols), pfts):
                 rows.append({"scheme": scheme, "fold": fold, "model": kind, **r})
@@ -113,6 +129,7 @@ def cross_validate(df, rcols, pfts, ecfg, mcfg, vcfg, scheme) -> pd.DataFrame:
 
 def learning_curve(df, rcols, pfts, ecfg, mcfg, vcfg) -> pd.DataFrame:
     """Test skill vs training size on one random split: does the model converge?"""
+    lc_kinds = ecfg.get("learning_curve_models", kinds(ecfg))
     rng = np.random.default_rng(mcfg.get("random_state", 42))
     tr, te = next(splits(df, "random_70_30", vcfg, mcfg.get("random_state", 42)))
     test = df.iloc[te]
@@ -121,8 +138,8 @@ def learning_curve(df, rcols, pfts, ecfg, mcfg, vcfg) -> pd.DataFrame:
         n = max(int(frac * len(tr)), 30)
         for rep in range(ecfg.get("learning_curve_repeats", 3) if frac < 1 else 1):
             sub = df.iloc[rng.choice(tr, size=min(n, len(tr)), replace=False)]
-            for kind in kinds(ecfg):
-                m = EOFPFT(pfts, ecfg, mcfg, kind).fit(sub, rcols)
+            for kind in lc_kinds:
+                m = make_model(kind, pfts, ecfg, mcfg, final=False).fit(sub, rcols)
                 for r in _score(test, m.predict(test, rcols), pfts):
                     rows.append({"fraction": frac, "n_train": len(sub), "repeat": rep, "model": kind, **r})
     return pd.DataFrame(rows)
