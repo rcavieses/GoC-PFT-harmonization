@@ -1,0 +1,82 @@
+# GoC-PFT-harmonization — main configuration
+# All scripts read this file (pass another one with --config).
+
+region:
+  name: Gulf of California
+  # Bounding box used to subset CMEMS downloads (degrees).
+  lon_min: -115.5
+  lon_max: -104.5
+  lat_min: 20.0
+  lat_max: 32.0
+  # Optional GeoJSON polygon of the Gulf proper (e.g. closed at the
+  # Cabo San Lucas - Cabo Corrientes line). null = use the whole box.
+  polygon_file: null
+  # Optional bathymetry NetCDF (GEBCO/ETOPO style, elevation < 0 in the sea)
+  # used to keep only pixels deeper than min_depth_m. The GlobColour PFT
+  # algorithms were trained for open-ocean waters (> 200 m).
+  bathymetry_file: null
+  bathymetry_var: elevation
+  min_depth_m: 200
+
+cmems:
+  # Copernicus-GlobColour L4 monthly, 4 km (product OCEANCOLOUR_GLO_BGC_L4_MY_009_104)
+  merged_dataset: cmems_obs-oc_glo_bgc-plankton_my_l4-multi-4km_P1M
+  olci_dataset: cmems_obs-oc_glo_bgc-plankton_my_l4-olci-4km_P1M
+  merged_start: "2002-07-01"
+  olci_start: "2016-04-01"
+  end: "2025-12-31"
+
+pft:
+  # Variable names in the CMEMS plankton datasets. Check them with
+  # `copernicusmarine describe --dataset-id <id>` before the first download.
+  variables: [DIATO, DINO, HAPTO, GREEN, PROKAR, PROCHLO, MICRO, NANO, PICO]
+
+periods:
+  # First month in which the GlobColour PFTs come from OLCI only.
+  transition: "2016-05"
+  # Overlap year used by Xi et al. (2025) to train the correction.
+  overlap_start: "2016-05"
+  overlap_end: "2017-04"
+  # Known candidate break dates tested explicitly ("forced breaks").
+  known_breaks: ["2016-05", "2018-05"]
+
+paths:
+  raw: data/raw
+  merged_file: data/raw/merged_pft_4km_monthly.nc
+  olci_file: data/raw/olci_pft_4km_monthly.nc
+  harmonized_file: data/processed/pft_harmonized_4km_monthly.nc
+  # Merged-sensor PFTs for the overlap year, on the OLCI 4 km grid.
+  # NOT publicly available: obtain from AWI (Xi et al.) or generate it
+  # (EOF algorithm of Xi et al. 2020 applied to a single sensor).
+  target: data/target/merged_pft_overlap.nc
+  processed: data/processed
+  models: models
+  results: results
+
+model:
+  # Xi et al. (2025): one random forest per PFT, 30 trees,
+  # predictors = scaled lat, scaled lon, log10(OLCI PFT); target = log10(merged PFT).
+  n_estimators: 30
+  max_depth: null
+  min_samples_leaf: 1
+  random_state: 42
+  n_jobs: -1
+  # Add "month_sin" and "month_cos" to test a seasonal term (not in Xi et al.).
+  features: [x_lat, x_lon, log_olci]
+  # Coordinate scaling to [-1, 1]: "region" (bounding box above) or "global".
+  # Random forests are invariant to monotonic scaling; kept for fidelity.
+  coord_scaling: region
+
+validation:
+  # random_70_30 reproduces Xi et al.; the other two are the regional
+  # adaptations (4 km pixels are strongly autocorrelated).
+  schemes: [random_70_30, leave_one_month_out, spatial_blocks]
+  test_size: 0.3
+  block_size_deg: 1.0
+  n_spatial_folds: 5
+
+homogeneity:
+  deseasonalize: true
+  # Window (months) on each side of a known break for the forced-break test.
+  window_months: 24
+  alpha: 0.05

@@ -1,0 +1,18 @@
+# Data, models and outputs (large / regenerated)
+data/*
+!data/README.md
+models/
+results/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

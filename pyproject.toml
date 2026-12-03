@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "goc-pft"
+version = "0.1.0"
+description = "Regional random-forest harmonization of GlobColour PFTs (merged vs OLCI) for the Gulf of California"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Ricardo A. Cavieses Núñez" }]
+dependencies = [
+  "numpy",
+  "pandas",
+  "xarray",
+  "netCDF4",
+  "dask",
+  "scipy",
+  "scikit-learn",
+  "joblib",
+  "pyyaml",
+  "matplotlib",
+]
+
+[project.optional-dependencies]
+download = ["copernicusmarine>=2"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
