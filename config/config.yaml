@@ -75,6 +75,45 @@ validation:
   block_size_deg: 1.0
   n_spatial_folds: 5
 
+eof_pft:
+  # Single-sensor PFT retrieval (EOF of Rrs + stepwise GLM, Xi et al. 2020),
+  # trained against the GlobColour merged PFTs in the period when the merged
+  # product is built from MODIS-Aqua + VIIRS only (MERIS ended April 2012,
+  # OLCI-only PFTs start May 2016). No in situ HPLC is used: the "teacher"
+  # is the merged product itself, so the result is consistent with it.
+  sensor: modisa
+  sensors:
+    modisa:
+      short_name: MODISA_L3m_RRS
+      granule_pattern: "AQUA_MODIS.*.L3m.MO.RRS.Rrs_*.4km.nc"
+      bands: [412, 443, 469, 488, 531, 547, 555, 667, 678]
+      file: data/raw/modisa_rrs_4km_monthly.nc
+    viirsn:
+      short_name: VIIRSN_L3m_RRS
+      granule_pattern: "SNPP_VIIRS.*.L3m.MO.RRS.Rrs_*.4km.nc"
+      bands: [410, 443, 486, 551, 671]
+      file: data/raw/viirsn_rrs_4km_monthly.nc
+  teacher_period: ["2012-05", "2016-04"]
+  pilot:
+    train_year: 2013
+    # Second year used only to test temporal transfer of the pilot model.
+    test_year: 2014
+  # Drop EOF modes whose singular value is below this fraction of the first.
+  min_singular_ratio: 1.0e-4
+  # Add log10 of the spectral mean as a predictor (per-spectrum
+  # standardization removes brightness). Not in Xi et al. (2020).
+  add_magnitude: false
+  compare_rf: true
+  # Random forest on the EOF scores (comparison only). max_samples bounds
+  # the bootstrap size so cross-validation stays tractable at 4 km.
+  rf:
+    n_estimators: 50
+    min_samples_leaf: 5
+    max_samples: 0.2
+  learning_curve_fractions: [0.02, 0.05, 0.1, 0.25, 0.5, 1.0]
+  learning_curve_repeats: 5
+  n_bootstrap_eof: 20
+
 homogeneity:
   deseasonalize: true
   # Window (months) on each side of a known break for the forced-break test.

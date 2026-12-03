@@ -71,4 +71,6 @@ def summarize(cv: pd.DataFrame) -> pd.DataFrame:
     """Mean and std of each metric across folds."""
     cols = ["r2", "pearson_r2", "rmsd_log", "bias_log", "mdapd_pct"]
     keys = [c for c in ("pft", "scheme", "kind") if c in cv.columns]
-    return cv.groupby(keys)[cols].agg(["mean", "std"]).reset_index()
+    out = cv.groupby(keys)[cols].agg(["mean", "std"])
+    out.columns = [f"{m}_{s}" for m, s in out.columns]
+    return out.reset_index()

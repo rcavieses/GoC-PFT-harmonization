@@ -15,7 +15,12 @@ def load_config(path: str | Path | None = None) -> dict:
     path = Path(path) if path else DEFAULT_CONFIG
     with open(path, encoding="utf-8") as fh:
         cfg = yaml.safe_load(fh)
-    for key, value in cfg.get("paths", {}).items():
+    def resolve(value):
         p = Path(value)
-        cfg["paths"][key] = p if p.is_absolute() else REPO_ROOT / p
+        return p if p.is_absolute() else REPO_ROOT / p
+
+    for key, value in cfg.get("paths", {}).items():
+        cfg["paths"][key] = resolve(value)
+    for sensor in cfg.get("eof_pft", {}).get("sensors", {}).values():
+        sensor["file"] = resolve(sensor["file"])
     return cfg

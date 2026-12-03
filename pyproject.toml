@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-download = ["copernicusmarine>=2"]
+download = ["copernicusmarine>=2", "earthaccess"]
 dev = ["pytest"]
 
 [tool.setuptools.packages.find]
