@@ -103,7 +103,8 @@ def test_eof_script_end_to_end(tmp_path):
                        "results": str(tmp_path / "results")})
     c["eof_pft"]["sensors"]["modisa"]["file"] = str(tmp_path / "rrs.nc")
     c["eof_pft"].update({"learning_curve_fractions": [0.05, 1.0], "learning_curve_repeats": 2,
-                         "n_bootstrap_eof": 3, "rf": {"n_estimators": 10, "min_samples_leaf": 5, "max_samples": 0.5}})
+                         "n_bootstrap_eof": 3, "rf": {"n_estimators": 10, "min_samples_leaf": 5, "max_samples": 0.5},
+                         "extra_features": []})
     c["eof_pft"]["dnn"].update({"members": 2, "max_epochs": 30, "patience": 5, "width": 32, "n_blocks": 2,
                                 "device": "cpu", "use_sst": False, "use_gulf": False,
                                 "calibration": {"enabled": True, "holdout_months": 6, "quantile": 0.95}})
@@ -135,8 +136,13 @@ def test_eof_script_end_to_end(tmp_path):
     assert r.returncode == 0, r.stdout + r.stderr
     nc = xr.open_dataset(out / "predict_modisa_2013-01_2014-12.nc")
     assert {"DIATO_glm", "DIATO_rf", "DIATO_dnn", "DIATO_dnn_sd_log10"} <= set(nc.data_vars)
-    br = pd.read_csv(out / "compare_breaks.csv")
-    assert set(br["series"]) == {"globcolour", "glm", "rf", "dnn"}
-    assert (out / "fig_compare_GREEN.png").exists()
+    for dom in ["caja_completa", "golfo_total", "golfo_costa", "golfo_oceano"]:
+        br = pd.read_csv(out / dom / "compare_breaks.csv")
+        assert set(br["series"]) == {"globcolour", "glm", "rf", "dnn"}
+        diff = pd.read_csv(out / dom / "compare_breaks_diff.csv")
+        assert set(diff["model"]) == {"glm", "rf", "dnn"}
+        assert set(diff["test"]) == {"forced", "pettitt"}
+    assert (out / "caja_completa" / "fig_compare_GREEN.png").exists()
+    assert (out / "compare_breaks_diff_domains.csv").exists()
     stab = pd.read_csv(out / "eof_stability.csv")
     assert stab.groupby("mode")["abs_cosine"].mean().iloc[:2].min() > 0.95

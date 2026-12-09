@@ -1,4 +1,10 @@
-"""Configuration loading."""
+"""Configuration loading.
+
+`config.yaml` (in git) holds relative paths and all method settings. A sibling
+`config.local.yaml` (not in git) holds machine-specific values such as absolute
+data paths; when present it is deep-merged over the main file: nested mappings
+are merged key by key, any other value (scalar or list) replaces the original.
+"""
 
 from __future__ import annotations
 
@@ -8,13 +14,35 @@ import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = REPO_ROOT / "config" / "config.yaml"
+LOCAL_NAME = "config.local.yaml"
 
 
-def load_config(path: str | Path | None = None) -> dict:
-    """Read the YAML config and resolve relative paths against the repo root."""
+def deep_merge(base: dict, override: dict) -> dict:
+    """New dict with `override` merged into `base` (recursively for nested dicts)."""
+    out = dict(base)
+    for key, value in (override or {}).items():
+        if isinstance(value, dict) and isinstance(out.get(key), dict):
+            out[key] = deep_merge(out[key], value)
+        else:
+            out[key] = value
+    return out
+
+
+def local_config_path(path: str | Path | None = None) -> Path:
+    """The local override file that goes with a config file: same folder, `config.local.yaml`."""
+    return (Path(path) if path else DEFAULT_CONFIG).resolve().parent / LOCAL_NAME
+
+
+def load_config(path: str | Path | None = None, local: bool = True) -> dict:
+    """Read the YAML config, merge config.local.yaml over it and resolve relative paths."""
     path = Path(path) if path else DEFAULT_CONFIG
     with open(path, encoding="utf-8") as fh:
         cfg = yaml.safe_load(fh)
+    lpath = local_config_path(path)
+    if local and lpath.exists() and lpath.resolve() != path.resolve():
+        with open(lpath, encoding="utf-8") as fh:
+            cfg = deep_merge(cfg, yaml.safe_load(fh) or {})
+
     def resolve(value):
         p = Path(value)
         return p if p.is_absolute() else REPO_ROOT / p
@@ -25,4 +53,10 @@ def load_config(path: str | Path | None = None) -> dict:
         sensor["file"] = resolve(sensor["file"])
         if "sst_file" in sensor:
             sensor["sst_file"] = resolve(sensor["sst_file"])
+    region = cfg.get("region", {})
+    if region.get("polygon_file"):
+        region["polygon_file"] = resolve(region["polygon_file"])
+    dom = cfg.get("domains", {})
+    if dom.get("gulf_polygon"):
+        dom["gulf_polygon"] = resolve(dom["gulf_polygon"])
     return cfg

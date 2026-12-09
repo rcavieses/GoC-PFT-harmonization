@@ -1,6 +1,7 @@
 # Data, models and outputs (large / regenerated)
 data/*
 !data/README.md
+!data/masks/
 models/
 results/
 
@@ -16,3 +17,6 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+
+# Machine-specific config overrides (absolute paths)
+config/config.local.yaml

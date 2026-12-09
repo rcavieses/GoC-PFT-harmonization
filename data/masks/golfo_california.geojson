@@ -1,0 +1,35 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Golfo de California",
+        "description": "Closed at the Cabo San Lucas (22.88N, 109.91W) - Cabo Corrientes (20.40N, 105.69W) line; west edge runs inside the Baja California peninsula (over land) so the Pacific is excluded; north edge 32N; east edge over mainland Mexico. Land is NaN in the products, so only Gulf water falls inside. Coordinates [lon, lat]."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-109.91, 22.88],
+          [-109.95, 23.25],
+          [-110.15, 23.70],
+          [-110.95, 24.30],
+          [-111.35, 25.00],
+          [-111.90, 26.00],
+          [-112.35, 26.60],
+          [-112.90, 27.20],
+          [-113.30, 28.00],
+          [-113.80, 28.80],
+          [-114.60, 29.50],
+          [-115.20, 30.30],
+          [-115.55, 31.00],
+          [-115.60, 32.00],
+          [-104.00, 32.00],
+          [-104.00, 20.40],
+          [-105.69, 20.40],
+          [-109.91, 22.88]
+        ]]
+      }
+    }
+  ]
+}

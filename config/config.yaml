@@ -45,17 +45,17 @@ periods:
   known_breaks: ["2016-05", "2018-05"]
 
 paths:
-  raw: C:/datos/goc-pft/raw
-  merged_file: C:/datos/goc-pft/raw/merged_pft_4km_monthly.nc
-  olci_file: C:/datos/goc-pft/raw/olci_pft_4km_monthly.nc
-  harmonized_file: C:/datos/goc-pft/processed/pft_harmonized_4km_monthly.nc
+  raw: data/raw
+  merged_file: data/raw/merged_pft_4km_monthly.nc
+  olci_file: data/raw/olci_pft_4km_monthly.nc
+  harmonized_file: data/processed/pft_harmonized_4km_monthly.nc
   # Merged-sensor PFTs for the overlap year, on the OLCI 4 km grid.
   # NOT publicly available: obtain from AWI (Xi et al.) or generate it
   # (EOF algorithm of Xi et al. 2020 applied to a single sensor).
-  target: C:/datos/goc-pft/target/merged_pft_overlap.nc
-  processed: C:/datos/goc-pft/processed
-  models: C:/datos/goc-pft/models
-  results: C:/datos/goc-pft/results
+  target: data/target/merged_pft_overlap.nc
+  processed: data/processed
+  models: models
+  results: results
 
 model:
   # Xi et al. (2025): one random forest per PFT, 30 trees,
@@ -91,17 +91,21 @@ eof_pft:
       short_name: MODISA_L3m_RRS
       granule_pattern: "AQUA_MODIS.*.L3m.MO.RRS.Rrs_*.4km.nc"
       bands: [412, 443, 469, 488, 531, 547, 555, 667, 678]
-      file: C:/datos/goc-pft/raw/modisa_rrs_4km_monthly.nc
+      file: data/raw/modisa_rrs_4km_monthly.nc
       # Daytime 11 um SST, same pass as Rrs (DNN input `sst`; eof_01_download_sst.py)
       sst_short_name: MODISA_L3m_SST
       sst_granule_pattern: "AQUA_MODIS.*.L3m.MO.SST.sst.4km.nc"
       sst_var: sst
-      sst_file: C:/datos/goc-pft/raw/modisa_sst_4km_monthly.nc
+      sst_file: data/raw/modisa_sst_4km_monthly.nc
     viirsn:
       short_name: VIIRSN_L3m_RRS
       granule_pattern: "SNPP_VIIRS.*.L3m.MO.RRS.Rrs_*.4km.nc"
       bands: [410, 443, 486, 551, 671]
-      file: C:/datos/goc-pft/raw/viirsn_rrs_4km_monthly.nc
+      file: data/raw/viirsn_rrs_4km_monthly.nc
+      sst_short_name: VIIRSN_L3m_SST
+      sst_granule_pattern: "SNPP_VIIRS.*.L3m.MO.SST.sst.4km.nc"
+      sst_var: sst
+      sst_file: data/raw/viirsn_sst_4km_monthly.nc
   teacher_period: ["2012-05", "2016-04"]
   pilot:
     train_year: 2013
@@ -112,6 +116,11 @@ eof_pft:
   # Add log10 of the spectral mean as a predictor (per-spectrum
   # standardization removes brightness). Not in Xi et al. (2020).
   add_magnitude: false
+  # Covariates added to the EOF scores of glm and rf (each standardized with the training
+  # mean/sd). The GlobColour operational algorithm uses SST, so without it the glm is at a
+  # disadvantage against the dnn (which takes SST via dnn.use_sst). glm: candidate regressor
+  # in the stepwise AIC; rf: one more feature. Options: [sst] or [].
+  extra_features: [sst]
   # Models compared on the same splits:
   #   glm = EOF + stepwise AIC (Xi et al. 2020); rf = random forest on EOF scores;
   #   dnn = multi-output residual network on the full spectrum (src/goc_pft/dnn.py)
@@ -161,3 +170,14 @@ homogeneity:
   # Window (months) on each side of a known break for the forced-break test.
   window_months: 24
   alpha: 0.05
+
+# Domains of the GlobColour-vs-model comparison (eof_03_predict_compare.py); one subfolder each.
+#   caja_completa = whole bounding box; golfo_total = inside gulf_polygon (closed at the
+#   Cabo San Lucas - Cabo Corrientes line, Pacific excluded); golfo_costa / golfo_oceano =
+#   golfo_total within / beyond coast_km of land. Land = pixels NaN in every month of the
+#   merged product. coast_km_sensitivity adds golfo_costa_<km>km / golfo_oceano_<km>km.
+domains:
+  gulf_polygon: data/masks/golfo_california.geojson
+  coast_km: 25
+  coast_km_sensitivity: [10, 50]
+  run: [caja_completa, golfo_total, golfo_costa, golfo_oceano]

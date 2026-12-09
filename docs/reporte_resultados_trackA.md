@@ -1,0 +1,485 @@
+# Reporte de resultados — Track A: PFT de un solo sensor para el Golfo de California
+
+Para: el agente que redacta el artículo. Reúne métodos, cifras, figuras y advertencias del
+Track A con MODIS-Aqua. Todas las cifras salen de los archivos listados en §9.
+Versión del 9 de diciembre de 2026 (reemplaza la anterior). Cambios respecto a la versión previa:
+- la prueba de saltos se hace sobre la **diferencia GlobColour − modelo**;
+- el glm y el rf se comparan **también con SST**;
+- el análisis se restringe al **Golfo** y se separa en **costa y océano**;
+- la simulación se extiende hasta **diciembre de 2025**.
+
+La réplica con VIIRS-SNPP está en curso (§8).
+
+---
+
+## 1. Figura principal
+
+**`C:\datos\goc-pft\results\eof_modisa_2012-05_2015-04\fig_main_results_golfo_total.png`**
+(300 dpi), con versión vectorial **`fig_main_results_golfo_total.pdf`** en la misma carpeta.
+La genera `scripts/fig_main_results.py --domain golfo_total`. La misma figura para otros
+dominios: `fig_main_results_<dominio>.png`.
+
+Propuesta de pie de figura:
+
+> **Figura X.** Serie de PFT de un solo sensor (red neuronal profunda con reflectancia y SST de
+> MODIS-Aqua) comparada con GlobColour en el Golfo de California (cerrado en la línea Cabo San
+> Lucas – Cabo Corrientes), mayo de 2014 – diciembre de 2025.
+> (a) Diatomeas y (b) procariotas: media regional de log10 de la clorofila-a del grupo (mg m⁻³).
+> Negro: GlobColour (producto *merged* hasta abril de 2016; PFT de OLCI después). Azul: modelo de
+> un solo sensor, con ±1 desviación estándar calibrada del píxel mediano. Líneas discontinuas:
+> mayo de 2016 (GlobColour pasa a PFT de OLCI) y mayo de 2018. Línea naranja: punto de cambio de
+> Pettitt de la diferencia GlobColour − modelo (desestacionalizada).
+> (c, d) Salto de la diferencia GlobColour − modelo en mayo de 2016 y mayo de 2018: media de los
+> 24 meses posteriores menos la de los 24 anteriores, sobre la serie desestacionalizada, en log10.
+> Barras: intervalo del 95 % con el error estándar corregido por autocorrelación. Símbolo
+> relleno: p ajustada < 0,05. *: grupo provisional (§7).
+
+Mensaje de la figura:
+- La variabilidad natural común a GlobColour y al modelo se cancela en la diferencia.
+- En **mayo de 2016** la diferencia no muestra saltos significativos en la media del Golfo para
+  diatomeas, microplancton, dinoflagelados, verdes, haptofitas y picoplancton.
+- Desde **inicios de 2018** (Pettitt entre noviembre de 2017 y abril de 2018 para diatomeas,
+  microplancton, dinoflagelados y verdes), GlobColour se
+  separa del modelo de forma persistente:
+  - diatomeas: +0,22 log10 (≈ +66 %);
+  - microplancton: +0,19;
+  - dinoflagelados: +0,12;
+  - verdes: +0,06;
+  - haptofitas: +0,04.
+
+Figuras complementarias:
+- `<dominio>\fig_compare_<PFT>.png`: series de GlobColour y de los cinco modelos, y la
+  diferencia con la fecha de Pettitt, para cada dominio.
+- `C:\datos\goc-pft\results\diag\mask_check.png`: dominios sobre la clorofila media; sirve como
+  figura de área de estudio o de material suplementario.
+- `fig_transfer_scatter.png` y `fig_learning_curve.png`: validación.
+
+---
+
+## 2. Planteamiento
+
+- **Problema:** los PFT de Copernicus-GlobColour cambian de fuente en mayo de 2016. Hasta abril
+  de 2016 vienen del producto *merged* multisensor; desde mayo de 2016, de OLCI (Sentinel-3A, y
+  desde 2018 también Sentinel-3B). Xi et al. (2025) muestran que los PFT de OLCI y los del
+  *merged* no son consistentes entre sí y proponen una corrección. La inconsistencia está
+  documentada; la pregunta aquí es cómo se manifiesta en el Golfo de California.
+- **Sin HPLC in situ en el Golfo:** el "maestro" es el propio producto *merged* en el periodo en
+  que solo lo forman MODIS-Aqua y VIIRS (mayo de 2012 – abril de 2016).
+- **Idea:** aprender la relación entre la reflectancia (y la SST) de un solo sensor, que
+  continúa sin cambios después de 2016, y los PFT del *merged*, y aplicarla a todo el periodo.
+  El resultado es una serie consistente con el *merged* que no cambia de sensor ni de algoritmo
+  en 2016.
+- Adaptación regional de Xi et al. (2020): EOF de la reflectancia más un GLM paso a paso.
+  Se compara con dos modelos de aprendizaje automático.
+
+### Circularidad: qué mide el R²
+
+El maestro (GlobColour *merged*) también se calcula a partir de la reflectancia y, en su versión
+operativa, de la SST. Por eso el R² de §5 mide la **fidelidad con que un sensor único reproduce
+el algoritmo de GlobColour**, no la exactitud ecológica de los PFT. Una buena transferencia
+significa que la serie del modelo es intercambiable con el *merged*; no la valida frente a
+mediciones in situ. Los saltos de §6 se interpretan con esa misma lógica: indican cuándo
+GlobColour deja de comportarse como el *merged*, no cuál de los dos es correcto.
+
+---
+
+## 3. Datos y dominios
+
+| Elemento | Detalle |
+|---|---|
+| Caja | 20,0–32,0° N, 115,5–104,5° W; malla de 288 × 264 píxeles de 4 km |
+| Maestro | CMEMS `cmems_obs-oc_glo_bgc-plankton_my_l4-multi-4km_P1M` (GlobColour, mensual, 4 km): DIATO, DINO, HAPTO, GREEN, PROKAR, PROCHLO, MICRO, NANO, PICO; disponible hasta 2025-12 |
+| Reflectancia | NASA OB.DAAC MODIS-Aqua L3m mensual 4 km (`MODISA_L3m_RRS`), 9 bandas (412–678 nm), 2012-05 → 2025-12 |
+| SST | MODIS-Aqua L3m mensual 4 km, SST diurna de 11 µm (`MODISA_L3m_SST`), misma pasada; huecos rellenados con la media de los vecinos |
+| Entrenamiento | 2012-05 → 2015-04 (36 meses), 1.380.132 píxeles-mes |
+| Prueba independiente | 2015-05 → 2016-04 (12 meses, maestro todavía *merged*), 439.104 píxeles-mes |
+| Simulación | 2014-05 → 2025-12 (140 meses), 5.370.377 píxeles-mes |
+
+**Dominios de comparación** (todos sobre la tierra del propio producto: píxeles sin dato en
+todos los meses del *merged*):
+
+| Dominio | Definición | Píxeles |
+|---|---|---|
+| caja_completa | toda el agua de la caja (incluye Pacífico) | 37.221 |
+| golfo_total | dentro del polígono `data/masks/golfo_california.geojson` | 13.484 |
+| golfo_costa | golfo_total a ≤ 25 km de tierra | 4.546 |
+| golfo_oceano | golfo_total a > 25 km de tierra | 8.938 |
+| sensibilidad | umbral de 10 km (1.868 / 11.616 píxeles) y de 50 km (8.482 / 5.002 píxeles) | |
+
+- **Polígono:** cierra el Golfo en la línea Cabo San Lucas (22,88° N, 109,91° W) – Cabo
+  Corrientes (20,40° N, 105,69° W). Su borde oeste va por el interior de la península, así que
+  excluye todo el Pacífico; al norte llega a 32° N.
+- **Verificación:** el polígono coincide con una definición independiente (componente conexa del
+  agua cerrada en la boca) en 13.484 de 13.489 píxeles.
+- **Distancia a la costa:** transformada de distancia euclidiana sobre la malla, con tamaño de
+  píxel en km (Δlat · 111,32; Δlon · 111,32 · cos(latitud media)).
+- Mapa de verificación: `results\diag\mask_check.png`.
+
+Nota: en el *merged*, **NANO es idéntico a HAPTO** en el 100 % de los píxeles; se reportan juntos.
+
+---
+
+## 4. Modelos
+
+Todos se entrenan y validan con exactamente las mismas particiones.
+
+1. **glm (Xi et al., 2020):** se estandariza cada espectro, se descompone en EOF y log10(PFT) se
+   regresa sobre las puntuaciones EOF con selección paso a paso por AIC. EOF1 explica 85,9 % de
+   la varianza espectral, EOF2 13,5 % y EOF3 0,45 %.
+2. **glm + SST:** igual que el anterior, con la SST estandarizada como regresor candidato en el
+   AIC paso a paso. Es la comparación justa con la dnn, porque el algoritmo operativo de
+   GlobColour usa SST. El AIC selecciona la SST en los 9 PFT.
+3. **rf y rf + SST:** bosque aleatorio sobre las puntuaciones EOF, con y sin SST (50 árboles,
+   hoja mínima 5, bootstrap del 20 %).
+4. **dnn:** red residual multisalida que predice los 9 PFT a la vez.
+   - Entradas: espectro estandarizado (forma), log10 de la media espectral (brillo), mes (seno y
+     coseno) y SST.
+   - Salida: media y varianza por PFT, con log-verosimilitud gaussiana con máscara (5 épocas
+     iniciales de MSE).
+   - Arquitectura: ancho 128, 3 bloques residuales, *dropout* 0,1, AdamW (lr 10⁻³, *weight decay*
+     10⁻⁴), lote 2048, parada temprana con paciencia 10 sobre un 10 % de validación.
+   - **Ensamble profundo de 5 redes** (Lakshminarayanan et al., 2017). La incertidumbre combina la
+     aleatoria (varianza predicha) y la epistémica (dispersión entre redes).
+   - **Calibración posterior:** se entrena sin los últimos 12 meses (2014-05 → 2015-04). En esos
+     meses se calcula, por PFT, el factor que hace que el intervalo del 95 % cubra el 95 % de los
+     errores. Luego se reentrena con los 36 meses y se aplica ese factor a la desviación estándar.
+
+**Elección de entradas de la dnn** (ablación en el piloto: entrenamiento 2013, prueba 2014). R²
+de transferencia de PROKAR según lo que se agrega:
+
+| Entradas añadidas | ninguna | coordenadas | **SST** | bandera Golfo/Pacífico | todas |
+|---|---|---|---|---|---|
+| R² PROKAR 2014 | 0,765 | 0,833 | **0,953** | 0,840 | 0,933 |
+
+- Las coordenadas memorizan los niveles del año de entrenamiento.
+- La bandera Golfo/Pacífico deja una costura en la boca del Golfo.
+- Decisión: **solo SST**.
+
+---
+
+## 5. Validación
+
+### 5.1 Validación cruzada por bloques espaciales (1° × 1°, 5 particiones; 2012-05 → 2015-04; sin SST en glm/rf)
+
+| PFT | glm | rf | dnn |
+|---|---|---|---|
+| DIATO | 0,934 | 0,964 | 0,981 |
+| DINO | 0,979 | 0,984 | 0,987 |
+| GREEN | 0,974 | 0,982 | 0,986 |
+| HAPTO/NANO | 0,947 | 0,965 | 0,971 |
+| MICRO | 0,953 | 0,972 | 0,984 |
+| PICO | 0,914 | 0,959 | 0,982 |
+| PROCHLO | 0,857 | 0,952 | 0,984 |
+| PROKAR | 0,487 | 0,776 | 0,965 |
+
+### 5.2 Prueba independiente en el tiempo: 2015-05 → 2016-04 — efecto de la SST en glm y rf
+
+R² en los 12 meses no vistos (439.104 píxeles-mes):
+
+| PFT | glm sin SST | glm + SST | Δ | rf sin SST | rf + SST | Δ | dnn (con SST) |
+|---|---|---|---|---|---|---|---|
+| DIATO | 0,934 | 0,970 | +0,037 | 0,953 | 0,972 | +0,019 | 0,977 |
+| DINO | 0,979 | 0,981 | +0,002 | 0,980 | 0,982 | +0,001 | 0,983 |
+| GREEN | 0,974 | 0,977 | +0,003 | 0,978 | 0,980 | +0,002 | 0,981 |
+| HAPTO/NANO | 0,958 | 0,958 | +0,000 | 0,958 | 0,959 | +0,001 | 0,960 |
+| MICRO | 0,953 | 0,975 | +0,022 | 0,965 | 0,976 | +0,011 | 0,980 |
+| PICO | 0,910 | 0,966 | +0,056 | 0,937 | 0,974 | +0,037 | 0,976 |
+| PROCHLO | 0,843 | 0,936 | +0,093 | 0,893 | 0,953 | +0,060 | 0,964 |
+| PROKAR | 0,455 | 0,951 | +0,496 | 0,615 | 0,953 | +0,338 | 0,956 |
+
+- La SST explica casi toda la ventaja de la dnn en los grupos pequeños: PROKAR sube
+  +0,50 en el glm y +0,34 en el rf, PROCHLO +0,09 y +0,06, PICO +0,06 y +0,04.
+- Con SST, el glm de Xi queda a ≤ 0,03 de la dnn en todos los PFT. En DINO, GREEN y HAPTO
+  la SST no cambia nada.
+- Que la dnn siga siendo la mejor se debe sobre todo a la incertidumbre calibrada por píxel,
+  no a una diferencia grande de R².
+
+### 5.3 dnn en el año independiente: error e incertidumbre
+
+| PFT | R² | RMSD (log10) | sesgo (log10) | MdAPD | cobertura 68 % | cobertura 95 % |
+|---|---|---|---|---|---|---|
+| DIATO | 0,977 | 0,066 | −0,010 | 4,7 % | 0,78 | 0,96 |
+| DINO | 0,983 | 0,043 | −0,004 | 2,8 % | 0,73 | 0,95 |
+| GREEN | 0,981 | 0,040 | −0,007 | 3,2 % | 0,79 | 0,97 |
+| HAPTO/NANO | 0,960 | 0,057 | −0,005 | 3,9 % | 0,72 | 0,95 |
+| MICRO | 0,980 | 0,056 | −0,008 | 3,9 % | 0,77 | 0,96 |
+| PICO | 0,976 | 0,036 | −0,005 | 3,0 % | 0,81 | 0,97 |
+| PROCHLO | 0,964 | 0,068 | −0,027 | 5,7 % | 0,79 | 0,98 |
+| PROKAR | 0,956 | 0,039 | −0,001 | 3,6 % | 0,78 | 0,96 |
+
+- **Calibración:** antes de calibrar, el intervalo del 95 % solo cubría entre 0,79 y 0,91 de los
+  meses retenidos. Los factores de ampliación de la desviación estándar fueron 1,23–1,55 según el
+  PFT.
+- **Peor sesgo mensual:** ≤ 0,032 log10 en todos los PFT salvo PROCHLO (0,059).
+- **Estabilidad de los modos EOF:** con bootstrap, |coseno| > 0,9999 en los 4 primeros modos.
+- **Curvas de aprendizaje:** las del glm son planas; las de la dnn todavía mejoran, aunque solo
+  marginalmente.
+
+---
+
+## 6. Saltos de la diferencia GlobColour − modelo
+
+### Método
+
+- Para cada PFT, modelo y dominio: serie diferencia = media regional de log10 de GlobColour
+  menos la del modelo, sobre los mismos píxeles-mes válidos para todas las series.
+- Sobre la diferencia cruda y la desestacionalizada (anomalías respecto a la climatología
+  mensual):
+  - prueba de salto forzado en cada transición conocida: t de Welch con 24 meses a cada lado;
+  - prueba de Pettitt (fecha del cambio y p).
+- **p ajustada por autocorrelación:** n efectivo = n·(1 − r₁)/(1 + r₁), con r₁ la autocorrelación
+  de lag 1 de los residuos respecto a la media de cada segmento (r₁ ≥ 0).
+  - En la t: se recalcula el error estándar y los grados de libertad de Welch con n efectivo.
+  - En Pettitt: K² se divide por n/n_eff.
+  - En el Golfo, r₁ ≈ 0,1–0,7 (mediana 0,58), así que la p ajustada es bastante más conservadora que la cruda.
+- Tablas de abajo: diferencia desestacionalizada, salto en log10, * = p ajustada < 0,05.
+- Entre paréntesis después de la fecha de Pettitt: salto entre segmentos completos.
+- Archivo completo, con las versiones cruda y desestacionalizada, las p crudas y ajustadas y r₁:
+  `compare_breaks_diff_domains.csv`.
+- **Prueba de regresión:** sobre la caja completa y la diferencia cruda del periodo 2014–2021, se
+  reproducen los valores de referencia:
+  - DIATO: 2016-05 +0,019 (n.s.), 2018-05 +0,160 (p < 0,05), Pettitt 2018-02;
+  - MICRO: 2018-05 +0,136;
+  - GREEN: 2016-05 +0,009 (n.s.), 2018-05 +0,041.
+
+  Al extender a 2025 y desestacionalizar, la fecha de Pettitt de DIATO en la caja pasa a 2018-04.
+
+**caja_completa** (37.221 píxeles)
+
+| PFT | dnn 2016-05 | glm 2016-05 | glm+SST 2016-05 | dnn 2018-05 | glm 2018-05 | glm+SST 2018-05 | Pettitt dnn | Pettitt glm+SST |
+|---|---|---|---|---|---|---|---|---|
+| DIATO | +0,019 | +0,066 | +0,014 | +0,160* | +0,152* | +0,148* | 2018-04 (+0,149) | 2018-04 (+0,144) |
+| MICRO | +0,010 | +0,043 | +0,006 | +0,136* | +0,127* | +0,124* | 2018-04 (+0,125) | 2018-04 (+0,115) |
+| DINO | -0,014 | -0,005 | -0,016 | +0,087* | +0,079* | +0,078* | 2018-04 (+0,071) | 2018-03 (+0,061) |
+| GREEN | +0,009 | -0,004 | +0,005 | +0,041* | +0,033* | +0,034* | 2018-01 (+0,038) | 2018-01 (+0,026) |
+| HAPTO/NANO | -0,020 | -0,019 | -0,023* | +0,037* | +0,033* | +0,033* | 2018-04 (+0,032) | 2018-06 (+0,030) |
+| PICO | -0,001 | -0,038 | -0,005 | +0,021 | +0,008 | +0,011 | 2022-01 (-0,017) | 2022-01 (-0,033) |
+| PROKAR | -0,029 | -0,110 | -0,029 | -0,031 | -0,040 | -0,033* | 2018-03 (-0,051) | 2018-03 (-0,054) |
+| PROCHLO | +0,116* | +0,029 | +0,098* | +0,021 | +0,014 | +0,020 | 2017-12 (+0,103) | 2017-09 (+0,089) |
+
+**golfo_total** (13.484 píxeles)
+
+| PFT | dnn 2016-05 | glm 2016-05 | glm+SST 2016-05 | dnn 2018-05 | glm 2018-05 | glm+SST 2018-05 | Pettitt dnn | Pettitt glm+SST |
+|---|---|---|---|---|---|---|---|---|
+| DIATO | +0,034 | +0,096 | +0,034 | +0,220* | +0,202* | +0,196* | 2018-04 (+0,198*) | 2018-02 (+0,188*) |
+| MICRO | +0,029 | +0,073 | +0,029 | +0,187* | +0,167* | +0,163* | 2018-04 (+0,169) | 2018-02 (+0,150) |
+| DINO | +0,006 | +0,021 | +0,008 | +0,119* | +0,103* | +0,101* | 2018-02 (+0,104*) | 2017-12 (+0,085) |
+| GREEN | +0,035 | +0,025 | +0,035 | +0,061* | +0,042* | +0,043* | 2017-12 (+0,074) | 2017-11 (+0,049) |
+| HAPTO/NANO | -0,015 | -0,010 | -0,014 | +0,038* | +0,027* | +0,027* | 2018-06 (+0,038*) | 2018-09 (+0,029*) |
+| PICO | +0,005 | -0,036 | +0,004 | +0,035 | +0,011 | +0,014 | 2017-12 (+0,033) | 2022-01 (-0,046) |
+| PROKAR | -0,057* | -0,150 | -0,053* | -0,049 | -0,066 | -0,057* | 2018-03 (-0,072) | 2018-03 (-0,087*) |
+| PROCHLO | +0,155* | +0,069 | +0,151* | -0,014 | -0,032 | -0,024 | 2016-11 (+0,144*) | 2016-11 (+0,119*) |
+
+**golfo_costa** (4.546 píxeles)
+
+| PFT | dnn 2016-05 | glm 2016-05 | glm+SST 2016-05 | dnn 2018-05 | glm 2018-05 | glm+SST 2018-05 | Pettitt dnn | Pettitt glm+SST |
+|---|---|---|---|---|---|---|---|---|
+| DIATO | -0,075 | +0,003 | -0,065 | +0,220* | +0,202* | +0,197* | 2018-04 (+0,140) | 2018-04 (+0,134) |
+| MICRO | -0,045 | +0,012 | -0,036 | +0,187* | +0,165* | +0,162* | 2018-04 (+0,127) | 2018-04 (+0,111) |
+| DINO | -0,018 | +0,005 | -0,008 | +0,119* | +0,101* | +0,100* | 2017-12 (+0,090*) | 2017-12 (+0,074) |
+| GREEN | +0,048* | +0,044 | +0,056* | +0,047* | +0,029 | +0,029 | 2017-12 (+0,068*) | 2017-09 (+0,052) |
+| HAPTO/NANO | +0,011 | +0,024 | +0,019 | +0,021 | +0,014 | +0,014 | 2018-06 (+0,041) | 2020-04 (+0,056*) |
+| PICO | +0,019 | -0,020 | +0,024 | +0,026 | +0,002 | +0,005 | 2017-12 (+0,033) | 2022-01 (-0,049*) |
+| PROKAR | -0,042 | -0,141 | -0,034 | -0,056* | -0,071 | -0,063* | 2018-05 (-0,060) | 2018-05 (-0,072*) |
+| PROCHLO | +0,266* | +0,177* | +0,267* | -0,009 | -0,015 | -0,008 | 2016-11 (+0,242*) | 2016-11 (+0,245*) |
+
+**golfo_oceano** (8.938 píxeles)
+
+| PFT | dnn 2016-05 | glm 2016-05 | glm+SST 2016-05 | dnn 2018-05 | glm 2018-05 | glm+SST 2018-05 | Pettitt dnn | Pettitt glm+SST |
+|---|---|---|---|---|---|---|---|---|
+| DIATO | +0,084 | +0,140* | +0,080* | +0,221* | +0,203* | +0,197* | 2018-02 (+0,233*) | 2018-02 (+0,214*) |
+| MICRO | +0,063 | +0,102* | +0,059 | +0,188* | +0,169* | +0,164* | 2018-04 (+0,190) | 2018-02 (+0,169*) |
+| DINO | +0,018 | +0,028 | +0,016 | +0,119* | +0,103* | +0,102* | 2018-02 (+0,113*) | 2017-12 (+0,090*) |
+| GREEN | +0,028 | +0,016 | +0,026 | +0,067* | +0,048* | +0,049* | 2018-01 (+0,076) | 2017-11 (+0,048) |
+| HAPTO/NANO | -0,027 | -0,024 | -0,029 | +0,045* | +0,033* | +0,033* | 2018-04 (+0,037*) | 2018-08 (+0,017) |
+| PICO | -0,002 | -0,043 | -0,005 | +0,038 | +0,014 | +0,018 | 2017-12 (+0,034) | 2022-01 (-0,045) |
+| PROKAR | -0,064* | -0,155 | -0,062* | -0,046 | -0,064 | -0,055* | 2018-03 (-0,078) | 2018-03 (-0,094*) |
+| PROCHLO | +0,104* | +0,020 | +0,099* | -0,016 | -0,040 | -0,032 | 2016-11 (+0,098) | 2016-08 (+0,070) |
+
+**golfo_costa_10km** (1.868 píxeles)
+
+| PFT | dnn 2016-05 | glm 2016-05 | glm+SST 2016-05 | dnn 2018-05 | glm 2018-05 | glm+SST 2018-05 | Pettitt dnn | Pettitt glm+SST |
+|---|---|---|---|---|---|---|---|---|
+| DIATO | -0,182* | -0,101 | -0,164* | +0,188* | +0,180* | +0,177* | 2018-07 (+0,068) | 2018-07 (+0,091) |
+| MICRO | -0,108* | -0,047 | -0,092 | +0,159* | +0,147* | +0,145* | 2018-07 (+0,075) | 2018-07 (+0,086) |
+| DINO | -0,030 | -0,001 | -0,014 | +0,107* | +0,098* | +0,097* | 2017-12 (+0,074) | 2017-12 (+0,081*) |
+| GREEN | +0,100* | +0,102* | +0,113* | +0,032 | +0,024 | +0,025 | 2017-12 (+0,082*) | 2017-09 (+0,092*) |
+| HAPTO/NANO | +0,092* | +0,109* | +0,105* | +0,007 | +0,017 | +0,017 | 2016-11 (+0,101) | 2020-09 (+0,113*) |
+| PICO | +0,062 | +0,032 | +0,072* | +0,015 | +0,002 | +0,004 | 2016-11 (+0,064) | 2016-11 (+0,053) |
+| PROKAR | -0,008 | -0,094 | +0,004 | -0,047 | -0,056 | -0,051* | 2018-07 (-0,037) | 2018-07 (-0,040) |
+| PROCHLO | +0,353* | +0,281* | +0,364* | -0,002 | +0,014 | +0,018 | 2016-12 (+0,291) | 2017-12 (+0,256) |
+
+**golfo_oceano_10km** (11.616 píxeles)
+
+| PFT | dnn 2016-05 | glm 2016-05 | glm+SST 2016-05 | dnn 2018-05 | glm 2018-05 | glm+SST 2018-05 | Pettitt dnn | Pettitt glm+SST |
+|---|---|---|---|---|---|---|---|---|
+| DIATO | +0,063 | +0,124* | +0,061 | +0,225* | +0,205* | +0,199* | 2018-04 (+0,217*) | 2018-02 (+0,203*) |
+| MICRO | +0,048 | +0,090 | +0,046 | +0,191* | +0,170* | +0,166* | 2018-04 (+0,183) | 2018-02 (+0,160) |
+| DINO | +0,012 | +0,024 | +0,012 | +0,120* | +0,103* | +0,102* | 2018-02 (+0,109*) | 2017-12 (+0,086) |
+| GREEN | +0,026 | +0,014 | +0,025 | +0,064* | +0,044* | +0,045* | 2017-12 (+0,073) | 2017-11 (+0,043) |
+| HAPTO/NANO | -0,030 | -0,025 | -0,030* | +0,042* | +0,028* | +0,028* | 2018-06 (+0,034*) | 2018-08 (+0,017) |
+| PICO | -0,003 | -0,045 | -0,005 | +0,037 | +0,011 | +0,015 | 2017-12 (+0,031) | 2022-01 (-0,050*) |
+| PROKAR | -0,064* | -0,158 | -0,061* | -0,049 | -0,068 | -0,058* | 2018-03 (-0,077) | 2018-03 (-0,094*) |
+| PROCHLO | +0,128* | +0,041 | +0,124* | -0,016 | -0,039 | -0,031 | 2016-11 (+0,122*) | 2016-11 (+0,090) |
+
+**golfo_costa_50km** (8.482 píxeles)
+
+| PFT | dnn 2016-05 | glm 2016-05 | glm+SST 2016-05 | dnn 2018-05 | glm 2018-05 | glm+SST 2018-05 | Pettitt dnn | Pettitt glm+SST |
+|---|---|---|---|---|---|---|---|---|
+| DIATO | +0,003 | +0,075 | +0,007 | +0,228* | +0,209* | +0,203* | 2018-04 (+0,185) | 2018-04 (+0,170) |
+| MICRO | +0,008 | +0,060 | +0,011 | +0,195* | +0,173* | +0,169* | 2018-04 (+0,161) | 2018-04 (+0,137) |
+| DINO | -0,001 | +0,017 | +0,004 | +0,124* | +0,106* | +0,105* | 2017-12 (+0,105*) | 2017-12 (+0,081) |
+| GREEN | +0,036 | +0,028 | +0,039 | +0,057* | +0,037 | +0,038* | 2017-12 (+0,071) | 2017-11 (+0,045) |
+| HAPTO/NANO | -0,012 | -0,003 | -0,008 | +0,032* | +0,022* | +0,021* | 2018-06 (+0,036*) | 2020-04 (+0,031*) |
+| PICO | +0,006 | -0,036 | +0,008 | +0,034 | +0,007 | +0,011 | 2017-12 (+0,033) | 2022-01 (-0,054*) |
+| PROKAR | -0,058* | -0,158 | -0,052* | -0,053 | -0,072 | -0,062* | 2018-03 (-0,072) | 2018-03 (-0,087*) |
+| PROCHLO | +0,198* | +0,106 | +0,196* | -0,019 | -0,034 | -0,026 | 2016-11 (+0,178*) | 2016-11 (+0,163*) |
+
+**golfo_oceano_50km** (5.002 píxeles)
+
+| PFT | dnn 2016-05 | glm 2016-05 | glm+SST 2016-05 | dnn 2018-05 | glm 2018-05 | glm+SST 2018-05 | Pettitt dnn | Pettitt glm+SST |
+|---|---|---|---|---|---|---|---|---|
+| DIATO | +0,083 | +0,131 | +0,077 | +0,209* | +0,192* | +0,187* | 2018-02 (+0,228*) | 2018-02 (+0,213*) |
+| MICRO | +0,063 | +0,095 | +0,057 | +0,176* | +0,158* | +0,155* | 2018-02 (+0,189) | 2018-02 (+0,169*) |
+| DINO | +0,019 | +0,027 | +0,016 | +0,110* | +0,097* | +0,096* | 2018-02 (+0,109*) | 2018-02 (+0,090*) |
+| GREEN | +0,033 | +0,019 | +0,028 | +0,066* | +0,051* | +0,051* | 2018-02 (+0,078*) | 2018-01 (+0,054) |
+| HAPTO/NANO | -0,020 | -0,020 | -0,024* | +0,046* | +0,036* | +0,036* | 2018-04 (+0,042*) | 2018-08 (+0,025) |
+| PICO | +0,003 | -0,036 | -0,002 | +0,036* | +0,016 | +0,019* | 2018-01 (+0,034) | 2022-01 (-0,035) |
+| PROKAR | -0,056 | -0,138 | -0,055 | -0,041 | -0,057 | -0,049* | 2018-03 (-0,073) | 2018-03 (-0,088*) |
+| PROCHLO | +0,087* | +0,011 | +0,081* | -0,005 | -0,028 | -0,022 | 2016-12 (+0,086) | 2016-08 (+0,057) |
+
+### Interpretación
+
+**Mayo de 2016.**
+- En el Golfo completo, la diferencia GlobColour − dnn no salta en diatomeas, microplancton,
+  dinoflagelados, verdes, haptofitas ni picoplancton (|salto| ≤ 0,035, n.s.).
+- La redacción correcta es: **en ese dominio, el efecto del cambio de algoritmo no se detecta
+  en la media regional**. No significa que no haya artefacto: Xi et al. (2025) documentan la
+  inconsistencia entre los PFT de OLCI y los del *merged*.
+  - El efecto puede quedar por debajo de la resolución de esta prueba. Con 24 meses y
+    autocorrelación, la mitad del intervalo del 95 % es de 0,02–0,10 log10 (mediana 0,04).
+  - También puede compensarse espacialmente o concentrarse en la costa (ver abajo).
+- Lo que sí se puede afirmar: el cambio de las series de GlobColour en 2016 (por ejemplo,
+  diatomeas +0,06 en la caja) aparece también en el modelo de un solo sensor, así que es en
+  buena parte compartido. Coincide con el fin de El Niño 2015-16.
+
+**Costa frente a océano en 2016.** El manuscrito sugería saltos de verdes y picoplancton
+concentrados en la costa.
+- **Verdes: se confirma.**
+  - golfo_costa (≤ 25 km): +0,048* con la dnn y +0,056* con glm + SST.
+  - golfo_oceano: +0,028 n.s.
+  - El efecto crece al acercarse a la costa: a ≤ 10 km es +0,100* (dnn) y +0,102* (glm), y a
+    ≤ 50 km se diluye (+0,036 n.s.).
+- **Picoplancton: no se detecta.**
+  - golfo_costa: +0,019 n.s. (10 km: +0,062 n.s.).
+  - golfo_oceano: ≈ 0.
+  - Hay una tendencia costera, pero no es significativa en la media regional.
+- **Haptofitas** muestran el mismo patrón que verdes en la franja de 10 km: +0,092* (dnn) y
+  +0,109* (glm).
+- **Diatomeas y microplancton** van en sentido contrario en esa franja (−0,18* y −0,11* con la
+  dnn).
+- En conjunto, el cambio a OLCI de 2016 sí altera la composición en la franja costera de
+  10–25 km, aunque no se detecte en la media del Golfo.
+
+**2018: divergencia del producto basado en OLCI desde inicios de 2018.**
+- En el Golfo completo, la diferencia GlobColour − modelo salta con significancia en mayo de 2018
+  en diatomeas (+0,22*), microplancton (+0,19*), dinoflagelados (+0,12*), verdes (+0,06*) y
+  haptofitas (+0,04*).
+- Los tres modelos dan lo mismo (dnn, glm y glm + SST), igual en costa y océano, con cualquier
+  umbral.
+- Las fechas de Pettitt caen entre **noviembre de 2017 y abril de 2018** para diatomeas,
+  microplancton, dinoflagelados y verdes, es decir, **antes** de mayo de 2018. Las haptofitas
+  caen entre junio y septiembre de 2018.
+- **No atribuirlo a OLCI-B** mientras la réplica con VIIRS no lo confirme. La redacción correcta
+  es "divergencia del producto basado en OLCI a partir de inicios de 2018".
+- La divergencia persiste hasta 2025 (figura principal, panel a).
+
+**Procariotas y Prochlorococcus: provisionales.**
+- El glm sin SST y la dnn no coinciden en 2016 (caja completa):
+  - PROKAR: glm −0,110 vs. dnn −0,029;
+  - PROCHLO: glm +0,029 vs. dnn +0,116*.
+- Al darle SST al glm, coincide con la dnn:
+  - PROKAR −0,029 en ambos;
+  - PROCHLO +0,098* frente a +0,116*;
+  - en el Golfo, PROCHLO +0,151* frente a +0,155*, con Pettitt en 2016-11 en ambos.
+- Es decir, el resultado depende de la SST. Además, la SST es justamente la variable que comparten
+  el modelo y el algoritmo de GlobColour (circularidad, §2).
+- PROCHLO muestra el salto más grande de 2016 en la costa (≤ 10 km: +0,35*). Habrá que
+  confirmarlo con VIIRS antes de interpretarlo.
+
+---
+
+## 7. Resumen para el texto
+
+1. Un modelo de un solo sensor reproduce el GlobColour *merged* en un año no visto: R² de
+   0,95–0,98 con SST, en cualquiera de los tres modelos.
+2. En la media del Golfo, el cambio a OLCI de mayo de 2016 no se detecta para la mayoría de los
+   grupos. Sí aparece en la franja costera para verdes y haptofitas (y, con cautela, para
+   Prochlorococcus).
+3. Desde inicios de 2018, GlobColour se separa del modelo en diatomeas, microplancton,
+   dinoflagelados, verdes y haptofitas, y la diferencia persiste hasta 2025. En diatomeas alcanza
+   +0,22 log10.
+4. PROKAR y PROCHLO son provisionales: dependen de la SST.
+
+---
+
+## 8. Advertencias y trabajo en curso
+
+- **Réplica con VIIRS-SNPP (en curso):** mismo procedimiento con VIIRS-SNPP (410, 443, 486, 551 y
+  671 nm, más su SST). Al terminar se le aplicará el mismo análisis de la diferencia por dominio y
+  se agregará un anexo a este reporte. Si VIIRS reproduce la divergencia de 2018, la conclusión
+  no depende del sensor. Resultados en `C:\datos\goc-pft\results\eof_viirsn_2012-05_2015-04\`.
+- **MODIS-Aqua 2022–2025:** desde 2022 el satélite ya no corrige su órbita; su hora de paso se
+  retrasa y cambia la geometría solar. VIIRS será la verificación de ese tramo. Algunas fechas de
+  Pettitt del glm caen en 2022-01 (PICO, GREEN); hay que revisarlas con VIIRS antes de
+  interpretarlas.
+- **Sin validación in situ** (ver circularidad, §2).
+- **Resolución de la prueba de saltos:** con 24 meses por lado y autocorrelación, la mitad del
+  intervalo del 95 % es de 0,02–0,10 log10 (mediana 0,04). Un salto de 2016 por debajo de eso no se detecta en la media
+  regional.
+- **Track B** (corrección de OLCI según Xi et al. 2025): pendiente. El conjunto OLCI de 4 km de
+  CMEMS solo trae CHL.
+
+---
+
+## 9. Archivos
+
+Carpeta: `C:\datos\goc-pft\results\eof_modisa_2012-05_2015-04\`
+
+| Archivo | Contenido |
+|---|---|
+| `fig_main_results_golfo_total.png` / `.pdf` | **Figura principal** (§1) |
+| `compare_breaks_diff_domains.csv` | Saltos de la diferencia, todos los dominios y modelos (§6) |
+| `<dominio>\compare_breaks_diff.csv` | Lo mismo, por dominio |
+| `<dominio>\compare_breaks.csv` | Saltos de cada serie por separado (versión anterior del análisis) |
+| `<dominio>\compare_regional_series.csv` | Series regionales mensuales de GlobColour, glm, rf, dnn, glm_sst y rf_sst, más la sd de la dnn |
+| `<dominio>\fig_compare_<PFT>.png` | Series y diferencias por dominio |
+| `predict_modisa_2014-05_2025-12.nc` | Mapas mensuales por píxel de los 5 modelos y la sd de la dnn |
+| `transfer.csv`, `cv_summary.csv`, `dnn_calibration.csv` | Validación (§5) |
+| `..\eof_modisa_2012-05_2015-04_sst\transfer.csv`, `glm_terms.csv` | glm y rf con SST (§5.2) |
+| `..\diag\mask_check.png`, `domain_pixels.csv` | Dominios |
+
+Los archivos de la versión anterior (`compare_*.csv`, `fig_compare_*.png` y
+`predict_modisa_2014-05_2021-12.nc` en la carpeta raíz, caja completa 2014–2021) se conservan
+solo como referencia.
+
+Código: repositorio `GoC-PFT-harmonization`.
+- Orden de ejecución: `eof_01_download_rrs.py`, `eof_01_download_sst.py`,
+  `eof_02_train_validate.py` (glm, rf y dnn; luego `--models glm rf --extra-features sst
+  --tag-suffix _sst`), `eof_03_predict_compare.py --extra-model-tag ..._sst:_sst --period 2014-05
+  2025-12`, `check_masks.py` y `fig_main_results.py --domain golfo_total`.
+- Configuración en `config/config.yaml`; las rutas de esta máquina están en `config.local.yaml`,
+  que no se sube al repositorio.
+
+## 10. Referencias citadas
+
+- Xi, H., et al. (2020). Global retrieval of phytoplankton functional types based on empirical
+  orthogonal functions using CMEMS GlobColour merged products and further extension to OLCI data.
+  *Remote Sensing of Environment*, 240, 111704.
+- Xi, H., et al. (2025). Corrección de los PFT de OLCI respecto al producto *merged* (evidencia de
+  la inconsistencia entre ambos y base del Track B). El agente redactor debe completar la
+  referencia exacta.
+- Pettitt, A. N. (1979). A non-parametric approach to the change-point problem. *Applied
+  Statistics*, 28(2), 126–135.
+- Lakshminarayanan, B., Pritzel, A., & Blundell, C. (2017). Simple and scalable predictive
+  uncertainty estimation using deep ensembles. *NeurIPS*.

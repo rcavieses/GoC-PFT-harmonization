@@ -47,17 +47,34 @@ class EOFPFT:
         self.mcfg = mcfg or {}
         self.eof = EOF(ecfg.get("min_singular_ratio", 1e-4))
         self.models: dict[str, object] = {}
+        # Covariates appended to the EOF scores (e.g. ["sst"]), standardized with training stats.
+        self.extra: list[str] = list(ecfg.get("extra_features") or [])
+        self.extra_stats: dict[str, tuple[float, float]] = {}
+        self.names: list[str] = []
 
-    def features(self, X: np.ndarray) -> np.ndarray:
+    def features(self, X: np.ndarray, df: pd.DataFrame | None = None, fit: bool = False) -> np.ndarray:
         F = self.eof.transform(X)
+        names = [f"EOF{i + 1}" for i in range(F.shape[1])]
         if self.ecfg.get("add_magnitude", False):
             F = np.column_stack([F, np.log10(np.clip(X.mean(axis=1), 1e-6, None))])
+            names.append("log10_mean_rrs")
+        for col in getattr(self, "extra", []):  # models saved before extra_features have none
+            if df is None or col not in df:
+                raise KeyError(f"eof_pft.extra_features needs a '{col}' column (see covariates.py)")
+            v = df[col].to_numpy(dtype=float)
+            if fit:
+                self.extra_stats[col] = (float(np.nanmean(v)), float(np.nanstd(v)) + 1e-12)
+            mu, sd = self.extra_stats[col]
+            F = np.column_stack([F, (v - mu) / sd])
+            names.append(col)
+        if fit:
+            self.names = names
         return F
 
     def fit(self, df: pd.DataFrame, rcols: list[str]) -> "EOFPFT":
         X = df[rcols].to_numpy()
         self.eof.fit(X)
-        F = self.features(X)
+        F = self.features(X, df, fit=True)
         for p in self.pfts:
             y = df[f"y_{p}"].to_numpy()
             ok = np.isfinite(y) & np.isfinite(F).all(axis=1)
@@ -75,7 +92,7 @@ class EOFPFT:
         return self
 
     def predict(self, df: pd.DataFrame, rcols: list[str]) -> pd.DataFrame:
-        F = self.features(df[rcols].to_numpy())
+        F = self.features(df[rcols].to_numpy(), df)
         ok = np.isfinite(F).all(axis=1)
         out = pd.DataFrame(index=df.index)
         for p, m in self.models.items():
@@ -168,9 +185,11 @@ def eof_summary(model: EOFPFT, rcols: list[str]) -> pd.DataFrame:
 
 def glm_terms(model: EOFPFT) -> pd.DataFrame:
     rows = []
+    names = getattr(model, "names", None)
     for p, m in model.models.items():
         if isinstance(m, StepwiseGLM):
-            rows.append({"pft": p, "selected_modes": " ".join(f"EOF{j + 1}" for j in m.selected),
+            label = (lambda j: names[j]) if names else (lambda j: f"EOF{j + 1}")
+            rows.append({"pft": p, "selected_modes": " ".join(label(j) for j in m.selected),
                          "n_terms": len(m.selected), "aic": m.aic,
                          "coef": " ".join(f"{c:.4g}" for c in m.coef)})
     return pd.DataFrame(rows)

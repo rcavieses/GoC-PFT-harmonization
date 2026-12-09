@@ -57,6 +57,10 @@ def main() -> None:
     ap.add_argument("--schemes", nargs="*", help="CV schemes to run (default: validation.schemes)")
     ap.add_argument("--skip-diagnostics", action="store_true",
                     help="Skip learning curve and EOF stability (reuse learning_curve.csv if present)")
+    ap.add_argument("--models", nargs="*", help="Models to fit (default: eof_pft.models), e.g. --models glm rf")
+    ap.add_argument("--extra-features", nargs="*",
+                    help="Override eof_pft.extra_features for glm/rf (e.g. sst; give none for [])")
+    ap.add_argument("--tag-suffix", default="", help="Appended to the model tag, e.g. _sst")
     ap.add_argument("--lc-repeats", type=int, help="Learning-curve repeats (default: eof_pft.learning_curve_repeats)")
     args = ap.parse_args()
 
@@ -67,6 +71,11 @@ def main() -> None:
         vcfg = {**vcfg, "schemes": args.schemes}
     if args.lc_repeats:
         ecfg["learning_curve_repeats"] = args.lc_repeats
+    if args.models:
+        ecfg["models"] = args.models
+        ecfg["learning_curve_models"] = [k for k in ecfg.get("learning_curve_models", args.models) if k in args.models]
+    if args.extra_features is not None:
+        ecfg["extra_features"] = args.extra_features
     sensor = args.sensor or ecfg["sensor"]
     pfts = args.pfts or cfg["pft"]["variables"]
     tr0, tr1 = period(args.train, ecfg["pilot"]["train_year"])
@@ -76,14 +85,15 @@ def main() -> None:
         if not (pd.Timestamp(lo) <= pd.Timestamp(d) <= pd.Timestamp(hi) + pd.offsets.MonthEnd(0)):
             print(f"WARNING: {d} is outside the teacher period {lo}..{hi}")
 
-    tag = f"eof_{sensor}_{tr0}_{tr1}"
+    tag = f"eof_{sensor}_{tr0}_{tr1}{args.tag_suffix}"
     out = cfg["paths"]["results"] / tag
     out.mkdir(parents=True, exist_ok=True)
 
     rrs, teacher = load(cfg, sensor, pfts, tr0, tr1)
     mask = build_mask(teacher, cfg["region"])
     df, rcols = pilot.build_table(rrs, teacher, pfts, mask)
-    use_sst, use_gulf = needed(ecfg.get("dnn", {}))
+    dnn_cfg = ecfg.get("dnn", {}) if "dnn" in pilot.kinds(ecfg) else {}
+    use_sst, use_gulf = needed(dnn_cfg, ecfg.get("extra_features"))
     if use_sst or use_gulf:
         df = add_covariates(df, cfg, sensor, teacher, sst=use_sst, gulf=use_gulf)
     print(f"Train {tr0}..{tr1}: {len(df):,} pixel-months, bands {rcols}")

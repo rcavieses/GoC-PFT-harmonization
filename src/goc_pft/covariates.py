@@ -127,8 +127,18 @@ def fill_gaps(field: xr.DataArray, max_iter: int = 10) -> xr.DataArray:
 
 
 # ---------------------------------------------------------------- table columns
-def needed(dnn_cfg: dict) -> tuple[bool, bool]:
-    return bool(dnn_cfg.get("use_sst", False)), bool(dnn_cfg.get("use_gulf", False))
+def needed(dnn_cfg: dict, extra_features: list[str] | None = None) -> tuple[bool, bool]:
+    """(sst, gulf) columns needed by the dnn config and/or the glm/rf extra_features."""
+    extra = set(extra_features or [])
+    return (bool(dnn_cfg.get("use_sst", False)) or "sst" in extra,
+            bool(dnn_cfg.get("use_gulf", False)) or "gulf" in extra)
+
+
+def needed_by_models(models) -> tuple[bool, bool]:
+    """(sst, gulf) columns needed by any fitted model (dnn: its cfg; glm/rf: its extra features)."""
+    flags = [needed(m.cfg) if hasattr(m, "nets") else needed({}, getattr(m, "extra", []))
+             for m in models]
+    return any(f[0] for f in flags), any(f[1] for f in flags)
 
 
 def add_covariates(df: pd.DataFrame, cfg: dict, sensor: str, grid: xr.DataArray,
