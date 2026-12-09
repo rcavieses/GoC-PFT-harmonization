@@ -29,6 +29,7 @@ import xarray as xr
 
 from goc_pft import pilot
 from goc_pft.config import load_config
+from goc_pft.covariates import add_covariates, needed
 from goc_pft.homogeneity import deseasonalize, forced_break, regional_series
 from goc_pft.io import open_pft, select_period, write_netcdf
 from goc_pft.masks import build_mask
@@ -64,6 +65,11 @@ def main() -> None:
     df, cols = pilot.build_table(rrs, None, pfts, mask)
     if cols != rcols:
         raise ValueError(f"Bands {cols} differ from the training bands {rcols}")
+    # Covariates needed by any network in the bundle (each model keeps its own dnn config).
+    flags = [needed(m.cfg) for m in models.values() if hasattr(m, "nets")]
+    use_sst, use_gulf = any(f[0] for f in flags), any(f[1] for f in flags)
+    if use_sst or use_gulf:
+        df = add_covariates(df, cfg, sensor, merged, sst=use_sst, gulf=use_gulf)
     print(f"{start}..{end}: {len(df):,} pixel-months with complete spectra")
 
     pred_ds = xr.Dataset()

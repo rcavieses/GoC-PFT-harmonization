@@ -23,4 +23,6 @@ def load_config(path: str | Path | None = None) -> dict:
         cfg["paths"][key] = resolve(value)
     for sensor in cfg.get("eof_pft", {}).get("sensors", {}).values():
         sensor["file"] = resolve(sensor["file"])
+        if "sst_file" in sensor:
+            sensor["sst_file"] = resolve(sensor["sst_file"])
     return cfg

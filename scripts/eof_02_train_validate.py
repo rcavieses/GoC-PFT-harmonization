@@ -28,6 +28,7 @@ import xarray as xr
 
 from goc_pft import pilot
 from goc_pft.config import load_config
+from goc_pft.covariates import add_covariates, needed
 from goc_pft.io import open_pft, select_period
 from goc_pft.masks import build_mask
 from goc_pft.rrs import align_to
@@ -53,11 +54,19 @@ def main() -> None:
     ap.add_argument("--train", nargs=2, metavar=("START", "END"))
     ap.add_argument("--test", nargs=2, metavar=("START", "END"))
     ap.add_argument("--skip-cv", action="store_true", help="Only fit, learning curve and transfer")
+    ap.add_argument("--schemes", nargs="*", help="CV schemes to run (default: validation.schemes)")
+    ap.add_argument("--skip-diagnostics", action="store_true",
+                    help="Skip learning curve and EOF stability (reuse learning_curve.csv if present)")
+    ap.add_argument("--lc-repeats", type=int, help="Learning-curve repeats (default: eof_pft.learning_curve_repeats)")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
     ecfg = {**cfg["eof_pft"], "_region": cfg["region"]}
     mcfg, vcfg = cfg["model"], cfg["validation"]
+    if args.schemes:
+        vcfg = {**vcfg, "schemes": args.schemes}
+    if args.lc_repeats:
+        ecfg["learning_curve_repeats"] = args.lc_repeats
     sensor = args.sensor or ecfg["sensor"]
     pfts = args.pfts or cfg["pft"]["variables"]
     tr0, tr1 = period(args.train, ecfg["pilot"]["train_year"])
@@ -74,6 +83,9 @@ def main() -> None:
     rrs, teacher = load(cfg, sensor, pfts, tr0, tr1)
     mask = build_mask(teacher, cfg["region"])
     df, rcols = pilot.build_table(rrs, teacher, pfts, mask)
+    use_sst, use_gulf = needed(ecfg.get("dnn", {}))
+    if use_sst or use_gulf:
+        df = add_covariates(df, cfg, sensor, teacher, sst=use_sst, gulf=use_gulf)
     print(f"Train {tr0}..{tr1}: {len(df):,} pixel-months, bands {rcols}")
 
     if not args.skip_cv:
@@ -87,9 +99,14 @@ def main() -> None:
         summary = summarize(folds.rename(columns={"model": "kind"}))
         summary.to_csv(out / "cv_summary.csv", index=False)
 
-    lc = pilot.learning_curve(df, rcols, pfts, ecfg, mcfg, vcfg)
-    lc.to_csv(out / "learning_curve.csv", index=False)
-    pilot.eof_stability(df, rcols, ecfg, mcfg.get("random_state", 42)).to_csv(out / "eof_stability.csv", index=False)
+    if args.skip_diagnostics:
+        lc_file = out / "learning_curve.csv"
+        lc = pd.read_csv(lc_file) if lc_file.exists() else None
+    else:
+        lc = pilot.learning_curve(df, rcols, pfts, ecfg, mcfg, vcfg)
+        lc.to_csv(out / "learning_curve.csv", index=False)
+        pilot.eof_stability(df, rcols, ecfg, mcfg.get("random_state", 42)).to_csv(out / "eof_stability.csv", index=False)
+        print("  learning curve and EOF stability: done", flush=True)
 
     final = {}
     for k in pilot.kinds(ecfg):
@@ -100,12 +117,17 @@ def main() -> None:
         pilot.glm_terms(final["glm"]).to_csv(out / "glm_terms.csv", index=False)
     if "dnn" in final:
         final["dnn"].training_history().to_csv(out / "dnn_training_history.csv", index=False)
+        if final["dnn"].calibration is not None:
+            final["dnn"].calibration.to_csv(out / "dnn_calibration.csv", index=False)
+            print(final["dnn"].calibration.round(3).to_string(index=False))
     models_dir = cfg["paths"]["models"]
     models_dir.mkdir(parents=True, exist_ok=True)
     joblib.dump({"rcols": rcols, "pfts": pfts, "models": final}, models_dir / f"{tag}.joblib")
 
     rrs_t, teacher_t = load(cfg, sensor, pfts, te0, te1)
     df_t, _ = pilot.build_table(rrs_t, teacher_t, pfts, build_mask(teacher_t, cfg["region"]))
+    if use_sst or use_gulf:
+        df_t = add_covariates(df_t, cfg, sensor, teacher_t, sst=use_sst, gulf=use_gulf)
     tr_rows = []
     for k, m in final.items():
         t = pilot.transfer(m, df_t, rcols, pfts)
@@ -115,6 +137,8 @@ def main() -> None:
     transfer.to_csv(out / "transfer.csv", index=False)
 
     # Figures
+    if lc is None:
+        lc = pd.DataFrame(columns=["model", "pft", "n_train", "rmsd_log"])
     agg = lc.groupby(["model", "pft", "n_train"])["rmsd_log"].mean().reset_index()
     fig, ax = plt.subplots(1, len(final), figsize=(5 * len(final), 3.5), squeeze=False, sharey=True)
     for a, (k, g) in zip(ax[0], agg.groupby("model")):

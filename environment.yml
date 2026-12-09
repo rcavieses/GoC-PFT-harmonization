@@ -4,6 +4,9 @@ channels:
 dependencies:
   - python=3.11
   - numpy
+  # OpenBLAS, not MKL: MKL's OpenMP runtime clashes with the pip/CUDA torch
+  # build on Windows (crash in numpy.linalg.svd or 'shm.dll' WinError 127).
+  - libblas=*=*openblas
   - pandas
   - xarray
   - netcdf4

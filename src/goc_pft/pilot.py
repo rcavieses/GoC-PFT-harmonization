@@ -111,7 +111,8 @@ def make_model(kind: str, pfts: list[str], ecfg: dict, mcfg: dict, final: bool =
     if kind == "dnn":
         from .dnn import DNNPFT
         members = ecfg.get("dnn", {}).get("members" if final else "cv_members", 5 if final else 1)
-        return DNNPFT(pfts, ecfg, mcfg, members=members)
+        # Variance calibration (dnn.calibration) only for the final model: it retrains the ensemble.
+        return DNNPFT(pfts, ecfg, mcfg, members=members, calibrate=None if final else False)
     return EOFPFT(pfts, ecfg, mcfg, kind)
 
 

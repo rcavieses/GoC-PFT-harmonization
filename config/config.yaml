@@ -17,6 +17,10 @@ region:
   bathymetry_file: null
   bathymetry_var: elevation
   min_depth_m: 200
+  # Gulf/Pacific flag (DNN input `gulf`): the Gulf is the water connected to
+  # gulf_seed once the mouth line Cabo San Lucas -> Cabo Corrientes is closed.
+  gulf_mouth: [[-109.91, 22.88], [-105.70, 20.40]]   # [lon, lat] pairs
+  gulf_seed: [-110.5, 26.5]
 
 cmems:
   # Copernicus-GlobColour L4 monthly, 4 km (product OCEANCOLOUR_GLO_BGC_L4_MY_009_104)
@@ -41,17 +45,17 @@ periods:
   known_breaks: ["2016-05", "2018-05"]
 
 paths:
-  raw: data/raw
-  merged_file: data/raw/merged_pft_4km_monthly.nc
-  olci_file: data/raw/olci_pft_4km_monthly.nc
-  harmonized_file: data/processed/pft_harmonized_4km_monthly.nc
+  raw: C:/datos/goc-pft/raw
+  merged_file: C:/datos/goc-pft/raw/merged_pft_4km_monthly.nc
+  olci_file: C:/datos/goc-pft/raw/olci_pft_4km_monthly.nc
+  harmonized_file: C:/datos/goc-pft/processed/pft_harmonized_4km_monthly.nc
   # Merged-sensor PFTs for the overlap year, on the OLCI 4 km grid.
   # NOT publicly available: obtain from AWI (Xi et al.) or generate it
   # (EOF algorithm of Xi et al. 2020 applied to a single sensor).
-  target: data/target/merged_pft_overlap.nc
-  processed: data/processed
-  models: models
-  results: results
+  target: C:/datos/goc-pft/target/merged_pft_overlap.nc
+  processed: C:/datos/goc-pft/processed
+  models: C:/datos/goc-pft/models
+  results: C:/datos/goc-pft/results
 
 model:
   # Xi et al. (2025): one random forest per PFT, 30 trees,
@@ -87,12 +91,17 @@ eof_pft:
       short_name: MODISA_L3m_RRS
       granule_pattern: "AQUA_MODIS.*.L3m.MO.RRS.Rrs_*.4km.nc"
       bands: [412, 443, 469, 488, 531, 547, 555, 667, 678]
-      file: data/raw/modisa_rrs_4km_monthly.nc
+      file: C:/datos/goc-pft/raw/modisa_rrs_4km_monthly.nc
+      # Daytime 11 um SST, same pass as Rrs (DNN input `sst`; eof_01_download_sst.py)
+      sst_short_name: MODISA_L3m_SST
+      sst_granule_pattern: "AQUA_MODIS.*.L3m.MO.SST.sst.4km.nc"
+      sst_var: sst
+      sst_file: C:/datos/goc-pft/raw/modisa_sst_4km_monthly.nc
     viirsn:
       short_name: VIIRSN_L3m_RRS
       granule_pattern: "SNPP_VIIRS.*.L3m.MO.RRS.Rrs_*.4km.nc"
       bands: [410, 443, 486, 551, 671]
-      file: data/raw/viirsn_rrs_4km_monthly.nc
+      file: C:/datos/goc-pft/raw/viirsn_rrs_4km_monthly.nc
   teacher_period: ["2012-05", "2016-04"]
   pilot:
     train_year: 2013
@@ -130,6 +139,18 @@ eof_pft:
     cv_members: 1          # cheaper ensemble inside CV and learning curves
     use_month: true
     use_coords: false      # lat/lon can memorize places and hurt transfer
+    # Extra inputs, chosen by scripts/eof_04_dnn_inputs.py (pilot 2013 -> 2014): SST raised
+    # PROKAR transfer R2 from 0.77 to 0.95; coords memorize 2013 levels (uniform bias and
+    # overconfident sd in 2014) and the Gulf flag leaves a seam at the mouth line.
+    use_sst: true          # monthly SST of the same sensor (needs sst_file)
+    use_gulf: false        # 1 = Gulf of California, 0 = Pacific (region.gulf_mouth)
+    # Variance calibration of the final model: retrain without the last holdout_months,
+    # scale each PFT's sd so `quantile` of the held-out errors fall inside the interval,
+    # then retrain on all months (pilot coverage_95 was 0.68-0.93 before calibration).
+    calibration:
+      enabled: true
+      holdout_months: 12
+      quantile: 0.95
     device: auto           # cuda if available
   learning_curve_fractions: [0.02, 0.05, 0.1, 0.25, 0.5, 1.0]
   learning_curve_repeats: 5

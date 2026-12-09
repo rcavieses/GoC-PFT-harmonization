@@ -14,6 +14,7 @@ discards), and optionally month (sin/cos) and scaled lat/lon.
 from __future__ import annotations
 
 import copy
+import time
 
 import numpy as np
 import pandas as pd
@@ -56,6 +57,11 @@ class PFTNet(nn.Module):
         return mu, torch.clamp(logvar, -10.0, 5.0)
 
 
+def _normal_quantile(p: float) -> float:
+    """Standard normal quantile (scipy-free)."""
+    return float(torch.distributions.Normal(0.0, 1.0).icdf(torch.tensor(p)))
+
+
 def masked_gaussian_nll(mu, logvar, y, mask):
     nll = 0.5 * (logvar + (y - mu) ** 2 * torch.exp(-logvar))
     return (nll * mask).sum() / mask.sum().clamp(min=1)
@@ -68,7 +74,8 @@ def masked_mse(mu, y, mask):
 class DNNPFT:
     """Same interface as pilot.EOFPFT: fit(df, rcols) / predict(df, rcols)."""
 
-    def __init__(self, pfts: list[str], ecfg: dict, mcfg: dict | None = None, members: int | None = None):
+    def __init__(self, pfts: list[str], ecfg: dict, mcfg: dict | None = None, members: int | None = None,
+                 calibrate: bool | None = None):
         self.pfts = pfts
         self.ecfg = ecfg
         self.cfg = dict(ecfg.get("dnn", {}))
@@ -77,6 +84,11 @@ class DNNPFT:
         self.nets: list[PFTNet] = []
         self.x_mu = self.x_sd = self.y_mu = self.y_sd = None
         self.history: list[pd.DataFrame] = []
+        # Post-hoc variance calibration (see fit): one factor per PFT multiplies the predicted sd.
+        cal = self.cfg.get("calibration", {}) or {}
+        self.calibrate = cal.get("enabled", False) if calibrate is None else calibrate
+        self.sd_scale = np.ones(len(pfts))
+        self.calibration: pd.DataFrame | None = None
 
     # ---------- features ----------
     def _raw_features(self, df: pd.DataFrame, rcols: list[str]) -> np.ndarray:
@@ -90,6 +102,12 @@ class DNNPFT:
             r = self.ecfg.get("_region")
             cols += [scale_coord(df["lat"], r["lat_min"], r["lat_max"])[:, None],
                      scale_coord(df["lon"], r["lon_min"], r["lon_max"])[:, None]]
+        # Extra per-pixel inputs added to the table by goc_pft.covariates.add_covariates.
+        for flag, col in (("use_sst", "sst"), ("use_gulf", "gulf")):
+            if self.cfg.get(flag, False):
+                if col not in df:
+                    raise KeyError(f"dnn.{flag} is on but the table has no '{col}' column (see covariates.py)")
+                cols.append(df[col].to_numpy(dtype=float)[:, None])
         return np.hstack(cols)
 
     def _targets(self, df: pd.DataFrame) -> np.ndarray:
@@ -113,11 +131,12 @@ class DNNPFT:
         loss_kind, warmup = c.get("loss", "nll"), c.get("mse_warmup_epochs", 5)
         bs = c.get("batch_size", 2048)
         best, best_state, wait, rows = np.inf, None, 0, []
+        t0 = time.time()
 
         for epoch in range(c.get("max_epochs", 200)):
             net.train()
             perm = torch.randperm(len(Xtr), device=dev)
-            tot = 0.0
+            tot = torch.zeros((), device=dev)  # summed on the device: no host sync per batch
             for i in range(0, len(Xtr), bs):
                 b = perm[i:i + bs]
                 mu, logvar = net(Xtr[b])
@@ -127,14 +146,14 @@ class DNNPFT:
                 loss.backward()
                 nn.utils.clip_grad_norm_(net.parameters(), 5.0)
                 opt.step()
-                tot += loss.item() * len(b)
+                tot += loss.detach() * len(b)
             net.eval()
             with torch.no_grad():
                 mu, logvar = net(Xva)
                 v_mse = masked_mse(mu, Yva, Mva).item()
                 v_nll = masked_gaussian_nll(mu, logvar, Yva, Mva).item()
             monitor = v_mse if (loss_kind == "mse" or epoch < warmup) else v_nll
-            rows.append({"seed": seed, "epoch": epoch, "train_loss": tot / len(Xtr), "val_mse": v_mse, "val_nll": v_nll})
+            rows.append({"seed": seed, "epoch": epoch, "train_loss": tot.item() / len(Xtr), "val_mse": v_mse, "val_nll": v_nll})
             if epoch == warmup:
                 best, wait = np.inf, 0  # loss changes from MSE to NLL
             sched.step(monitor)
@@ -146,9 +165,51 @@ class DNNPFT:
                     break
         if best_state is not None:
             net.load_state_dict(best_state)
+        if c.get("verbose", True):
+            print(f"    dnn member seed={seed}: {len(rows)} epochs, n={n:,}, {dev}, "
+                  f"{(time.time() - t0) / 60:.1f} min", flush=True)
         return net.cpu().eval(), pd.DataFrame(rows)
 
     def fit(self, df: pd.DataFrame, rcols: list[str]) -> "DNNPFT":
+        """Train the ensemble; with calibration on, first learn per-PFT sd factors on held-out months.
+
+        The ensemble is trained without the last `holdout_months` months of the table, the
+        normalized errors |y - yhat| / sd on those months give, per PFT, the factor that makes
+        the central `quantile` interval cover that fraction of them, and the ensemble is then
+        retrained on all months. Holding out a final block of months (not random pixels)
+        makes the factor reflect errors on an unseen period, as in transfer.
+        """
+        self.sd_scale = np.ones(len(self.pfts))
+        self.calibration = None
+        if self.calibrate:
+            cal = self.cfg.get("calibration", {}) or {}
+            months = np.sort(pd.to_datetime(df["time"]).unique())
+            n_hold = int(cal.get("holdout_months", 12))
+            if len(months) >= 2 * n_hold:
+                hold = pd.to_datetime(df["time"]).isin(months[-n_hold:]).to_numpy()
+                self._fit_core(df.loc[~hold], rcols)
+                pred = self.predict(df.loc[hold], rcols)
+                q = float(cal.get("quantile", 0.95))
+                zq = float(_normal_quantile(0.5 + q / 2))
+                rows = []
+                for j, p in enumerate(self.pfts):
+                    z = (np.abs(df.loc[hold, f"y_{p}"] - pred[f"yhat_{p}"]) / pred[f"sd_{p}"]).dropna()
+                    factor = float(np.clip(np.quantile(z, q) / zq, 0.5, 10.0)) if len(z) > 50 else 1.0
+                    self.sd_scale[j] = factor
+                    rows.append({"pft": p, "n": len(z), "sd_factor": factor,
+                                 "coverage_before": float(np.mean(z <= zq)) if len(z) else np.nan,
+                                 "holdout_from": pd.Timestamp(months[-n_hold]).strftime("%Y-%m")})
+                self.calibration = pd.DataFrame(rows)
+                self.sd_scale = self.calibration["sd_factor"].to_numpy()
+                scale = self.sd_scale.copy()
+                self._fit_core(df, rcols)
+                self.sd_scale = scale
+                return self
+        return self._fit_core(df, rcols)
+
+    def _fit_core(self, df: pd.DataFrame, rcols: list[str]) -> "DNNPFT":
+        keep = self.sd_scale
+        self.sd_scale = np.ones(len(self.pfts))
         X = self._raw_features(df, rcols)
         Y = self._targets(df)
         ok = np.isfinite(X).all(axis=1) & np.isfinite(Y).any(axis=1)
@@ -165,6 +226,7 @@ class DNNPFT:
             net, hist = self._train_member(Xn, Yn, M, self.seed + k, dev)
             self.nets.append(net)
             self.history.append(hist.assign(member=k))
+        self.sd_scale = keep
         return self
 
     # ---------- prediction ----------
@@ -185,8 +247,11 @@ class DNNPFT:
         aleatoric = vars_.mean(0) * self.y_sd**2
         epistemic = mus.var(0) * self.y_sd**2
         out = pd.DataFrame(index=df.index)
+        sd_scale = getattr(self, "sd_scale", None)  # models saved before calibration existed
+        sd_scale = np.ones(len(self.pfts)) if sd_scale is None else sd_scale
         for j, p in enumerate(self.pfts):
-            for name, arr in (("yhat", mean[:, j]), ("sd", np.sqrt(aleatoric[:, j] + epistemic[:, j])),
+            for name, arr in (("yhat", mean[:, j]),
+                              ("sd", sd_scale[j] * np.sqrt(aleatoric[:, j] + epistemic[:, j])),
                               ("sd_epi", np.sqrt(epistemic[:, j]))):
                 col = np.full(len(df), np.nan)
                 col[ok] = arr

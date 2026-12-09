@@ -105,7 +105,8 @@ def test_eof_script_end_to_end(tmp_path):
     c["eof_pft"].update({"learning_curve_fractions": [0.05, 1.0], "learning_curve_repeats": 2,
                          "n_bootstrap_eof": 3, "rf": {"n_estimators": 10, "min_samples_leaf": 5, "max_samples": 0.5}})
     c["eof_pft"]["dnn"].update({"members": 2, "max_epochs": 30, "patience": 5, "width": 32, "n_blocks": 2,
-                                "device": "cpu"})
+                                "device": "cpu", "use_sst": False, "use_gulf": False,
+                                "calibration": {"enabled": True, "holdout_months": 6, "quantile": 0.95}})
     cfg_file = tmp_path / "config.yaml"
     cfg_file.write_text(yaml.safe_dump(c))
 
@@ -115,7 +116,8 @@ def test_eof_script_end_to_end(tmp_path):
 
     out = tmp_path / "results" / "eof_modisa_2013-01_2013-12"
     for f in ["cv_summary.csv", "learning_curve.csv", "eof_stability.csv", "eof_modes.csv",
-              "glm_terms.csv", "transfer.csv", "fig_learning_curve.png", "fig_transfer_scatter.png"]:
+              "glm_terms.csv", "transfer.csv", "fig_learning_curve.png", "fig_transfer_scatter.png",
+              "dnn_calibration.csv"]:
         assert (out / f).exists(), f
     t = pd.read_csv(out / "transfer.csv")
     allt = t[t["month"] == "all"].set_index(["model", "pft"])
