@@ -617,11 +617,11 @@ En el L3 diario, ambas versiones son idénticas hasta 2016-04: cociente 1,000 en
 | Cociente de medias geométricas en el polígono | antes de 2016 | 2016-05 DIATO | 2016-05 PROCHLO | 2018-06 PROCHLO |
 |---|---|---|---|---|
 | L3 del manuscrito / L4 202611 | 1,05–1,23 | 0,62 | 3,85 | 7,44 |
-| L3 202611 / L4 202611 | igual que arriba | 1,18 | 1,03 | (pendiente) |
+| L3 202611 / L4 202611 | igual que arriba | 1,18 | 1,03 | ver B.7 |
 
 **Consecuencias:**
 - La comparación "L3 frente a L4" mezcla dos cosas: el cambio de versión (vieja → 202611, solo desde 2016-05) y el tipo de producto (L3 diario sin rellenar frente a L4 interpolado).
-- Para separarlas se está descargando el L3 202611 completo; queda pendiente.
+- B.7 las separa con el L3 202611 completo: **el artefacto de 2016 es de la versión vieja, no del tipo de producto.**
 - Los modelos no se ven afectados, porque se entrenaron con 2012-05 → 2015-04, igual en ambas versiones.
 
 ### B.2 L3 frente a L4 (tarea 1c)
@@ -690,7 +690,7 @@ El 99,7 % de los píxeles del polígono tiene al menos un día válido cada mes.
   - El artefacto costero de 2016 no se debe a que cambie el conjunto de píxeles con dato.
 - **Media de log10 frente a media lineal.** En la media de log10 del polígono, el salto de verdes de 2016 con L3 es pequeño (+0,02, n.s.). En la franja de 10 km es enorme (+0,57). El ×2,44 del manuscrito sale de la media lineal, que pondera los píxeles costeros de concentración alta.
 - **La divergencia de 2018 es la misma con L3 y con L4** en diatomeas, microplancton y dinoflagelados.
-- **El salto de 2016 en diatomeas, verdes, picoplancton y Prochlorococcus es mucho mayor con el L3 del manuscrito que con el L4 202611**, sobre todo en la costa. Todo indica que la versión 202611 corrige buena parte del artefacto de 2016, pero hay que confirmarlo con el L3 202611.
+- **El salto de 2016 en diatomeas, verdes, picoplancton y Prochlorococcus es mucho mayor con el L3 del manuscrito que con el L4 202611**, sobre todo en la costa. B.7 confirma con el L3 202611 que el artefacto de 2016 es de la versión vieja.
 - **Fin de MERIS (2012-05, MODIS):** la diferencia GlobColour − dnn salta −0,060* en diatomeas con L3 y −0,054 (n.s.) con L4. La transición de MERIS deja, a lo sumo, un artefacto pequeño (≈ −13 %).
 
 ### B.4 ¿Cuánto del escalón de verdes ×2,44 queda en L3 − modelo?
@@ -766,4 +766,52 @@ Composición: A = 2002-07 (o 2002-08) → 2011; B = 2017 → 2024.
 ### B.6 Pendiente
 
 1. **Modelos reentrenados con el L3 del manuscrito como maestro** (en curso). Al terminar: predicciones 2002–2025, tabla B.3b de saltos L3/L4 con esos modelos y comparación con B.3.
-2. **L3 202611 completo** (descarga en curso), para separar el efecto de la versión (L3 viejo − L3 202611) del tipo de producto (L3 202611 − L4 202611).
+
+### B.7 Versión frente a tipo de producto: L3 202611
+
+Se descargó el L3 diario versión 202611 (`scripts/l3_01_download_monthly.py --version 202611`). Se leyó por HTTPS solo la caja del Golfo y se agregó a mensual igual que el del manuscrito. Se repitieron B.2–B.5 con ese archivo en lugar del L3 del manuscrito, con los mismos modelos entrenados con L4.
+
+Resultados en `results_2002\l3_compare_202611\` y `results_2002\ms_metrics_l3v202611\`.
+
+**Método del manuscrito, polígono (factor del escalón forzado):**
+
+| PFT | fecha | L3 viejo (manuscrito) | L3 202611 | L4 202611 |
+|---|---|---|---|---|
+| GREEN | 2016-05 | **×2,44*** | ×0,90* | ×0,88* |
+| PROCHLO | 2016-05 | **×8,95*** | ×0,73* | ×0,84* |
+| DIATO | 2016-05 | ×0,49* | ×0,89* | ×1,07 |
+| DIATO | 2012-05 | ×0,46* | ×0,69* | ×0,80* |
+| DIATO | búsqueda | ×0,45* en 2012-10 | **×0,68* en 2012-03** | ×0,77* en 2008-07 (Pettitt 2012-02) |
+| GREEN | búsqueda | ×2,44* en 2016-05 | ×0,76* en 2012-02 | ×0,74* en 2012-02 |
+
+**Salto de L3 − L4 en 2016-05** (desestacionalizado, log10; * = p ajustada < 0,05):
+
+| PFT | polígono, L3 viejo | polígono, L3 202611 | costa ≤ 10 km, L3 viejo | costa ≤ 10 km, L3 202611 |
+|---|---|---|---|---|
+| DIATO | −0,246* | +0,008 | −0,350* | +0,104* |
+| GREEN | −0,013 | +0,005 | +0,473* | −0,025* |
+| PICO | +0,029 | +0,002 | +0,431* | −0,018 |
+| PROCHLO | +0,714* | −0,062* | +1,666* | −0,029* |
+
+**¿Cuánto del escalón de verdes ×2,44 queda en L3 − modelo?** (método de B.4, polígono, dnn):
+- MODIS: con el L3 viejo, total +0,381 y producto +0,441. Con el L3 202611, total −0,048 y producto +0,012.
+- VIIRS: con el L3 viejo, producto +0,416. Con el L3 202611, −0,017.
+- La cobertura vale 0,000 en todos los casos.
+
+**Métricas de diatomeas del manuscrito, polígono, hasta 2024-12:**
+
+| Serie | quiebre (búsqueda) | cambio % 2005–09 → 2015–19 | amplitud estacional | composición diatomeas A → B | composición verdes A → B |
+|---|---|---|---|---|---|
+| L3 viejo (manuscrito) | 2012-10, ×0,455 | −59,2 % | −48,3 % | 28,1 → 10,1 % | 33,8 → 55,8 % |
+| **L3 202611** | **2012-03, ×0,684** | **−44,4 %** | **−36,6 %** | **28,1 → 26,1 %** | **33,8 → 34,4 %** |
+| L4 202611 | 2008-07, ×0,772 | −31,1 % | −21,5 % | 21,6 → 24,5 % | 36,3 → 34,4 % |
+| dnn MODIS | 2012-08, ×0,80 | −23,4 % | −12,1 % | 18,6 → 18,3 % | 35,1 → 33,8 % |
+
+Con ≥ 10 km de la costa, el L3 202611 da −38,1 % y su búsqueda de escalón cae en 2008-07 (×0,75; Pettitt 2009-05).
+
+**Lectura:**
+1. **El escalón de verdes ×2,44, el de Prochlorococcus ×8,95 y el cambio de composición del manuscrito (diatomeas 28 → 10 %, verdes 34 → 56 %) son artefactos de la versión vieja del producto en el periodo OLCI.** El reprocesamiento 202611 los elimina tanto en L3 como en L4.
+2. **El tipo de producto (L3 frente a L4) apenas importa en 2016.** Con la misma versión, L3 − L4 no salta en el polígono (|salto| ≤ 0,06) y en la costa queda en ≤ 0,10.
+3. **La cobertura no explica el artefacto:** la cobertura del L3 es la misma en las dos versiones (−12 puntos en 2016-05 en ambas).
+4. **Lo que sí distingue a L3 de L4 es una deriva lenta antes de 2016** en diatomeas y microplancton (−0,02 log10 por década en el polígono). Es la misma en ambas versiones, porque son idénticas antes de 2016.
+5. **El descenso de diatomeas alrededor de 2012 sobrevive en todas las series, pero su magnitud depende del producto:** −44 % (L3 202611), −31 % (L4 202611) y −20 a −25 % (modelo de un solo sensor), frente al −59 % del manuscrito. Ninguna serie corregida muestra cambio de composición. **Baja la biomasa de diatomeas, no su proporción.**
