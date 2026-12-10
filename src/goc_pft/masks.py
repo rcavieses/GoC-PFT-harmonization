@@ -26,6 +26,27 @@ def polygon_mask(lat: xr.DataArray, lon: xr.DataArray, geojson_file: str | Path)
     return xr.DataArray(inside.reshape(lon2d.shape), coords={"lat": lat, "lon": lon}, dims=("lat", "lon"))
 
 
+def shapefile_mask(lat: xr.DataArray, lon: xr.DataArray, shp_file: str | Path) -> xr.DataArray:
+    """True for grid cells whose centre falls inside the union of the shapefile polygons.
+
+    Same test as the manuscript (pyshp + shapely.contains_xy on pixel centres); with
+    regionmarinamx.shp it keeps 13,928 pixels of the GlobColour 4 km grid.
+    """
+    import shapefile
+    import shapely
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+
+    geoms = []
+    for shp in shapefile.Reader(str(shp_file)).shapes():
+        parts = list(shp.parts) + [len(shp.points)]
+        rings = [shp.points[parts[i]:parts[i + 1]] for i in range(len(parts) - 1)]
+        geoms.append(Polygon(rings[0], rings[1:]))
+    lon2d, lat2d = np.meshgrid(lon.values, lat.values)
+    inside = shapely.contains_xy(unary_union(geoms), lon2d, lat2d)
+    return xr.DataArray(inside, coords={"lat": lat, "lon": lon}, dims=("lat", "lon"))
+
+
 def depth_mask(lat: xr.DataArray, lon: xr.DataArray, bathy_file: str | Path,
                var: str = "elevation", min_depth_m: float = 200.0) -> xr.DataArray:
     """True where the sea floor is deeper than min_depth_m (elevation <= -min_depth_m)."""
@@ -92,4 +113,9 @@ def domain_masks(ds: xr.Dataset, domains_cfg: dict, variables: list[str] | None 
         for k in domains_cfg.get("coast_km_sensitivity", []) or []:
             out[f"golfo_costa_{int(k)}km"] = gulf & (dist <= k)
             out[f"golfo_oceano_{int(k)}km"] = gulf & (dist > k)
+    shp = domains_cfg.get("manuscript_polygon")
+    if shp:
+        # The manuscript's polygon, on every pixel centre inside it (L4 land pixels included,
+        # as in the manuscript; they simply have no data).
+        out["poligono_manuscrito"] = shapefile_mask(ds["lat"], ds["lon"], shp)
     return {k: v.rename(k) for k, v in out.items()}

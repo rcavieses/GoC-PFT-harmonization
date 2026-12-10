@@ -178,6 +178,8 @@ homogeneity:
 #   merged product. coast_km_sensitivity adds golfo_costa_<km>km / golfo_oceano_<km>km.
 domains:
   gulf_polygon: data/masks/golfo_california.geojson
+  # Polygon of the manuscript (ocean_primary_production repo, regionmarinamx.shp; 13,928 px)
+  manuscript_polygon: data/masks/regionmarinamx.shp
   coast_km: 25
   coast_km_sensitivity: [10, 50]
   run: [caja_completa, golfo_total, golfo_costa, golfo_oceano]

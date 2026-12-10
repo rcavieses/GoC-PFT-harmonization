@@ -57,6 +57,7 @@ def load_config(path: str | Path | None = None, local: bool = True) -> dict:
     if region.get("polygon_file"):
         region["polygon_file"] = resolve(region["polygon_file"])
     dom = cfg.get("domains", {})
-    if dom.get("gulf_polygon"):
-        dom["gulf_polygon"] = resolve(dom["gulf_polygon"])
+    for key in ("gulf_polygon", "manuscript_polygon"):
+        if dom.get(key):
+            dom[key] = resolve(dom[key])
     return cfg

@@ -135,6 +135,8 @@ def main() -> None:
                     help="More bundles as TAG:SUFFIX, e.g. eof_modisa_2012-05_2015-04_sst:_sst")
     ap.add_argument("--period", nargs=2, default=["2015-01", "2018-12"], metavar=("START", "END"))
     ap.add_argument("--domains", nargs="*", help="Domains to compare (default: domains.run + coast-km sensitivity)")
+    ap.add_argument("--models", nargs="*", default=None,
+                    help="Only these models (names after renaming, e.g. dnn glm glm_sst rf_sst)")
     ap.add_argument("--reuse-predictions", action="store_true",
                     help="Load predict_<sensor>_<start>_<end>.nc if it has every model instead of predicting again")
     args = ap.parse_args()
@@ -145,6 +147,11 @@ def main() -> None:
     y = ecfg["pilot"]["train_year"]
     tag = args.model_tag or f"eof_{sensor}_{y}-01_{y}-12"
     rcols, pfts, models = load_models(cfg, tag, args.extra_model_tag)
+    if args.models:
+        missing = set(args.models) - set(models)
+        if missing:
+            raise ValueError(f"Unknown models {sorted(missing)}; available: {sorted(models)}")
+        models = {k: models[k] for k in args.models}
     start, end = args.period
     out = cfg["paths"]["results"] / tag
     out.mkdir(parents=True, exist_ok=True)
@@ -173,9 +180,11 @@ def main() -> None:
         for k, m in models.items():
             pred = m.predict(df, rcols)
             for p in pfts:
-                pred_ds[f"{p}_{k}"] = 10 ** to_grid(pred[f"yhat_{p}"], df, merged[p])
+                pred_ds[f"{p}_{k}"] = (10 ** to_grid(pred[f"yhat_{p}"], df, merged[p])).astype("float32")
                 if f"sd_{p}" in pred:
-                    pred_ds[f"{p}_{k}_sd_log10"] = to_grid(pred[f"sd_{p}"], df, merged[p])
+                    pred_ds[f"{p}_{k}_sd_log10"] = to_grid(pred[f"sd_{p}"], df, merged[p]).astype("float32")
+                if f"sd_epi_{p}" in pred:  # ensemble spread only (extrapolation diagnostic)
+                    pred_ds[f"{p}_{k}_sd_epi_log10"] = to_grid(pred[f"sd_epi_{p}"], df, merged[p]).astype("float32")
             print(f"  {k}: predicted", flush=True)
         pred_ds.attrs.update({"model_tag": tag, "sensor": sensor, "teacher": "GlobColour merged PFT",
                               "models": " ".join(models)})
