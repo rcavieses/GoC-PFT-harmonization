@@ -449,6 +449,9 @@ Lectura:
    sensor (solo MODIS).
 4. PROKAR y PROCHLO son provisionales: dependen de la SST.
 5. VIIRS-SNPP reproduce la divergencia de 2018: mismo mes de Pettitt y cerca del 80 % de la magnitud de MODIS. También reproduce la señal costera de 2016 en los primeros 10 km (Anexo A).
+6. **El L3 que usó el manuscrito es de la versión anterior a 202611.** Su escalón de verdes ×2,44 (2016-05), el de Prochlorococcus y el cambio de composición (diatomeas 28 → 10 %, verdes 34 → 56 %) son artefactos de esa versión. Desaparecen en la versión 202611, tanto en L3 como en L4 (Anexo B.7).
+7. **El descenso de diatomeas de 2012 es real pero más pequeño que en el manuscrito.** El modelo de un solo sensor lo ubica en 2012-08/11, con −21 a −28 % entre 2005–09 y 2015–19, según el modelo y el maestro (el manuscrito da −59 %). Baja la biomasa, no la proporción (Anexo B.5, B.3b).
+8. **Elegir L3 o L4 como maestro no cambia las conclusiones** (Anexo B.3b).
 
 ---
 
@@ -763,9 +766,61 @@ Composición: A = 2002-07 (o 2002-08) → 2011; B = 2017 → 2024.
 4. **La composición no cambia:** diatomeas 18,6 → 18,3 % y verdes 35,1 → 33,8 %. **Baja la biomasa, no la proporción.**
 5. **Coincide con el modelo de Hirata del manuscrito** (−23 a −26 %, solo biomasa). La caída adicional de diatomeas y el aumento de verdes del L3 del manuscrito corresponden a la versión vieja del producto: en el L4 202611 la composición tampoco cambia (21,6 → 24,5 %).
 
+### B.3b Modelos reentrenados con el L3 como maestro (tarea 1d)
+
+L3 − L4 no es estable antes de 2016 (B.2), así que se reentrenaron los cinco modelos (glm, rf, dnn; glm y rf con SST) para MODIS y VIIRS. Se usó el L3 del manuscrito como maestro, con el mismo periodo 2012-05 → 2015-04 y la misma prueba 2015-05 → 2016-04.
+- Antes de 2016 el L3 del manuscrito y el L3 202611 son idénticos (B.1). Por eso estos modelos sirven para las dos versiones.
+- Tags: `eof_<sensor>_2012-05_2015-04_l3` y `_l3_sst`.
+- Resultados en `C:\datos\goc-pft\results_l3teacher\`.
+
+**R² en el año de prueba** (frente al L3; con maestro L4, frente al L4):
+
+| PFT | MODIS dnn, maestro L3 | MODIS dnn, maestro L4 | MODIS glm+SST, maestro L3 | VIIRS dnn, maestro L3 |
+|---|---|---|---|---|
+| DIATO | 0,968 | 0,977 | 0,942 | 0,939 |
+| GREEN | 0,974 | 0,981 | 0,958 | 0,965 |
+| HAPTO | 0,972 | 0,960 | 0,944 | 0,959 |
+| PROCHLO | 0,699 | 0,964 | 0,684 | 0,729 |
+| PROKAR | 0,971 | 0,956 | 0,966 | 0,956 |
+
+Con L3 como maestro, el R² es parecido: algo menor en diatomeas y verdes, algo mayor en haptofitas y PROKAR. La excepción es Prochlorococcus, cuyo R² baja a 0,70; el L3 diario promediado es más ruidoso que el L4 interpolado.
+
+**Saltos de la diferencia GlobColour − dnn, polígono, desestacionalizada** (* = p ajustada < 0,05; "maestro L3/L4" = modelo entrenado con ese producto; "ref." = producto que se compara):
+
+| PFT | fecha | maestro L3, ref. L3 | maestro L3, ref. L4 | maestro L4, ref. L3 | maestro L4, ref. L4 |
+|---|---|---|---|---|---|
+| DIATO | 2012-05 | −0,058* | −0,051* | −0,060* | −0,054 |
+| DIATO | 2016-05 | −0,198 | +0,047 | −0,211* | +0,034 |
+| DIATO | 2018-05 | +0,240* | +0,229* | +0,231* | +0,220* |
+| MICRO | 2018-05 | +0,219* | +0,196* | +0,210* | +0,187* |
+| DINO | 2018-05 | +0,192* | +0,126* | +0,184* | +0,118* |
+| GREEN | 2016-05 | +0,023 | +0,037 | +0,020 | +0,034 |
+| GREEN | 2018-05 | +0,113* | +0,065 | +0,108* | +0,060 |
+| PROCHLO | 2016-05 | +0,851* | +0,138* | +0,867* | +0,154* |
+
+- **En la costa ≤ 10 km y en `golfo_total`** las diferencias entre maestros también son ≤ 0,03. Ejemplos con MODIS en la costa: verdes en 2016 +0,557 frente a +0,567; diatomeas en 2016 −0,538 frente a −0,520.
+- **Con VIIRS** las diferencias entre maestros son ≤ 0,015.
+- **Descomposición del escalón de verdes ×2,44** (B.4), MODIS dnn: producto +0,448 frente a +0,441 y modelo −0,066 frente a −0,060.
+
+**Métricas de diatomeas con los modelos entrenados con L3** (polígono, hasta 2024-12):
+
+| Serie | Pettitt | escalón | cambio % 2005–09 → 2015–19 | sin meses marcados (balanceado) | 2008–11 → 2015–19 | amplitud | diatomeas A → B | verdes A → B |
+|---|---|---|---|---|---|---|---|---|
+| dnn MODIS, maestro L3 | 2012-11 | 2012-08, ×0,76 | −27,8 % | −24,7 % | −28,4 % | −25,3 % | 22,2 → 20,9 % | 34,5 → 33,5 % |
+| glm+SST MODIS, maestro L3 | 2012-11 | 2012-11, ×0,82 | −24,6 % | −23,4 % | −24,4 % | −26,5 % | 22,4 → 21,8 % | 34,5 → 33,3 % |
+| dnn MODIS, maestro L4 (B.5) | 2012-08 | 2012-08, ×0,80 | −23,4 % | −20,1 % | −24,8 % | −12,1 % | 18,6 → 18,3 % | 35,1 → 33,8 % |
+
+Con la máscara de profundidad ≥ 50 m y ≥ 10 km, el dnn entrenado con L3 da −32,8 %, escalón ×0,70 en 2012-10 y diatomeas 19,4 → 17,5 %.
+
+**Lectura:**
+- **El maestro no cambia ningún salto en más de 0,03 log10**, ni la fecha del quiebre de 2012.
+- Con L3 como maestro, el descenso de diatomeas es algo mayor (−25 a −28 % frente a −21 a −23 %) y la caída de la amplitud estacional también (−25 % frente a −12 %). La composición sigue casi estable (22 → 21 %).
+- Esto es coherente con la deriva L3 − L4 de diatomeas antes de 2016 (B.2): el L3 enseña al modelo una relación Rrs → diatomeas algo más empinada.
+- **Las conclusiones de B.3–B.5 se mantienen.**
+
 ### B.6 Pendiente
 
-1. **Modelos reentrenados con el L3 del manuscrito como maestro** (en curso). Al terminar: predicciones 2002–2025, tabla B.3b de saltos L3/L4 con esos modelos y comparación con B.3.
+1. Revisar si la composición del manuscrito (24,6 % en el periodo A) se calculó sobre el rectángulo y no sobre el polígono (B.5).
 
 ### B.7 Versión frente a tipo de producto: L3 202611
 
