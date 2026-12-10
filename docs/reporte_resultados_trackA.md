@@ -590,3 +590,177 @@ El glm con SST y el rf con SST dan los mismos signos y significancias en casi to
    - Con VIIRS aparece además en 2018 un salto negativo (−0,09*) en ambos grupos que con MODIS no era significativo.
    - Ambos grupos dependen de la SST (§5.2), así que no conviene interpretarlos sin validación in situ.
 5. **2022 en picoplancton (nuevo, por revisar).** Con VIIRS, Pettitt sitúa un cambio pequeño en PICO en 2022-04/05, significativo en la dnn (−0,05*) y en el glm (−0,10*). Con MODIS el glm ya ubicaba un cambio en 2022-01, pero entonces podía atribuirse a la deriva orbital de MODIS. VIIRS no tiene esa deriva, por lo que esa explicación no basta. Puede ser un cambio en el procesamiento de GlobColour/OLCI o un cambio real. No debe interpretarse sin revisar la documentación de versiones de CMEMS.
+
+---
+
+## Anexo B. Producto L3 del manuscrito y reconstrucción desde 2002
+
+Resultados en `C:\datos\goc-pft\results_2002\` (`l3_compare_ms\`, `ms_metrics\`, `eof_modisa_2012-05_2015-04\` y `eof_viirsn_2012-05_2015-04\`).
+
+### B.0 Datos
+
+- **L3 del manuscrito.** Es el archivo diario de la máquina virtual (`pft_golfo_california_2000_2024.nc` y `_2025.nc`), agregado a mensual allí con `scripts/l3_01b_monthly_from_daily_file.py`: por píxel, media de los días válidos del mes, más el número de días válidos.
+  - Reproduce la serie del polígono del manuscrito (`pft_monthly_statistics_poligono.nc`) con una diferencia relativa ≤ 3·10⁻⁷ en los 270 meses.
+  - También reproduce sus cifras: escalón de verdes ×2,44 en 2016-05, quiebre de diatomeas ×0,455 en 2012-10, −59,2 % y amplitud estacional −48,3 %.
+- **Máscaras del manuscrito** (`mascaras.npz`), recortadas a la caja:
+  - polígono, 13.928 píxeles; coincide con `regionmarinamx.shp` en nuestra malla;
+  - profundidad ≥ 50 m y ≥ 10 km de la costa (10.033 píxeles).
+- **Polígono del manuscrito frente a `golfo_total`:** 13.433 píxeles en común, 495 solo en el del manuscrito (286 de ellos son tierra en L4) y 51 solo en `golfo_total`.
+- **Reconstrucción MODIS-Aqua 2002-08 → 2025-12** con los modelos ya entrenados (2012-05 → 2015-04, sin reentrenar). NASA no tiene SST de MODIS para 2002-07, ni diurna ni nocturna, así que la serie empieza un mes después que la del manuscrito.
+
+### B.1 Hallazgo: el L4 que usa el Track A es una versión más nueva del producto
+
+El L4 se descargó en diciembre de 2026 y corresponde a la versión **202611** de Copernicus Marine. El L3 del manuscrito es de la versión anterior.
+
+En el L3 diario, ambas versiones son idénticas hasta 2016-04: cociente 1,000 en todos los meses comparados. A partir de 2016-05, la versión 202611 reprocesó el periodo OLCI.
+
+| Cociente de medias geométricas en el polígono | antes de 2016 | 2016-05 DIATO | 2016-05 PROCHLO | 2018-06 PROCHLO |
+|---|---|---|---|---|
+| L3 del manuscrito / L4 202611 | 1,05–1,23 | 0,62 | 3,85 | 7,44 |
+| L3 202611 / L4 202611 | igual que arriba | 1,18 | 1,03 | (pendiente) |
+
+**Consecuencias:**
+- La comparación "L3 frente a L4" mezcla dos cosas: el cambio de versión (vieja → 202611, solo desde 2016-05) y el tipo de producto (L3 diario sin rellenar frente a L4 interpolado).
+- Para separarlas se está descargando el L3 202611 completo; queda pendiente.
+- Los modelos no se ven afectados, porque se entrenaron con 2012-05 → 2015-04, igual en ambas versiones.
+
+### B.2 L3 frente a L4 (tarea 1c)
+
+**Escalones con el método del manuscrito.** Polígono, media espacial lineal, log10, escalón forzado con efectos de mes sobre todo el registro 2002-07 → 2024-12. * = p < 0,05 (Newey-West).
+
+| PFT | 2012-05 L3 | 2012-05 L4 | 2016-05 L3 | 2016-05 L4 | 2018-05 L3 | 2018-05 L4 | búsqueda L3 | búsqueda L4 |
+|---|---|---|---|---|---|---|---|---|
+| DIATO | ×0,46* | ×0,80* | ×0,49* | ×1,07 | ×0,68* | ×1,26* | ×0,45* 2012-10 | ×0,77* 2008-07 |
+| GREEN | ×1,53* | ×0,74* | **×2,44*** | ×0,88* | ×2,35* | ×0,93 | ×2,44* 2016-05 | ×0,74* 2012-02 |
+| PICO | ×1,33* | ×0,71* | ×1,93* | ×0,81* | ×1,90* | ×0,85* | ×1,93* 2016-05 | ×0,71* 2012-02 |
+| PROCHLO | ×3,88* | ×0,75* | ×8,95* | ×0,84* | ×7,11* | ×0,81* | ×8,95* 2016-05 | ×0,72* 2012-01 |
+| DINO | ×1,35* | ×0,91 | ×1,81* | ×1,05 | ×2,00* | ×1,15* | ×1,99* 2017-11 | ×1,15* 2018-04 |
+
+Archivo: `manuscript_method_steps_L3_L4.csv`.
+
+**Estabilidad de L3 − L4 antes de 2016-05.** Serie desestacionalizada de la diferencia de medias de log10, sobre los píxeles-mes válidos en ambos productos.
+- **Polígono:** DINO, GREEN, HAPTO, PICO, PROKAR y PROCHLO son estables (Pettitt n.s. y sin tendencia). **DIATO y MICRO no lo son:** tendencia de −0,024 y −0,019 log10 por década (p < 0,001) y Pettitt en 2007-11/2008-02 (−0,02, p ajustada ≤ 0,006).
+- **Costa ≤ 10 km:** tendencias significativas en casi todos los grupos, de 0,02 a 0,06 log10 por década.
+- **Decisión:** según el criterio acordado (si no es estable, reentrenar con L3 como maestro), se reentrenaron los cinco modelos con el L3 del manuscrito. Tags `eof_<sensor>_2012-05_2015-04_l3` y `_l3_sst`; resultados en B.3b, pendientes.
+
+Archivos: `l3_minus_l4_stability_pre2016.csv` y `l3_minus_l4_breaks.csv`.
+
+**Cobertura del L3** (días-píxel válidos de DIATO; `l3_coverage.csv`, `fig_l3_minus_l4.png`):
+
+| | 2002-07 → 2012-04 | 2012-05 → 2016-04 | 2016-05 → 2018-04 | 2018-05 → 2025-12 | salto 2016-05 | salto 2018-05 |
+|---|---|---|---|---|---|---|
+| Polígono | 45,1 % | 43,2 % | 30,7 % | 57,0 % | −12,1 pts* | +17,0 pts* |
+| Costa ≤ 10 km | 38,6 % | 35,3 % | 26,5 % | 49,7 % | −7,8 pts* | +14,2 pts* |
+
+El 99,7 % de los píxeles del polígono tiene al menos un día válido cada mes. Por eso la cobertura cambia sobre todo dentro del mes (cuántos días entran en el promedio), no en el espacio.
+
+### B.3 Saltos de la diferencia GlobColour − dnn con L3 y L4 (tareas 1d y 1e)
+
+**Versión preliminar, con los modelos entrenados con L4.** La versión con los modelos entrenados con L3 se agregará en B.3b.
+- Media de log10 sobre los píxeles-mes válidos en GlobColour y el modelo; diferencia desestacionalizada; salto de 24 meses a cada lado; * = p ajustada < 0,05.
+- "L4@L3" es el L4 sobre exactamente los píxeles-mes del L3.
+
+**Polígono del manuscrito, dnn:**
+
+| PFT | 2016-05 MODIS L3 | 2016-05 MODIS L4 | 2016-05 VIIRS L3 | 2016-05 VIIRS L4 | 2018-05 MODIS L3 | 2018-05 MODIS L4 | 2018-05 VIIRS L3 | 2018-05 VIIRS L4 | Pettitt MODIS L3 | Pettitt MODIS L4 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| DIATO | −0,211* | +0,034 | −0,245* | +0,001 | +0,231* | +0,220* | +0,188 | +0,177* | 2012-01 (n.s.) | 2017-07* |
+| MICRO | −0,068 | +0,029 | −0,097 | +0,000 | +0,210* | +0,187* | +0,175* | +0,152* | 2018-04* | 2017-07* |
+| DINO | +0,124 | +0,006 | +0,106 | −0,011 | +0,184* | +0,118* | +0,161* | +0,095* | 2016-05* | 2017-07* |
+| GREEN | +0,020 | +0,034 | −0,004 | +0,009 | +0,108* | +0,060 | +0,061* | +0,014 | 2018-02* | 2018-02 |
+| HAPTO | +0,032 | −0,016 | +0,012 | −0,035 | +0,053* | +0,038 | +0,033* | +0,017 | 2017-07* | 2011-06 |
+| PICO | +0,033 | +0,004 | +0,010 | −0,019* | +0,073 | +0,034 | +0,029* | −0,009 | 2018-02* | 2012-03* |
+| PROCHLO | +0,867* | +0,154* | +0,805* | +0,091* | +0,190 | −0,013 | +0,118 | −0,085* | 2016-05* | 2012-01* |
+| PROKAR | −0,021 | −0,057* | −0,036 | −0,072* | −0,031 | −0,048 | −0,068* | −0,086* | 2012-10* | 2016-04* |
+
+**Costa ≤ 10 km, dnn, 2016-05:**
+
+| PFT | MODIS L3 | MODIS L4 | VIIRS L3 | VIIRS L4 |
+|---|---|---|---|---|
+| GREEN | +0,567* | +0,100* | +0,528* | +0,056* |
+| PICO | +0,487* | +0,062 | +0,452* | +0,022 |
+| DIATO | −0,520* | −0,182* | −0,574* | −0,225* |
+| PROCHLO | +2,013* | +0,353* | +1,937* | +0,271* |
+
+**Lectura:**
+- **L4 y L4@L3 dan el mismo salto en todos los casos** (diferencias ≤ 0,001). La cobertura espacial del L3 no explica la diferencia entre productos.
+- **Píxeles fijos (tarea 1e):** con solo los píxeles válidos en ≥ 90 % de los meses (`costa10_fijos90`, `costa25_fijos90`), los saltos cambian en ≤ 0,01. Casi todos los píxeles cumplen el criterio, así que la prueba no discrimina.
+- **Media de log10 frente a media lineal.** En la media de log10 del polígono, el salto de verdes de 2016 con L3 es pequeño (+0,02, n.s.). En la franja de 10 km es enorme (+0,57). El ×2,44 del manuscrito sale de la media lineal, que pondera los píxeles costeros de concentración alta.
+- **La divergencia de 2018 es la misma con L3 y con L4** en diatomeas, microplancton y dinoflagelados.
+- **El salto de 2016 en diatomeas, verdes, picoplancton y Prochlorococcus es mucho mayor con el L3 del manuscrito que con el L4 202611**, sobre todo en la costa. Todo indica que la versión 202611 corrige buena parte del artefacto de 2016, pero hay que confirmarlo con el L3 202611.
+- **Fin de MERIS (2012-05, MODIS):** la diferencia GlobColour − dnn salta −0,060* en diatomeas con L3 y −0,054 (n.s.) con L4. La transición de MERIS deja, a lo sumo, un artefacto pequeño (≈ −13 %).
+
+### B.4 ¿Cuánto del escalón de verdes ×2,44 queda en L3 − modelo?
+
+Método del manuscrito: polígono, media lineal, escalón forzado en 2016-05 sobre todo el registro.
+- **total** = escalón del L3;
+- **cobertura** = escalón del modelo muestreado en los píxeles-mes del L3 − escalón del modelo en todos sus píxeles;
+- **producto** = total − escalón del modelo muestreado en los píxeles-mes del L3.
+
+| | MODIS dnn (2002-08 → 2024-12) | MODIS glm+SST | VIIRS dnn (2012-05 → 2024-12) | VIIRS glm+SST |
+|---|---|---|---|---|
+| Escalón del L3 (total) | +0,381 (×2,40) | +0,381 | +0,497 (×3,14) | +0,497 |
+| Queda en L3 − modelo (producto) | **+0,441** | **+0,415** | **+0,416** | **+0,415** |
+| Explicado por cobertura espacial | 0,000 | 0,000 | 0,000 | 0,000 |
+| Modelo de un solo sensor (cambio estimado) | −0,060 [−0,085, −0,035] | −0,035 | +0,081 [+0,053, +0,108] | +0,082 |
+
+- **Con MODIS, todo el escalón queda en L3 − modelo** (116 %, porque el modelo baja algo). **Con VIIRS, el 84 %.** La cobertura espacial no explica nada.
+- **La cobertura temporal dentro del mes** (días válidos; −12 puntos en 2016-05) no se puede separar con un modelo mensual y queda dentro de "producto".
+- **Con la serie de VIIRS, que empieza en 2012, el escalón forzado absorbe también las tendencias positivas de VIIRS** (§6, tendencias). El +0,08 de VIIRS no es un cambio en 2016.
+
+Archivo: `decomposition_manuscript_steps_<sensor>.csv`.
+
+### B.5 Reconstrucción desde 2002 y métricas de diatomeas (tarea 2)
+
+**Control de extrapolación** (`eof_modisa_2012-05_2015-04\extrapolation_by_month.csv`, `fig_extrapolation.png`):
+- Por mes se calculan dos cosas: la fracción de píxeles del polígono con EOF1–4 o SST fuera del rango 0,5–99,5 % del entrenamiento, y la sd epistémica mediana de la dnn (dispersión del ensamble).
+- Un mes se marca si supera el máximo del año de prueba independiente (2015-05 → 2016-04): 13,2 % de píxeles fuera o sd epistémica de diatomeas de 0,017 log10.
+- El umbral basado en el entrenamiento también se reporta, pero es demasiado estricto: esos meses son de la muestra y el ensamble coincide en ellos por construcción.
+
+| Años | meses marcados | sd epistémica mediana (DIATO, log10) | % píxeles fuera de rango |
+|---|---|---|---|
+| 2002–2004 | 29 de 29 | 0,029–0,038 | 13–19 % |
+| 2005–2007 | 25 de 36 | 0,023–0,031 | 5 % |
+| 2008–2011 | 15 de 48 | 0,012–0,015 | 7–14 % |
+| 2012–2019 | 10 de 96 | 0,004–0,012 | 4–7 % |
+| 2020–2025 | 61 de 72 | 0,014–0,028 | 8–23 % |
+
+- La sd epistémica crece al alejarse del entrenamiento en ambas direcciones. **2002–2007 es extrapolación**, sobre todo 2002–2004. 2008–2019 es confiable.
+- Fuera de rango están sobre todo los EOF en diciembre-enero (23–26 % de los píxeles): florecimientos invernales que 2012–2015 no contiene. La SST casi nunca sale del rango.
+- Desde 2020 se suma la degradación de MODIS.
+- **Meses marcados antes de 2012-05 (70 de 117):** 2002-08 a 2005-07 completos; 2005-11 a 2006-07; 2006-09, 2006-12; 2007-01 a 2007-06, 2007-12; 2008-01, 02, 05, 06; 2009-12; 2010-01 a 03, 2010-12; 2011-01, 02, 06, 07, 11, 12; 2012-01.
+
+**Métricas del manuscrito para diatomeas** (`ms_metrics\diatom_metrics.csv`). Polígono, media lineal, 2002 → 2024-12. Los modelos de un solo sensor empiezan en 2002-08.
+
+| Serie | Pettitt | escalón (fecha, factor, p perm.) | cambio % 2005–09 → 2015–19 | ídem, solo meses no marcados* | 2008–11 → 2015–19 | amplitud estacional (antes/desde 2012) | composición diatomeas A → B | composición verdes A → B |
+|---|---|---|---|---|---|---|---|---|
+| GlobColour L3 (manuscrito) | 2012-11 | 2012-10, ×0,455, 0,002 | −59,2 % | −54,5 % | −59,4 % | −48,3 % | 28,1 → 10,1 % | 33,8 → 55,8 % |
+| GlobColour L4 202611 | 2012-02 | 2008-07, ×0,772, 0,016 | −31,1 % | −24,5 % | −33,1 % | −21,5 % | 21,6 → 24,5 % | 36,3 → 34,4 % |
+| **dnn MODIS** | **2012-08** | **2012-08, ×0,80, 0,002** | **−23,4 %** | **−20,1 %** | **−24,8 %** | **−12,1 %** | **18,6 → 18,3 %** | **35,1 → 33,8 %** |
+| glm+SST MODIS | 2012-11 | 2012-11, ×0,85, 0,002 | −21,0 % | −19,5 % | −24,0 % | −18,3 % | 18,3 → 18,1 % | 35,6 → 34,3 % |
+
+\* Estacionalmente balanceado: media de las medias por mes calendario. Los meses no marcados de 2005–2009 se concentran en verano-otoño, y sin balancear salían +1,6 % (artefacto estacional).
+
+Composición: A = 2002-07 (o 2002-08) → 2011; B = 2017 → 2024.
+
+- **Con la máscara de profundidad ≥ 50 m y ≥ 10 km del manuscrito** (10.033 px): dnn −30,3 % (balanceado sin meses marcados −25,3 %); escalón ×0,74 en 2012-08; composición de diatomeas 16,7 → 15,6 %. El L3 da −48,8 % (el manuscrito, −49 %).
+- **Solo con ≥ 10 km de la costa** (11.823 px): dnn −26,9 %.
+- **Hasta 2025-12:** mismas fechas. Escalón dnn ×0,81; amplitud −9,8 %; composición de diatomeas 18,6 → 18,6 %.
+- **Composición del L3 en el periodo A** (28,1 %): no coincide con el 24,6 % del manuscrito, aunque las verdes sí (33,8 frente a 33,9 %). Posiblemente el manuscrito calculó la composición sobre el rectángulo (`pft_monthly_statistics.nc`); hay que revisarlo.
+
+**MODIS frente a VIIRS en 2022–2025 (tarea 2f).**
+- La diferencia log10(MODIS dnn) − log10(VIIRS dnn) de diatomeas en el polígono sube en 2022-01: ×1,09, p ajustada = 0,019. Es la deriva de MODIS, de unos +9 %.
+- Con glm+SST no hay salto (×1,00).
+- Sustituyendo MODIS por VIIRS desde 2022, la composición B de diatomeas queda en 17,9 % y el escalón de 2012 en ×0,82. Las conclusiones no cambian.
+
+**Lectura:**
+1. **La serie de un solo sensor reproduce un quiebre de diatomeas en 2012:** Pettitt en 2012-08 (dnn) o 2012-11 (glm+SST), igual al del manuscrito (2012-11).
+2. **La magnitud es mucho menor:** −20 a −25 % frente a −59 %. El escalón es ×0,80–0,85 frente a ×0,46, y la reducción de la amplitud estacional es −12 a −18 % frente a −48 %.
+3. **Esa magnitud no depende de los meses extrapolados:** −20 % sin ellos y −25 % comparando 2008–2011 con 2015–2019.
+4. **La composición no cambia:** diatomeas 18,6 → 18,3 % y verdes 35,1 → 33,8 %. **Baja la biomasa, no la proporción.**
+5. **Coincide con el modelo de Hirata del manuscrito** (−23 a −26 %, solo biomasa). La caída adicional de diatomeas y el aumento de verdes del L3 del manuscrito corresponden a la versión vieja del producto: en el L4 202611 la composición tampoco cambia (21,6 → 24,5 %).
+
+### B.6 Pendiente
+
+1. **Modelos reentrenados con el L3 del manuscrito como maestro** (en curso). Al terminar: predicciones 2002–2025, tabla B.3b de saltos L3/L4 con esos modelos y comparación con B.3.
+2. **L3 202611 completo** (descarga en curso), para separar el efecto de la versión (L3 viejo − L3 202611) del tipo de producto (L3 202611 − L4 202611).
