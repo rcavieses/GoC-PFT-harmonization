@@ -684,7 +684,10 @@ El 99,7 % de los píxeles del polígono tiene al menos un día válido cada mes.
 
 **Lectura:**
 - **L4 y L4@L3 dan el mismo salto en todos los casos** (diferencias ≤ 0,001). La cobertura espacial del L3 no explica la diferencia entre productos.
-- **Píxeles fijos (tarea 1e):** con solo los píxeles válidos en ≥ 90 % de los meses (`costa10_fijos90`, `costa25_fijos90`), los saltos cambian en ≤ 0,01. Casi todos los píxeles cumplen el criterio, así que la prueba no discrimina.
+- **Píxeles fijos (tarea 1e):**
+  - Con los píxeles con dato en ≥ 90 % de los meses (1.754 de 1.868 en la franja de 10 km; 4.431 de 4.546 en la de 25 km), los saltos cambian en ≤ 0,014.
+  - Con los píxeles con dato en el 100 % de los meses (1.191 y 3.718), los saltos de 2016 con L3 son algo **mayores**: verdes +0,645 frente a +0,567 (MODIS) y +0,601 frente a +0,528 (VIIRS); picoplancton +0,557 frente a +0,487; Prochlorococcus +2,11 frente a +2,01.
+  - El artefacto costero de 2016 no se debe a que cambie el conjunto de píxeles con dato.
 - **Media de log10 frente a media lineal.** En la media de log10 del polígono, el salto de verdes de 2016 con L3 es pequeño (+0,02, n.s.). En la franja de 10 km es enorme (+0,57). El ×2,44 del manuscrito sale de la media lineal, que pondera los píxeles costeros de concentración alta.
 - **La divergencia de 2018 es la misma con L3 y con L4** en diatomeas, microplancton y dinoflagelados.
 - **El salto de 2016 en diatomeas, verdes, picoplancton y Prochlorococcus es mucho mayor con el L3 del manuscrito que con el L4 202611**, sobre todo en la costa. Todo indica que la versión 202611 corrige buena parte del artefacto de 2016, pero hay que confirmarlo con el L3 202611.
