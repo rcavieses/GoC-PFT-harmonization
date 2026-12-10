@@ -38,14 +38,14 @@ Mensaje de la figura:
 - La variabilidad natural común a GlobColour y al modelo se cancela en la diferencia.
 - En **mayo de 2016** la diferencia no muestra saltos significativos en la media del Golfo para
   diatomeas, microplancton, dinoflagelados, verdes, haptofitas y picoplancton.
-- Desde **inicios de 2018** (Pettitt entre noviembre de 2017 y abril de 2018 para diatomeas,
-  microplancton, dinoflagelados y verdes), GlobColour se
-  separa del modelo de forma persistente:
-  - diatomeas: +0,22 log10 (≈ +66 %);
-  - microplancton: +0,19;
-  - dinoflagelados: +0,12;
-  - verdes: +0,06;
-  - haptofitas: +0,04.
+- Desde **inicios de 2018** GlobColour se separa del modelo de forma persistente en tres grupos,
+  con los dos sensores (MODIS / VIIRS-SNPP; Pettitt entre diciembre de 2017 y abril de 2018):
+  - diatomeas: +0,22 / +0,18 log10 (≈ +66 % / +51 %);
+  - microplancton: +0,19 / +0,15;
+  - dinoflagelados: +0,12 / +0,10.
+- **Verdes y haptofitas dependen del sensor:** con MODIS saltan +0,06 y +0,04 en 2018, pero con
+  VIIRS solo +0,014 y +0,017 y Pettitt no cae en 2018 (2023-01 y 2018-09, n.s.). No se cuentan
+  entre las divergencias firmes de 2018.
 
 Figuras complementarias:
 - `<dominio>\fig_compare_<PFT>.png`: series de GlobColour y de los cinco modelos, y la
@@ -383,14 +383,16 @@ concentrados en la costa.
 
 **2018: divergencia del producto basado en OLCI desde inicios de 2018.**
 - En el Golfo completo, la diferencia GlobColour − modelo salta con significancia en mayo de 2018
-  en diatomeas (+0,22*), microplancton (+0,19*), dinoflagelados (+0,12*), verdes (+0,06*) y
-  haptofitas (+0,04*).
+  en diatomeas (+0,22*), microplancton (+0,19*) y dinoflagelados (+0,12*); con VIIRS, +0,18*,
+  +0,15* y +0,10* (Anexo A).
+- Verdes (+0,06*) y haptofitas (+0,04*) también saltan con MODIS, pero con VIIRS el salto es de
+  +0,014 y +0,017 y Pettitt no cae en 2018: quedan como **dependientes del sensor**.
 - Los tres modelos dan lo mismo (dnn, glm y glm + SST), igual en costa y océano, con cualquier
   umbral.
 - Las fechas de Pettitt caen entre **noviembre de 2017 y abril de 2018** para diatomeas,
   microplancton, dinoflagelados y verdes, es decir, **antes** de mayo de 2018. Las haptofitas
   caen entre junio y septiembre de 2018.
-- **No atribuirlo a OLCI-B** mientras la réplica con VIIRS no lo confirme. La redacción correcta
+- **No atribuirlo a OLCI-B:** VIIRS confirma la fecha, pero no la causa. La redacción correcta
   es "divergencia del producto basado en OLCI a partir de inicios de 2018".
 - La divergencia persiste hasta 2025 (figura principal, panel a).
 
@@ -407,6 +409,31 @@ concentrados en la costa.
 - PROCHLO muestra el salto más grande de 2016 en la costa (≤ 10 km: +0,35*). Habrá que
   confirmarlo con VIIRS antes de interpretarlo.
 
+### Tendencias 2014-05 → 2021-12 en el Golfo (`golfo_total`)
+
+Tabla nueva; el reporte no traía una tabla de tendencias anterior.
+- Método (el del manuscrito, §3.3e): serie regional de log10 desestacionalizada, MCO contra el tiempo con errores de Newey-West (12 rezagos).
+- Pendiente en % por década, 10^(10·b) − 1, con IC 95 %. * = p < 0,05.
+- Script `scripts/trackA_trends.py`; archivo `golfo_total	rends_2014-05_2021-12.csv` de cada carpeta de resultados.
+- Periodo elegido para evitar la deriva de MODIS (desde 2022).
+
+| PFT | GlobColour L4 | dnn VIIRS | glm+SST VIIRS | GC − dnn VIIRS | dnn MODIS | glm+SST MODIS | GC − dnn MODIS |
+|---|---|---|---|---|---|---|---|
+| DIATO | +305 [+203, +442]* | +80 [+48, +119]* | +75 [+45, +112]* | +125* | +27 [+4, +54]* | +45 [+16, +81]* | +219* |
+| MICRO | +239 [+158, +345]* | +70 [+41, +104]* | +65 [+38, +97]* | +100* | +26 [+6, +51]* | +46 [+17, +81]* | +168* |
+| DINO | +123 [+77, +182]* | +50 [+29, +75]* | +49 [+28, +73]* | +49* | +23 [+6, +43]* | +38 [+14, +66]* | +81* |
+| GREEN | +67 [+52, +83]* | +49 [+34, +64]* | +47 [+34, +61]* | +12* | +1 [−8, +12] | +15 [+1, +31]* | +64* |
+| HAPTO/NANO | +41 [+28, +55]* | +42 [+30, +55]* | +41 [+29, +53]* | −1 | +17 [+7, +29]* | +26 [+15, +39]* | +20* |
+| PICO | +22 [+10, +35]* | +35 [+24, +47]* | +35 [+25, +45]* | −10* | −5 [−13, +3] | +10 [−5, +26] | +29* |
+| PROKAR* | −43 [−53, −32]* | +7 [−1, +15] | +9 [+1, +17]* | −47* | −20 [−24, −16]* | −16 [−22, −10]* | −29* |
+| PROCHLO* | −13 [−35, +16] | −6 [−23, +13] | −12 [−29, +8] | −7 | −51 [−57, −44]* | −46 [−53, −38]* | +78* |
+
+Lectura:
+- La tendencia de GlobColour en diatomeas y microplancton (+305 % y +239 % por década) es entre 2 y 4 veces la de cualquier modelo de un solo sensor. La diferencia GlobColour − modelo tiene tendencia significativa en ambos sensores. Gran parte de la tendencia de GlobColour en 2014–2021 es el escalón de 2018 y no debe interpretarse como cambio biológico.
+- **Los dos sensores no coinciden en la magnitud de las tendencias.** VIIRS da tendencias positivas mayores que MODIS en todos los grupos (diatomeas +80 frente a +27 % por década; verdes +49 frente a +1). Los saltos de 2016 y 2018 sí coinciden (Anexo A), pero las tendencias lentas, no.
+- Posibles causas: deriva de calibración radiométrica de alguno de los dos sensores dentro de 2014–2021, o mayor sensibilidad de la extrapolación del modelo de VIIRS. Hasta resolverlo, una tendencia de un solo sensor en 2014–2021 debe darse con los dos sensores como intervalo, no con uno solo.
+- Que la tendencia de PROKAR cambie de signo según el sensor confirma que es provisional.
+
 ---
 
 ## 7. Resumen para el texto
@@ -416,9 +443,10 @@ concentrados en la costa.
 2. En la media del Golfo, el cambio a OLCI de mayo de 2016 no se detecta para la mayoría de los
    grupos. Sí aparece en la franja costera para verdes y haptofitas (y, con cautela, para
    Prochlorococcus).
-3. Desde inicios de 2018, GlobColour se separa del modelo en diatomeas, microplancton,
-   dinoflagelados, verdes y haptofitas, y la diferencia persiste hasta 2025. En diatomeas alcanza
-   +0,22 log10.
+3. Desde inicios de 2018, GlobColour se separa del modelo en diatomeas, microplancton y
+   dinoflagelados con los dos sensores, y la diferencia persiste hasta 2025. En diatomeas alcanza
+   +0,22 log10 con MODIS y +0,18 con VIIRS. En verdes y haptofitas el salto de 2018 depende del
+   sensor (solo MODIS).
 4. PROKAR y PROCHLO son provisionales: dependen de la SST.
 5. VIIRS-SNPP reproduce la divergencia de 2018: mismo mes de Pettitt y cerca del 80 % de la magnitud de MODIS. También reproduce la señal costera de 2016 en los primeros 10 km (Anexo A).
 
@@ -475,9 +503,9 @@ Código: repositorio `GoC-PFT-harmonization`.
 - Xi, H., et al. (2020). Global retrieval of phytoplankton functional types based on empirical
   orthogonal functions using CMEMS GlobColour merged products and further extension to OLCI data.
   *Remote Sensing of Environment*, 240, 111704.
-- Xi, H., et al. (2025). Corrección de los PFT de OLCI respecto al producto *merged* (evidencia de
-  la inconsistencia entre ambos y base del Track B). El agente redactor debe completar la
-  referencia exacta.
+- Xi, H., Bretagnon, M., Mehdipour, E., Demaria, J., Mangin, A., & Bracher, A. (2025).
+  Consistent long-term observations of surface phytoplankton functional types from space.
+  *State of the Planet*, 6-osr9, 7.
 - Pettitt, A. N. (1979). A non-parametric approach to the change-point problem. *Applied
   Statistics*, 28(2), 126–135.
 - Lakshminarayanan, B., Pritzel, A., & Blundell, C. (2017). Simple and scalable predictive

@@ -16,6 +16,12 @@ dependencies:
   - joblib
   - pyyaml
   - matplotlib
+  - statsmodels
+  - shapely>=2
+  - pyshp
+  - h5netcdf
+  - fsspec
+  - aiohttp
   - pytorch
   - copernicusmarine
   - earthaccess

@@ -21,10 +21,13 @@ dependencies = [
   "pyyaml",
   "matplotlib",
   "torch",
+  "statsmodels",
+  "shapely>=2",
+  "pyshp",
 ]
 
 [project.optional-dependencies]
-download = ["copernicusmarine>=2", "earthaccess"]
+download = ["copernicusmarine>=2", "earthaccess", "fsspec", "aiohttp", "h5netcdf"]
 dev = ["pytest"]
 
 [tool.setuptools.packages.find]
