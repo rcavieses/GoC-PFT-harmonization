@@ -60,6 +60,11 @@ def main() -> None:
     ap.add_argument("--pred-check", default=None)
     ap.add_argument("--l3", default=None)
     ap.add_argument("--models", nargs="+", default=["dnn", "glm_sst"])
+    ap.add_argument("--ms-masks", default=None,
+                    help="Manuscript masks cut to the box (l3_01b ..._masks.nc): adds the depth >= 50 m and "
+                         ">= 10 km mask of the manuscript (m_d_prof_ge50m_y_dist_ge10km)")
+    ap.add_argument("--flags", default=None,
+                    help="extrapolation_by_month.csv: adds the % change computed only on unflagged months")
     ap.add_argument("--n-perm", type=int, default=500)
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
@@ -73,6 +78,13 @@ def main() -> None:
     poly = doms["poligono_manuscrito"]
     dist = coast_distance_km(land_from_product(L4, pfts))
     masks = {"poligono": poly, "poligono_dist_ge10km": poly & (dist >= 10)}
+    if a.ms_masks:
+        K = xr.open_dataset(a.ms_masks).reindex(lat=L4.lat, lon=L4.lon, method="nearest", tolerance=1e-3)
+        masks["poligono_prof50_dist10"] = K["m_d_prof_ge50m_y_dist_ge10km"].fillna(0).astype(bool)
+    ok_months = None
+    if a.flags:
+        fl = pd.read_csv(a.flags, index_col=0, parse_dates=True)
+        ok_months = fl.index[~fl["flag"].astype(bool)]
     pd.Series({k: int(v.sum()) for k, v in masks.items()}).to_csv(out / "mask_pixels.csv")
 
     pred = xr.open_dataset(a.pred)
@@ -94,7 +106,16 @@ def main() -> None:
         for end in ("2024-12", "2025-12"):
             if D.index.max() < pd.Timestamp(end):
                 continue
-            rows.append({"mask": mname, "series": src, "end": end, **metrics(D, end, a.n_perm)})
+            r = {"mask": mname, "series": src, "end": end, **metrics(D, end, a.n_perm)}
+            if ok_months is not None and src in a.models:
+                # Unflagged months only, seasonally balanced (they cluster in summer-autumn before 2008)
+                pc, nm = mm.pct_change_balanced(D["DIATO"], keep=ok_months)
+                r["pct_2005_09_to_2015_19_unflagged_balanced"] = pc
+                r["n_calendar_months_unflagged"] = nm
+                r["n_unflagged_2005_09"] = int(D["DIATO"].reindex(ok_months)["2005":"2009"].notnull().sum())
+                r["pct_2005_09_to_2015_19_balanced_all"] = mm.pct_change_balanced(D["DIATO"])[0]
+                r["pct_2008_11_to_2015_19"] = mm.pct_change(D["DIATO"], a=("2008", "2011"))
+            rows.append(r)
             print(mname, src, end, flush=True)
 
     if a.pred_check:

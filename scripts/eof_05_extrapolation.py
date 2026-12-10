@@ -6,7 +6,9 @@ Per month, inside a domain (default: the manuscript polygon):
   * median epistemic sd of the DNN (spread of the ensemble means, log10) per PFT, read from the
     predictions file of eof_03_predict_compare.py (<PFT>_dnn_sd_epi_log10).
 A month is flagged when its out-of-range fraction or its median DIATO epistemic sd exceeds the
-largest monthly value of the training period.
+largest monthly value of the reference period, by default the independent test year 2015-05..2016-04
+(out of sample, transfer R2 0.95-0.98). The training months are in-sample (the ensemble agrees on them
+by construction), so a training-based threshold is also reported but is stricter than warranted.
 
 Usage:
   python scripts/eof_05_extrapolation.py --config <cfg> --sensor modisa \
@@ -53,6 +55,7 @@ def main() -> None:
     ap.add_argument("--pred", required=True)
     ap.add_argument("--period", nargs=2, default=["2002-07", "2025-12"])
     ap.add_argument("--train", nargs=2, default=["2012-05", "2015-04"])
+    ap.add_argument("--ref", nargs=2, default=["2015-05", "2016-04"], help="Reference period for the flags")
     ap.add_argument("--domain", default="poligono_manuscrito")
     ap.add_argument("--n-eof", type=int, default=4)
     ap.add_argument("--out", default=None)
@@ -86,20 +89,22 @@ def main() -> None:
         if v in pred:
             ex[f"sd_epi_{p}"] = pred[v].where(dom).median(("lat", "lon")).to_series().reindex(ex.index)
     is_tr = (ex.index >= a.train[0]) & (ex.index <= pd.Timestamp(a.train[1]))
-    thr_out, thr_sd = ex.loc[is_tr, "out_any"].max(), ex.loc[is_tr, "sd_epi_DIATO"].max()
+    is_ref = (ex.index >= a.ref[0]) & (ex.index <= pd.Timestamp(a.ref[1]))
+    ex["flag_train"] = (ex["out_any"] > ex.loc[is_tr, "out_any"].max()) |         (ex["sd_epi_DIATO"] > ex.loc[is_tr, "sd_epi_DIATO"].max())
+    thr_out, thr_sd = ex.loc[is_ref, "out_any"].max(), ex.loc[is_ref, "sd_epi_DIATO"].max()
     ex["flag_out"] = ex["out_any"] > thr_out
     ex["flag_sd"] = ex["sd_epi_DIATO"] > thr_sd
     ex["flag"] = ex["flag_out"] | ex["flag_sd"]
     ex.attrs = {}
     ex.to_csv(out / "extrapolation_by_month.csv")
-    print(f"training max: out_any {thr_out:.3f}, sd_epi DIATO {thr_sd:.4f}")
+    print(f"reference max ({a.ref[0]}..{a.ref[1]}): out_any {thr_out:.3f}, sd_epi DIATO {thr_sd:.4f}")
     print("flagged months before 2012-05:", [f"{t:%Y-%m}" for t in ex.index[ex.flag & (ex.index < "2012-05")]])
 
     fig, ax = plt.subplots(2, 1, figsize=(10, 5), sharex=True)
     ax[0].plot(ex.index, 100 * ex["out_eof"], lw=0.8, label=f"EOF1-{a.n_eof} outside")
     ax[0].plot(ex.index, 100 * ex["out_sst"], lw=0.8, label="SST outside")
     ax[0].plot(ex.index, 100 * ex["out_any"], lw=1.2, color="k", label="any")
-    ax[0].axhline(100 * thr_out, color="C3", ls=":", lw=0.8, label="training max")
+    ax[0].axhline(100 * thr_out, color="C3", ls=":", lw=0.8, label="reference max")
     ax[0].set_ylabel("% pixels outside\n0.5-99.5 % training range"); ax[0].legend(fontsize=7, ncol=4)
     ax[1].plot(ex.index, ex["sd_epi_DIATO"], lw=0.9, label="DIATO")
     ax[1].axhline(thr_sd, color="C3", ls=":", lw=0.8)

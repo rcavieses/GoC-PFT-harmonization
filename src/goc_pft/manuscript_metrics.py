@@ -95,6 +95,19 @@ def pct_change(s: pd.Series, a=("2005", "2009"), b=("2015", "2019")) -> float:
     return float(100 * (s[b[0]:b[1]].mean() / s[a[0]:a[1]].mean() - 1))
 
 
+def pct_change_balanced(s: pd.Series, a=("2005", "2009"), b=("2015", "2019"), keep=None) -> tuple[float, int]:
+    """% change between periods using only the months in `keep` (e.g. not flagged for extrapolation),
+    seasonally balanced: mean of the calendar-month means, over the calendar months present in both
+    periods. Returns (% change, number of calendar months used)."""
+    x = s if keep is None else s.reindex(pd.DatetimeIndex(keep)).dropna()
+    ca = x[a[0]:a[1]].groupby(x[a[0]:a[1]].index.month).mean()
+    cb = x[b[0]:b[1]].groupby(x[b[0]:b[1]].index.month).mean()
+    common = ca.index.intersection(cb.index)
+    if len(common) == 0:
+        return float("nan"), 0
+    return float(100 * (cb[common].mean() / ca[common].mean() - 1)), len(common)
+
+
 def seasonal_amplitude(s: pd.Series, split: str = "2012") -> dict:
     """Robust STL (period 12) on the linear series trimmed to valid months; amplitude = range of the
     mean seasonal cycle before `split` and from `split` on (stl_recortado.py)."""
