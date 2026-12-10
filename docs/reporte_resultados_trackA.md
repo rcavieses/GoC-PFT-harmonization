@@ -8,7 +8,7 @@ Versión del 9 de diciembre de 2026 (reemplaza la anterior). Cambios respecto a 
 - el análisis se restringe al **Golfo** y se separa en **costa y océano**;
 - la simulación se extiende hasta **diciembre de 2025**.
 
-La réplica con VIIRS-SNPP está en curso (§8).
+La réplica con VIIRS-SNPP está terminada (**Anexo A**). VIIRS confirma la divergencia de 2018 con un segundo sensor.
 
 ---
 
@@ -420,19 +420,17 @@ concentrados en la costa.
    dinoflagelados, verdes y haptofitas, y la diferencia persiste hasta 2025. En diatomeas alcanza
    +0,22 log10.
 4. PROKAR y PROCHLO son provisionales: dependen de la SST.
+5. VIIRS-SNPP reproduce la divergencia de 2018: mismo mes de Pettitt y cerca del 80 % de la magnitud de MODIS. También reproduce la señal costera de 2016 en los primeros 10 km (Anexo A).
 
 ---
 
 ## 8. Advertencias y trabajo en curso
 
-- **Réplica con VIIRS-SNPP (en curso):** mismo procedimiento con VIIRS-SNPP (410, 443, 486, 551 y
-  671 nm, más su SST). Al terminar se le aplicará el mismo análisis de la diferencia por dominio y
-  se agregará un anexo a este reporte. Si VIIRS reproduce la divergencia de 2018, la conclusión
-  no depende del sensor. Resultados en `C:\datos\goc-pft\results\eof_viirsn_2012-05_2015-04\`.
+- **Réplica con VIIRS-SNPP:** terminada, ver Anexo A. Cuatro meses de SST de VIIRS se rellenaron con MODIS corregido.
 - **MODIS-Aqua 2022–2025:** desde 2022 el satélite ya no corrige su órbita; su hora de paso se
   retrasa y cambia la geometría solar. VIIRS será la verificación de ese tramo. Algunas fechas de
-  Pettitt del glm caen en 2022-01 (PICO, GREEN); hay que revisarlas con VIIRS antes de
-  interpretarlas.
+  Pettitt del glm caen en 2022-01 (PICO, GREEN). VIIRS también ubica un cambio en PICO en 2022-04/05,
+  así que no se explica solo por la deriva de MODIS (Anexo A.3, punto 5).
 - **Sin validación in situ** (ver circularidad, §2).
 - **Resolución de la prueba de saltos:** con 24 meses por lado y autocorrelación, la mitad del
   intervalo del 95 % es de 0,02–0,10 log10 (mediana 0,04). Un salto de 2016 por debajo de eso no se detecta en la media
@@ -458,6 +456,7 @@ Carpeta: `C:\datos\goc-pft\results\eof_modisa_2012-05_2015-04\`
 | `transfer.csv`, `cv_summary.csv`, `dnn_calibration.csv` | Validación (§5) |
 | `..\eof_modisa_2012-05_2015-04_sst\transfer.csv`, `glm_terms.csv` | glm y rf con SST (§5.2) |
 | `..\diag\mask_check.png`, `domain_pixels.csv` | Dominios |
+| `C:\datos\goc-pft\results\eof_viirsn_2012-05_2015-04\` (y `..._sst`) | Réplica VIIRS-SNPP, misma estructura (Anexo A) |
 
 Los archivos de la versión anterior (`compare_*.csv`, `fig_compare_*.png` y
 `predict_modisa_2014-05_2021-12.nc` en la carpeta raíz, caja completa 2014–2021) se conservan
@@ -483,3 +482,83 @@ Código: repositorio `GoC-PFT-harmonization`.
   Statistics*, 28(2), 126–135.
 - Lakshminarayanan, B., Pritzel, A., & Blundell, C. (2017). Simple and scalable predictive
   uncertainty estimation using deep ensembles. *NeurIPS*.
+
+---
+
+## Anexo A. Réplica con VIIRS-SNPP
+
+Mismo procedimiento que con MODIS-Aqua:
+- entrenamiento 2012-05 → 2015-04 contra GlobColour *merged*, prueba independiente en 2015-05 → 2016-04 y simulación 2014-05 → 2025-12;
+- mismos dominios y misma prueba de saltos sobre la diferencia GlobColour − modelo;
+- datos: reflectancia de VIIRS-SNPP en 410, 443, 486, 551 y 671 nm (`VIIRSN_L3m_RRS`) y su SST diurna (`VIIRSN_L3m_SST`), mensuales a 4 km.
+
+Resultados en `C:\datos\goc-pft\results\eof_viirsn_2012-05_2015-04\`, con la misma estructura que la carpeta de MODIS (§9). La figura equivalente a la principal es `fig_main_results_golfo_total.png` / `.pdf` de esa carpeta y sirve como figura suplementaria.
+
+**Relleno de SST.** A NASA le faltan 4 meses del producto mensual de SST de VIIRS-SNPP: 2015-05, 2016-06, 2024-01 y 2024-11. Esos meses se rellenaron con la SST de MODIS-Aqua, a la que se sumó la diferencia media VIIRS − MODIS de cada píxel y mes del año, calculada en 2012-05 → 2021-12. En la media regional esa diferencia va de −0,13 a +0,13 °C según el mes.
+- 2015-05 cae en el año de prueba; debe mencionarse en métodos.
+- El archivo apilado lleva los meses rellenados en sus atributos. El original se conserva como `viirsn_sst_4km_monthly_unfilled.bak.nc` y el script es `C:\datos\goc-pft\fill_viirs_sst.py`.
+
+### A.1 Prueba independiente 2015-05 → 2016-04 (R²)
+
+| PFT | MODIS glm | MODIS glm + SST | MODIS dnn | VIIRS glm | VIIRS glm + SST | VIIRS rf + SST | VIIRS dnn |
+|---|---|---|---|---|---|---|---|
+| DIATO | 0,934 | 0,970 | 0,977 | 0,913 | 0,968 | 0,972 | 0,977 |
+| DINO | 0,979 | 0,981 | 0,983 | 0,983 | 0,986 | 0,987 | 0,987 |
+| GREEN | 0,974 | 0,977 | 0,981 | 0,981 | 0,981 | 0,986 | 0,988 |
+| HAPTO/NANO | 0,958 | 0,958 | 0,960 | 0,965 | 0,966 | 0,974 | 0,976 |
+| MICRO | 0,953 | 0,975 | 0,980 | 0,944 | 0,976 | 0,979 | 0,982 |
+| PICO | 0,910 | 0,966 | 0,976 | 0,915 | 0,962 | 0,977 | 0,983 |
+| PROCHLO | 0,843 | 0,936 | 0,964 | 0,869 | 0,946 | 0,968 | 0,979 |
+| PROKAR | 0,455 | 0,951 | 0,956 | 0,378 | 0,932 | 0,934 | 0,949 |
+
+- VIIRS reproduce el *merged* igual o algo mejor que MODIS: la dnn llega a R² de 0,95–0,99.
+- El patrón del efecto de la SST se repite: sin SST el glm falla en PROKAR (0,38) y la SST lo lleva a 0,93.
+- Cobertura de la dnn de VIIRS: el intervalo del 95 % cubre entre 0,93 y 0,97 de los píxeles-mes retenidos, según el PFT.
+
+### A.2 Saltos de la diferencia GlobColour − dnn: MODIS frente a VIIRS
+
+Todos los valores en log10, desestacionalizados. * = p ajustado por autocorrelación < 0,05. "n.s." = no significativo.
+
+**Golfo completo (`golfo_total`):**
+
+| PFT | 2016-05 MODIS | 2016-05 VIIRS | 2018-05 MODIS | 2018-05 VIIRS | Pettitt MODIS | Pettitt VIIRS |
+|---|---|---|---|---|---|---|
+| DIATO | +0,034 | −0,000 | **+0,220*** | **+0,178*** | 2018-04* | 2018-04* |
+| MICRO | +0,029 | −0,000 | **+0,187*** | **+0,152*** | 2018-04 | 2018-04* |
+| DINO | +0,006 | −0,011 | **+0,119*** | **+0,096*** | 2018-02* | 2018-02 |
+| GREEN | +0,035 | +0,009 | +0,061* | +0,014* | 2017-12 | 2023-01 (n.s.) |
+| HAPTO/NANO | −0,015 | −0,034 | +0,038* | +0,017* | 2018-06* | 2018-09 (n.s.) |
+| PICO | +0,005 | −0,019* | +0,035 | −0,009* | 2017-12 | **2022-05*** |
+| PROCHLO | +0,155* | +0,092* | −0,014 | −0,086* | 2016-11* | 2018-08 |
+| PROKAR | −0,057* | −0,072* | −0,049 | −0,086* | 2018-03 | 2018-03* |
+
+**Franja costera y océano, 2016-05 (dnn):**
+
+| PFT | costa ≤ 10 km MODIS | costa ≤ 10 km VIIRS | costa ≤ 25 km MODIS | costa ≤ 25 km VIIRS | océano MODIS | océano VIIRS |
+|---|---|---|---|---|---|---|
+| GREEN | +0,100* | +0,056* | +0,048* | +0,013 | +0,028 | +0,007 |
+| HAPTO/NANO | +0,092* | +0,035 | +0,011 | −0,029 | −0,027 | −0,036 |
+| DIATO | −0,182* | −0,225* | −0,075 | −0,113 | +0,084 | +0,052 |
+| MICRO | −0,108* | −0,149* | −0,045 | −0,080 | +0,063 | +0,037 |
+| PROCHLO | +0,353* | +0,271* | +0,266* | +0,184* | +0,104* | +0,051 |
+
+El glm con SST y el rf con SST dan los mismos signos y significancias en casi todos los casos. Los detalles están en `compare_breaks_diff_domains.csv` de cada carpeta.
+
+### A.3 Interpretación
+
+1. **La divergencia de 2018 no depende del sensor.** VIIRS reproduce el salto de diatomeas, microplancton y dinoflagelados:
+   - Pettitt cae en el mismo mes que con MODIS (2018-04 en diatomeas y microplancton; 2018-02 en dinoflagelados);
+   - la magnitud con VIIRS es cerca del 80 % de la de MODIS (diatomeas +0,18 frente a +0,22 log10);
+   - el salto también aparece con el glm y el rf con SST.
+2. **Mayo de 2016 en la media del Golfo.** Con VIIRS, en ese dominio el efecto del cambio de algoritmo no se detecta en la media regional para diatomeas, microplancton, dinoflagelados, verdes y haptofitas, igual que con MODIS. Esto no quiere decir que no haya artefacto: Xi et al. (2025) documentan la inconsistencia entre los PFT de OLCI y el producto *merged*.
+3. **Mayo de 2016 en la costa.** El salto se confirma en los primeros 10 km con los dos sensores:
+   - verdes positivo (+0,10 con MODIS, +0,06 con VIIRS);
+   - diatomeas y microplancton negativos (−0,18 a −0,23);
+   - PROCHLO positivo (+0,27 a +0,35).
+
+   A 25 km, el salto de las verdes ya no es significativo con VIIRS; el de haptofitas a 10 km solo lo es con MODIS. La señal costera de 2016 queda confinada a la franja más cercana a la costa y es más robusta para diatomeas, microplancton, verdes y PROCHLO que para haptofitas.
+4. **PROKAR y PROCHLO siguen siendo provisionales.**
+   - El salto de 2016 se repite con VIIRS: PROCHLO +0,09*, PROKAR −0,07*.
+   - Con VIIRS aparece además en 2018 un salto negativo (−0,09*) en ambos grupos que con MODIS no era significativo.
+   - Ambos grupos dependen de la SST (§5.2), así que no conviene interpretarlos sin validación in situ.
+5. **2022 en picoplancton (nuevo, por revisar).** Con VIIRS, Pettitt sitúa un cambio pequeño en PICO en 2022-04/05, significativo en la dnn (−0,05*) y en el glm (−0,10*). Con MODIS el glm ya ubicaba un cambio en 2022-01, pero entonces podía atribuirse a la deriva orbital de MODIS. VIIRS no tiene esa deriva, por lo que esa explicación no basta. Puede ser un cambio en el procesamiento de GlobColour/OLCI o un cambio real. No debe interpretarse sin revisar la documentación de versiones de CMEMS.
