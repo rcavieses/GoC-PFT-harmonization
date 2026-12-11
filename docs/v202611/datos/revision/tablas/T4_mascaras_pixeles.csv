@@ -1,0 +1,6 @@
+mascara,pixeles,pct_del_poligono,pixeles_por_region,profundidad_mediana_m,distancia_mediana_km,product_version
+completo,13928,100.0,Alto Golfo=1514; Grandes Islas=1686; Golfo central=2891; Golfo sur=4082; Entrada=3755,679.1949462890625,29.547657012939453,202611
+a_sin_AltoGolfo,12414,89.1298104537622,Alto Golfo=0; Grandes Islas=1686; Golfo central=2891; Golfo sur=4082; Entrada=3755,911.5250244140624,30.621692657470703,202611
+b_prof_ge50m,11470,82.35209649626651,Alto Golfo=832; Grandes Islas=1298; Golfo central=2483; Golfo sur=3482; Entrada=3375,1069.64501953125,37.34103393554688,202611
+c_dist_ge10km,10763,77.27599080987937,Alto Golfo=1097; Grandes Islas=925; Golfo central=2112; Golfo sur=3256; Entrada=3373,1172.5899658203125,39.622684478759766,202611
+d_prof_ge50m_y_dist_ge10km,10033,72.03475014359563,Alto Golfo=805; Grandes Islas=859; Golfo central=2064; Golfo sur=3099; Entrada=3206,1302.0,42.14841842651367,202611

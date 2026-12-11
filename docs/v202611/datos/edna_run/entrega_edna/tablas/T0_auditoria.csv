@@ -1,0 +1,17 @@
+fuente,paso,motivo,filas,muestras,otus,lecturas,product_version
+Adrian,entrada,filas en tabla_datos_taxas160426,1048575.0,87.0,12053.0,978330.0,202611
+Adrian,tabla truncada,OTU incompleto por límite de Excel (otu_id 12052),51.0,,1.0,3.0,202611
+Adrian,tabla completa,OTU recuperados de Tabla_Datos_Adrian.csv (ausentes o incompletos en la tabla truncada),329991.0,,3793.0,7886.0,202611
+Adrian,tabla completa,"pie de tabla sin linaje (4 filas del Excel original: vacía, ~20,000 y ~1,000 por muestra y número de muestra), descartado",348.0,,4.0,,202611
+Mac_loughlin,entrada,filas en tabla_datos_taxas160426,108550.0,20.0,,14950448.0,202611
+Mac_loughlin,exclusión,method == visual (presencia/ausencia de censos visuales),1005.0,,,,202611
+Cerrillo,entrada,filas en tabla_datos_taxas160426,16296.0,,,616246.0,202611
+Cerrillo,exclusión,"sin mes ni profundidad exacta; zooplancton (COI); rangos desalineados (567 Kingdom numéricos, 723 familias en Phylum): solo tabla descriptiva de presencia",16296.0,,,,202611
+Valdivia,entrada,filas en tabla_datos_taxas160426,13008.0,,,,202611
+Valdivia,exclusión,"peces (eDNA/visual, presencia-ausencia): fuera del análisis de fitoplancton",13008.0,,,,202611
+Adrian,muestras,posiciones del bloque de 87,,87.0,,,202611
+Adrian,muestras,duplicados del join (SAMPLE_NUM repetido en la tabla de sitios; lecturas idénticas),95070.0,6.0,,,202611
+Adrian,muestras,sin metadatos (SAMPLE_NUM 69 y 81),31690.0,2.0,,34402.0,202611
+Adrian,muestras,fuera del polígono del golfo: Punta Maldonado,79225.0,5.0,,49791.0,202611
+Adrian,salida,filas en edna_armonizada.parquet (Adrian: matriz completa con ceros; Mac_loughlin: solo filas con lecturas),1172530.0,74.0,15845.0,875401.0,202611
+Mac_loughlin,salida,filas en edna_armonizada.parquet (Adrian: matriz completa con ceros; Mac_loughlin: solo filas con lecturas),107545.0,20.0,47403.0,14922179.0,202611

@@ -1,0 +1,82 @@
+fuente,sample_id,SAMPLE_NUM,v1_Original_ID,sitio,fecha,lat,lon,prof_m,zona_v1,dentro_poligono,dentro_poligono_tol,incluida,motivo_exclusion,coord_en_tolerancia,estrato,estrato15,banda,crucero,replica,n_replicas,lecturas_totales,otus_detectados,fecha_igual_tabla,prof_igual_tabla,product_version
+Adrian,ADR_01,1,24,San Pedro Mártir Norte,2021-07-14,28.39065,-112.30057,20.0,CENTRAL,True,True,True,,False,superficial,intermedio,Grandes Islas,2021-07,1,1,2808,867,False,False,202611
+Adrian,ADR_02,2,25,"San Pedro Mártir Norte, Niskin",2021-07-14,28.39236,-112.33068,110.0,CENTRAL,True,True,True,,False,intermedio,intermedio,Grandes Islas,2021-07,1,1,521,340,False,False,202611
+Adrian,ADR_03,3,26,San Pedro Mártir Los Morritos,2019-07-11,28.371867,-112.2991,25.0,CENTRAL,True,True,True,,False,superficial,intermedio,Grandes Islas,2019-06/07,1,1,417,260,False,False,202611
+Adrian,ADR_04,4,27,Jaime19,2019-07-13,28.50468333,-112.49635,300.0,CENTRAL,True,True,True,,False,profundo,profundo,Grandes Islas,2019-06/07,1,1,673,454,False,False,202611
+Adrian,ADR_05,5,28,"Isla Ángel de la Guarda, El anegado",2019-07-16,29.549767,-113.56105,25.0,NORTH,True,True,True,,False,superficial,intermedio,Grandes Islas,2019-06/07,1,1,411,275,True,True,202611
+Adrian,ADR_06,6,29,Angel de la Guarda,2021-07-12,29.55609,-113.53893,40.0,NORTH,True,True,True,,False,intermedio,intermedio,Grandes Islas,2021-07,1,1,7929,996,True,True,202611
+Adrian,ADR_07,7,30,"Isla Tiburón, Tordilla",2019-07-12,28.8784,-112.58155,25.0,NORTH,True,True,True,,False,superficial,intermedio,Grandes Islas,2019-06/07,1,1,2436,952,True,True,202611
+Adrian,ADR_08,8,31,Jaime19,2019-07-03,28.98333333,-112.6666667,70.0,NORTH,True,True,True,,False,intermedio,intermedio,Grandes Islas,2019-06/07,1,1,3943,1188,True,True,202611
+Adrian,ADR_09,9,32,"San Esteban NW, San Esteban",2021-07-16,28.72047,-112.6117,15.0,NORTH,True,True,True,,False,superficial,superficial,Grandes Islas,2021-07,1,1,8409,989,False,False,202611
+Adrian,ADR_10,10,33,"San Esteban NW, San Esteban",2021-07-16,28.74589,-112.61862,80.0,NORTH,True,True,True,,False,intermedio,intermedio,Grandes Islas,2021-07,1,1,9150,1099,False,False,202611
+Adrian,ADR_11,11,34,"Isla San Esteban, Punta sureste",2019-07-12,28.727431,-112.54945,25.0,NORTH,True,True,True,,False,superficial,intermedio,Grandes Islas,2019-06/07,1,1,1757,1030,False,False,202611
+Adrian,ADR_12,12,35,Jaime19,2019-06-29,28.65298333,-112.6695667,130.0,NORTH,True,True,True,,False,intermedio,intermedio,Grandes Islas,2019-06/07,1,1,1644,1017,False,False,202611
+Adrian,ADR_13,13,36,Jaime 18,2018-06-22,29.05011667,-112.8493833,10.0,NORTH,True,True,True,,False,superficial,superficial,Grandes Islas,2018-06/07,1,1,2672,1027,False,False,202611
+Adrian,ADR_14,14,37,Jaime 18,2018-06-23,29.05011667,-112.8493833,300.0,NORTH,True,True,True,,False,profundo,profundo,Grandes Islas,2018-06/07,1,1,2230,1207,False,False,202611
+Adrian,ADR_15,15,38,Jaime 18,2018-06-24,29.01473333,-113.33435,10.0,NORTH,True,True,True,,False,superficial,superficial,Grandes Islas,2018-06/07,1,1,3610,807,True,True,202611
+Adrian,ADR_16,16,39,Jaime 18,2018-06-25,29.01473333,-113.33435,450.0,NORTH,True,True,True,,False,profundo,profundo,Grandes Islas,2018-06/07,1,1,978,650,True,True,202611
+Adrian,ADR_17,17,40,Jaime 18,2018-06-20,28.79635,-112.7395333,10.0,NORTH,True,True,True,,False,superficial,superficial,Grandes Islas,2018-06/07,1,1,8130,1647,False,False,202611
+Adrian,ADR_18,18,41,Jaime 18,2018-06-21,28.79635,-112.7395333,300.0,NORTH,True,True,True,,False,profundo,profundo,Grandes Islas,2018-06/07,1,1,2822,1250,False,True,202611
+Adrian,ADR_19,19,42,"San Pedro Nolasco, Roca Partida",2019-07-10,27.96654,-111.37181,25.0,CENTRAL,True,True,True,,False,superficial,intermedio,Golfo central,2019-06/07,1,1,4017,579,False,False,202611
+Adrian,ADR_20,20,43,"Jaime19, e278_j19",2019-07-07,28.07061667,-111.7411167,310.0,TRANSICIÓN,True,True,True,,False,profundo,profundo,Grandes Islas,2019-06/07,1,1,15942,1397,False,False,202611
+Adrian,ADR_21,21,44,Isla Tortuga,2018-10-27,27.42648333,-111.87015,15.0,CENTRAL,True,True,True,,False,superficial,superficial,Golfo central,2018-10/11,1,1,1831,426,False,False,202611
+Adrian,ADR_22,22,45,Jaime19,2019-07-13,27.51445,-111.7304333,300.0,CENTRAL,True,True,True,,False,profundo,profundo,Golfo central,2019-06/07,1,1,12039,1109,False,False,202611
+Adrian,ADR_23,23,46,Jaime18,2018-07-05,27.5725,-111.6577,1000.0,CENTRAL,True,True,True,,False,profundo,profundo,Golfo central,2018-06/07,1,2,4498,891,False,False,202611
+Adrian,ADR_24,24,47,Isla San Ildefonso,2018-11-05,26.63483333,-111.4403833,26.0,CENTRAL,True,True,True,,False,superficial,intermedio,Golfo central,2018-10/11,1,1,378,205,False,False,202611
+Adrian,ADR_25,25,48,Jaime19,2019-07-21,26.87921667,-111.36395,500.0,CENTRAL,True,True,True,,False,profundo,profundo,Golfo central,2019-06/07,1,1,484,355,False,False,202611
+Adrian,ADR_26,26,49,Jaime19,2019-07-04,28.03968333,-111.7826833,10.0,CENTRAL,True,True,True,,False,superficial,superficial,Grandes Islas,2019-06/07,1,1,2189,862,False,False,202611
+Adrian,ADR_27,27,50,"Jaime18, e171_j18",2018-06-18,28.52039167,-112.8402833,10.0,TRANSICIÓN,True,True,True,,False,superficial,superficial,Grandes Islas,2018-06/07,1,1,8721,1854,False,False,202611
+Adrian,ADR_28,28,51,Jaime18,2018-07-02,27.34573333,-111.9637333,10.0,CENTRAL,True,True,True,,False,superficial,superficial,Golfo central,2018-06/07,1,1,1132,497,False,False,202611
+Adrian,ADR_29,29,52,Jaime18,2018-07-04,27.5725,-111.6577,10.0,CENTRAL,True,True,True,,False,superficial,superficial,Golfo central,2018-06/07,1,1,3203,1026,False,False,202611
+Adrian,ADR_30,30,53,Jaime19,2019-06-26,28.59428333,-112.4324833,10.0,CENTRAL,True,True,True,,False,superficial,superficial,Grandes Islas,2019-06/07,1,1,7864,2134,False,False,202611
+Adrian,ADR_31,31,54,San Damian,2021-10-21,25.58483,-111.12927,19.0,CENTRAL,True,True,True,,False,superficial,intermedio,Golfo central,2021-10,1,1,6728,1190,False,False,202611
+Adrian,ADR_32,32,55,"San Damian, Niskin",2021-10-21,25.590005,-111.11633,108.0,CENTRAL,True,True,True,,False,intermedio,intermedio,Golfo central,2021-10,1,1,3905,1008,False,False,202611
+Adrian,ADR_33,33,56,San Marcial ZDR,2021-10-22,25.52775,-111.00423,9.0,CENTRAL,True,True,True,,False,superficial,superficial,Golfo central,2021-10,1,1,5343,949,False,False,202611
+Adrian,ADR_34,34,57,"San Marcial, Niskin",2021-10-22,25.519987,-110.98534,78.6,CENTRAL,True,True,True,,False,intermedio,intermedio,Golfo central,2021-10,1,1,8259,1627,False,False,202611
+Adrian,ADR_35,35,61,San Mateo ZDR,2021-10-23,25.50654,-111.01455,9.0,CENTRAL,True,True,True,,False,superficial,superficial,Golfo central,2021-10,1,1,8941,1468,False,False,202611
+Adrian,ADR_36,36,62,El Rodadero,2021-10-20,25.26482,-110.71121,22.0,CENTRAL,True,True,True,,False,superficial,intermedio,Golfo sur,2021-10,1,1,8990,1077,False,False,202611
+Adrian,ADR_37,37,63,Las Animas,2021-10-25,25.11338,-110.50772,20.0,CENTRAL,True,True,True,,False,superficial,intermedio,Golfo sur,2021-10,1,1,20557,1435,False,False,202611
+Adrian,ADR_38,38,64,La Morena,2022-10-21,25.24639,-110.92087,15.0,CENTRAL,True,True,True,,False,superficial,superficial,Golfo sur,2022-10,1,1,63828,2159,False,False,202611
+Adrian,ADR_39,39,65,"Bajo Seco a San Mateo, Cerca S. Mateo",2022-10-20,25.3892,-110.9311,380.0,CENTRAL,True,True,True,,False,profundo,profundo,Golfo sur,2022-10,1,1,14683,972,False,False,202611
+Adrian,ADR_40,40,66,Los Nidos,2021-10-24,25.27544,-110.93343,7.0,CENTRAL,True,True,True,,False,superficial,superficial,Golfo sur,2021-10,1,1,36674,1323,False,False,202611
+Adrian,ADR_41,41,67,El Pardito ZDR,2021-10-27,24.7628,-110.66371,4.0,CENTRAL,True,True,True,,False,superficial,superficial,Golfo sur,2021-10,1,1,51446,2760,False,False,202611
+Adrian,ADR_42,42,68,"El Bajo, Espiritu Santo",2021-06-11,24.69787,-110.30468,25.0,CENTRAL,True,True,True,,False,superficial,intermedio,Golfo sur,2021-06,1,1,11842,1502,False,False,202611
+Adrian,ADR_43,43,69,"El Bajo, Espiritu Santo",2021-06-11,24.69787,-110.30468,50.0,CENTRAL,True,True,True,,False,intermedio,intermedio,Golfo sur,2021-06,1,1,12253,1506,False,False,202611
+Adrian,ADR_44,44,70,"El Bajo, Espiritu Santo",2021-10-31,24.69787,-110.30468,25.0,CENTRAL,True,True,True,,False,superficial,intermedio,Golfo sur,2021-10,1,1,70105,2763,False,False,202611
+Adrian,ADR_45,45,71,"El Bajo,Espiritu Santo",2021-10-31,24.69787,-110.30468,50.0,CENTRAL,True,True,True,,False,intermedio,intermedio,Golfo sur,2021-10,1,1,6177,890,False,False,202611
+Adrian,ADR_46,46,72,"El Bajo, Espiritu Santo",2022-04-21,24.426,-110.184,25.0,CENTRAL,True,True,True,,False,superficial,intermedio,Golfo sur,2022-04,1,1,3660,344,False,False,202611
+Adrian,ADR_47,47,73,"El Bajo, Espiritu Santo",2022-04-21,24.426,-110.184,83.0,CENTRAL,True,True,True,,False,intermedio,intermedio,Golfo sur,2022-04,1,1,4082,857,False,False,202611
+Adrian,ADR_48,48,74,"El Bajo, Espiritu Santo",2022-10-28,24.426,-110.184,20.0,CENTRAL,True,True,True,,False,superficial,intermedio,Golfo sur,2022-10,1,1,1473,376,False,False,202611
+Adrian,ADR_49,49,75,"El Bajo, Espiritu Santo",2022-10-28,24.426,-110.184,35.0,CENTRAL,True,True,True,,False,intermedio,intermedio,Golfo sur,2022-10,1,1,2632,423,False,False,202611
+Adrian,ADR_50,50,76,"Bajo Seco, San Francisquito",2022-10-26,24.80866,-110.52476,25.0,CENTRAL,True,True,True,,False,superficial,intermedio,Golfo sur,2022-10,1,1,2426,436,False,True,202611
+Adrian,ADR_51,51,77,S. Francisquito,2022-10-26,24.7944,-110.5554,81.0,CENTRAL,True,True,True,,False,intermedio,intermedio,Golfo sur,2022-10,1,1,2530,408,False,False,202611
+Adrian,ADR_52,52,78,San Diego,2022-10-22,25.18317,-110.70998,15.0,CENTRAL,True,True,True,,False,superficial,superficial,Golfo sur,2022-10,1,1,5000,726,False,False,202611
+Adrian,ADR_53,53,79,Frente San Diego,2022-10-23,25.13496,-110.72789,281.0,CENTRAL,True,True,True,,False,profundo,profundo,Golfo sur,2022-10,1,1,4017,721,False,False,202611
+Adrian,ADR_54,54,80,"I. Coronado, Este",2023-05-08,26.06906,-111.12,140.0,CENTRAL,True,True,True,,False,intermedio,intermedio,Golfo central,2023-05,1,1,9372,1320,False,False,202611
+Adrian,ADR_55,55,81,"Balandra, Isla Carmen",2023-05-09,26.01073,-111.10192,20.0,CENTRAL,True,True,True,,False,superficial,intermedio,Golfo central,2023-05,1,1,4859,831,False,False,202611
+Adrian,ADR_56,56,82,"Balandra, Isla Carmen",2023-05-09,26.01073,-111.10192,240.0,CENTRAL,True,True,True,,False,profundo,profundo,Golfo central,2023-05,1,1,6444,830,False,False,202611
+Adrian,ADR_57,57,83,"I. Monserrat, Ensenada Amarilla",2023-05-10,25.41671,-111.08195,5.0,CENTRAL,False,True,True,,True,superficial,superficial,Golfo sur,2023-05,1,1,11843,1221,False,False,202611
+Adrian,ADR_58,58,84,"I. Monserrat, Ensenada Amarilla",2023-05-10,25.42511,-111.02959,220.0,CENTRAL,False,True,True,,True,profundo,profundo,Golfo sur,2023-05,1,1,5881,923,False,False,202611
+Adrian,ADR_59,59,85,"Isla Ceralvo, Punta Sur",2023-05-17,24.14,-109.8,15.0,SOUTH,True,True,True,,False,superficial,superficial,Golfo sur,2023-05,1,1,7230,1262,False,False,202611
+Adrian,ADR_60,60,86,"Isla Ceralvo, Blanquzal",2023-05-17,24.11,-109.78,60.0,SOUTH,True,True,True,,False,intermedio,intermedio,Golfo sur,2023-05,1,1,8311,1541,False,False,202611
+Adrian,ADR_61,61,87,"Isla Ceralvo, Los Piles, Punta Este",2023-05-18,24.26,-109.85,64.0,SOUTH,True,True,True,,False,intermedio,intermedio,Golfo sur,2023-05,1,1,14197,1535,False,False,202611
+Adrian,ADR_62,62,88,"Yelapa, Jalisco",2021-05-01,20.5278,-105.4567,20.0,SOUTH,True,True,True,,False,superficial,intermedio,Entrada,2021-05,1,1,6654,1064,False,False,202611
+Adrian,ADR_63,63,89,"Yelapa, Jalisco",2021-05-01,20.5278,-105.4567,50.0,SOUTH,True,True,True,,False,intermedio,intermedio,Entrada,2021-05,1,1,11791,837,False,False,202611
+Adrian,ADR_64,64,90,"Yelapa, Jalisco",2022-08-31,20.5278,-105.4567,20.0,SOUTH,True,True,True,,False,superficial,intermedio,Entrada,2022-08,1,1,9454,732,False,False,202611
+Adrian,ADR_65,65,91,Punta Maldonado,2023-02-09,16.31123,-98.6985,36.0,SOUTH PACIFIC,False,False,False,fuera del polígono del golfo,False,intermedio,intermedio,fuera,2023-02,1,1,17934,1186,False,False,202611
+Adrian,ADR_66,66,92,Punta Maldonado,2023-02-09,16.31123,-98.6985,1.0,SOUTH PACIFIC,False,False,False,fuera del polígono del golfo,False,superficial,superficial,fuera,2023-02,1,1,7940,1006,False,False,202611
+Adrian,ADR_67,67,93,Punta Maldonado,2023-02-10,16.28531,-98.59162,1.0,SOUTH PACIFIC,False,False,False,fuera del polígono del golfo,False,superficial,superficial,fuera,2023-02,1,1,7610,776,False,False,202611
+Adrian,ADR_68,68,94,Punta Maldonado,2023-02-10,16.28531,-98.59162,36.0,SOUTH PACIFIC,False,False,False,fuera del polígono del golfo,False,intermedio,intermedio,fuera,2023-02,1,1,56673,1082,False,False,202611
+Adrian,ADR_69,69,95,Punta Maldonado,2023-02-11,16.31155,-98.60235,1.0,SOUTH PACIFIC,False,False,False,fuera del polígono del golfo,False,superficial,superficial,fuera,2023-02,1,1,20248,384,False,False,202611
+Adrian,ADR_70,70,96,Punta Maldonado,2023-02-11,16.31155,-98.60235,36.0,SOUTH PACIFIC,False,False,False,fuera del polígono del golfo,False,intermedio,intermedio,fuera,2023-02,1,1,1058,184,False,False,202611
+Adrian,ADR_71,71,120,Jaime19,2019-07-22,26.87921667,-111.36395,1000.0,CENTRAL,True,True,True,,False,profundo,profundo,Golfo central,2019-06/07,1,1,79628,1823,False,False,202611
+Adrian,ADR_72,72,121,Jaime19,2019-07-05,28.03968333,-111.7826833,300.0,CENTRAL,True,True,True,,False,profundo,profundo,Grandes Islas,2019-06/07,1,1,31319,1141,False,False,202611
+Adrian,ADR_73,73,122,Jaime18,2018-06-19,28.52039167,-112.8402833,400.0,NORTH,True,True,True,,False,profundo,profundo,Grandes Islas,2018-06/07,1,1,36969,1725,False,False,202611
+Adrian,ADR_74,74,123,Jaime18,2018-07-03,27.34573333,-111.9637333,500.0,CENTRAL,True,True,True,,False,profundo,profundo,Golfo central,2018-06/07,1,1,29480,199,False,False,202611
+Adrian,ADR_75,75,124,Jaime18,2018-07-05,27.5725,-111.6577,1000.0,CENTRAL,True,True,True,,False,profundo,profundo,Golfo central,2018-06/07,2,2,32365,277,False,False,202611
+Adrian,ADR_76,76,125,Jaime19,2019-06-27,28.59428333,-112.4324833,250.0,CENTRAL,True,True,True,,False,profundo,profundo,Grandes Islas,2019-06/07,1,1,4483,136,False,False,202611
+Adrian,ADR_77,77,126,"San Mateo, Niskin",2021-10-23,25.36553,-110.96463,109.4,CENTRAL,True,True,True,,False,intermedio,intermedio,Golfo sur,2021-10,1,1,10023,970,False,False,202611
+Adrian,ADR_78,78,127,"El Rodadero, Niskin",2021-10-20,25.26074,-110.69651,108.0,CENTRAL,True,True,True,,False,intermedio,intermedio,Golfo sur,2021-10,1,1,7161,670,False,False,202611
+Adrian,ADR_79,79,128,"Las Animas, Niskin",2021-10-25,25.1236,-110.50605,110.0,CENTRAL,True,True,True,,False,intermedio,intermedio,Golfo sur,2021-10,1,1,9730,755,False,False,202611
+Adrian,ADR_80,80,129,"San Francisquito, Niskin",2021-10-28,24.83471,-110.52802,108.0,CENTRAL,True,True,True,,False,intermedio,intermedio,Golfo sur,2021-10,1,1,18394,1567,False,False,202611
+Adrian,ADR_81,81,130,"El portugues, Niskin",2021-10-26,24.744931,-110.65793,105.0,CENTRAL,True,True,True,,False,intermedio,intermedio,Golfo sur,2021-10,1,1,14154,1454,False,False,202611

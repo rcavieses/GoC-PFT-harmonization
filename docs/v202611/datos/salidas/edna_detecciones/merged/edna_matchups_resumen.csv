@@ -1,0 +1,13 @@
+configuracion,grupo,variable_satelital,registros,meses_con_registros,registros_PacificoSur,n_meses_match,meses_match_con_PacificoSur,pearson_r,pearson_p,spearman_rho,spearman_p,product_version
+original,Diatomeas,DIATO_mean,0,0,0,0,0,,,,,202611
+original,Dinoflagelados,DINO_mean,46312,11,0,11,0,-0.2614525655593952,0.437400534825521,0.0636363636363636,0.8525390725425217,202611
+original,Clorofitas,GREEN_mean,0,0,0,0,0,,,,,202611
+original,Haptofitas,HAPTO_mean,4037,11,0,11,0,-0.1739673486044496,0.6089476441381936,0.0545454545454545,0.8734465775233149,202611
+original,Cianobacterias,PROKAR_mean,0,0,0,0,0,,,,,202611
+original,Clorofila total,CHL_mean,52596,11,0,11,0,-0.1756438050568553,0.6054462418708623,0.009090909090909,0.9788365001441937,202611
+corregida,Diatomeas,DIATO_mean,0,0,0,0,0,,,,,202611
+corregida,Dinoflagelados,DINO_mean,0,0,0,0,0,,,,,202611
+corregida,Clorofitas,GREEN_mean,0,0,0,0,0,,,,,202611
+corregida,Haptofitas,HAPTO_mean,0,0,0,0,0,,,,,202611
+corregida,Cianobacterias,PROKAR_mean,0,0,0,0,0,,,,,202611
+corregida,Clorofila total,CHL_mean,0,0,0,0,0,,,,,202611

@@ -1,0 +1,11 @@
+{
+ "pettitt_fecha": "2012-02-01",
+ "pettitt_K": 14835,
+ "pettitt_p": 1.876068107732898e-29,
+ "escalon_fecha": "2012-02-01",
+ "escalon_delta": -0.11688163738592883,
+ "escalon_factor_10^delta": 0.764043987745757,
+ "F": 241.53619127084377,
+ "p_permutacion_bloques": 0.001996007984031936,
+ "ventana_previa": "2002-07..2012-01"
+}

@@ -1,0 +1,31 @@
+base,archivo,filtro,filas_original,solo_detecciones,product_version
+v1,taxonomy_corrected_edna.csv,0a. Filas en el archivo,,190650,202611
+v1,taxonomy_corrected_edna.csv,0b. Sin bloque de totales ('Original_ID' vacío),,188325,202611
+v1,taxonomy_corrected_edna.csv,0c. Solo detecciones ('Abundancia' > 0),,10626,202611
+v1,taxonomy_corrected_edna.csv,0. Registros analizados,190650.0,10626,202611
+v1,taxonomy_corrected_edna.csv,1. Con fecha válida,188325.0,10626,202611
+v1,taxonomy_corrected_edna.csv,2. Fecha entre 2000 y 2024,188325.0,10626,202611
+v1,taxonomy_corrected_edna.csv,3. Asignados a un grupo de productores primarios,45198.0,2228,202611
+v1,taxonomy_corrected_edna.csv,4. ... y en estrato superficial (1-26 m),21762.0,1241,202611
+v1,taxonomy_corrected_edna.csv,5. ... y fuera de 'Pacífico Sur',20088.0,1112,202611
+v1,taxonomy_corrected_edna.csv,6. ... y en meses con PFT satelital (jul-2002 a dic-2024),20088.0,1112,202611
+v2,taxonomy_corrected_edna_2.csv,0a. Filas en el archivo,,22594,202611
+v2,taxonomy_corrected_edna_2.csv,0b. Sin bloque de totales (no hay columna de ID de muestra: no aplica),,22594,202611
+v2,taxonomy_corrected_edna_2.csv,0c. Solo detecciones ('Abundance' > 0),,20131,202611
+v2,taxonomy_corrected_edna_2.csv,0. Registros analizados,22594.0,20131,202611
+v2,taxonomy_corrected_edna_2.csv,1. Con fecha válida,21210.0,19532,202611
+v2,taxonomy_corrected_edna_2.csv,2. Fecha entre 2000 y 2024,21159.0,19481,202611
+v2,taxonomy_corrected_edna_2.csv,3. Asignados a un grupo de productores primarios,7243.0,7243,202611
+v2,taxonomy_corrected_edna_2.csv,4. ... y en estrato superficial (1-26 m),7243.0,7243,202611
+v2,taxonomy_corrected_edna_2.csv,5. ... y fuera de 'Pacífico Sur',7243.0,7243,202611
+v2,taxonomy_corrected_edna_2.csv,6. ... y en meses con PFT satelital (jul-2002 a dic-2024),7243.0,7243,202611
+merged,ADN_merged_data_20251001_161630.csv,0a. Filas en el archivo,,1586113,202611
+merged,ADN_merged_data_20251001_161630.csv,0b. Sin bloque de totales (no hay columna de ID de muestra: no aplica),,1586113,202611
+merged,ADN_merged_data_20251001_161630.csv,"0c. Solo detecciones: NO APLICABLE, el archivo no tiene columna de abundancia",,1586113,202611
+merged,ADN_merged_data_20251001_161630.csv,0. Registros analizados,1586113.0,1586113,202611
+merged,ADN_merged_data_20251001_161630.csv,1. Con fecha válida,162096.0,162096,202611
+merged,ADN_merged_data_20251001_161630.csv,2. Fecha entre 2000 y 2024,162096.0,162096,202611
+merged,ADN_merged_data_20251001_161630.csv,3. Asignados a un grupo de productores primarios,52596.0,52596,202611
+merged,ADN_merged_data_20251001_161630.csv,4. ... y en estrato superficial (1-26 m),0.0,0,202611
+merged,ADN_merged_data_20251001_161630.csv,5. ... y fuera de 'Pacífico Sur',0.0,0,202611
+merged,ADN_merged_data_20251001_161630.csv,6. ... y en meses con PFT satelital (jul-2002 a dic-2024),0.0,0,202611

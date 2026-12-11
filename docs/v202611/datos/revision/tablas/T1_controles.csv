@@ -1,0 +1,6 @@
+Unnamed: 0,valor,product_version
+control_max_dif_CHL_pasada_vs_nc,2.384185791015625e-07,202611
+meses_MODIS,267,202611
+meses_MODIS_faltantes,"2024-01, 2024-11, 2024-12",202611
+r_CHL_MODIS_GC_log,0.9821593800878895,202611
+frac_media_pixeles_MODIS_Chl_mayor_4.26,0.04329194399118908,202611

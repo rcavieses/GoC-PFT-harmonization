@@ -1,0 +1,11 @@
+filtro,registros,product_version
+0a. Filas en el archivo,190650,202611
+0b. Sin bloque de totales ('Original_ID' vacío),188325,202611
+0c. Solo detecciones ('Abundancia' > 0),10626,202611
+0. Registros en el análisis,10626,202611
+1. Con fecha válida,10626,202611
+2. Fecha entre 2000 y 2024,10626,202611
+3. Asignados a un grupo de productores primarios,2228,202611
+4. ... y en estrato superficial (1-26 m),1241,202611
+5. ... y fuera de 'Pacífico Sur',1112,202611
+6. ... y en meses con PFT satelital (jul-2002 a dic-2024),1112,202611

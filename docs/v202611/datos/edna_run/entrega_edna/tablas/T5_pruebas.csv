@@ -1,0 +1,159 @@
+config,grupo,n,umbral_lecturas,detectadas,no_detectadas,prueba,nota,estadistico,p,q_BH,product_version
+Adrian <=30 m | DINO,DIATO,36,>0,36.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (36/36),,,,202611
+Adrian <=30 m | DINO,DIATO,36,>=10,30.0,6.0,Mann-Whitney,mediana fracción sat. detectadas 0.216 vs no 0.153,117.0,0.2606166869,0.521454998,202611
+Adrian <=30 m | DINO,DIATO,36,>=10,30.0,6.0,logística,coeficiente por unidad de fracción,9.038824752,0.1905996367,0.521454998,202611
+Adrian <=30 m | DINO,DIATO,36,,,,Spearman (5 grupos),mediana eDNA 0.097; sat 0.213,0.2206062171,0.1960382276,0.521454998,202611
+Adrian <=30 m | DINO,DIATO,36,,,,Spearman (4 comunes),mediana eDNA 0.102; sat 0.233,0.2140420881,0.2100175859,0.521454998,202611
+Adrian <=30 m | DINO,DINO,36,>0,36.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (36/36),,,,202611
+Adrian <=30 m | DINO,DINO,36,>=10,36.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (36/36),,,,202611
+Adrian <=30 m | DINO,DINO,36,,,,Spearman (5 grupos),mediana eDNA 0.741; sat 0.071,-0.2632087012,0.1208992336,0.521454998,202611
+Adrian <=30 m | DINO,DINO,36,,,,Spearman (4 comunes),mediana eDNA 0.798; sat 0.080,-0.1800630675,0.2933184364,0.521454998,202611
+Adrian <=30 m | DINO,GREEN,36,>0,36.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (36/36),,,,202611
+Adrian <=30 m | DINO,GREEN,36,>=10,33.0,3.0,Mann-Whitney,mediana fracción sat. detectadas 0.341 vs no 0.362,32.0,0.3305130007,0.5288208011,202611
+Adrian <=30 m | DINO,GREEN,36,>=10,33.0,3.0,logística,coeficiente por unidad de fracción,-12.73010098,0.179378779,0.521454998,202611
+Adrian <=30 m | DINO,GREEN,36,,,,Spearman (5 grupos),mediana eDNA 0.043; sat 0.342,0.3146920658,0.06157769638,0.521454998,202611
+Adrian <=30 m | DINO,GREEN,36,,,,Spearman (4 comunes),mediana eDNA 0.047; sat 0.375,0.1558658862,0.3640071907,0.5294650046,202611
+Adrian <=30 m | DINO,HAPTO,36,>0,33.0,3.0,Mann-Whitney,mediana fracción sat. detectadas 0.256 vs no 0.303,45.0,0.818899806,0.818899806,202611
+Adrian <=30 m | DINO,HAPTO,36,>0,33.0,3.0,logística,coeficiente por unidad de fracción,5.688972307,0.6029640327,0.6891017516,202611
+Adrian <=30 m | DINO,HAPTO,36,>=10,20.0,16.0,Mann-Whitney,mediana fracción sat. detectadas 0.255 vs no 0.278,141.0,0.5558620432,0.6841378993,202611
+Adrian <=30 m | DINO,HAPTO,36,>=10,20.0,16.0,logística,coeficiente por unidad de fracción,-1.628352763,0.8011571323,0.818899806,202611
+Adrian <=30 m | DINO,HAPTO,36,,,,Spearman (5 grupos),mediana eDNA 0.011; sat 0.259,-0.183199231,0.2848504175,0.521454998,202611
+Adrian <=30 m | DINO,HAPTO,36,,,,Spearman (4 comunes),mediana eDNA 0.012; sat 0.293,-0.1426456415,0.406581211,0.5421082814,202611
+Adrian <=30 m | DINO,PROKAR,36,,,,descriptiva,PROKAR: 0 detecciones en eDNA (marcador 18S); fracción satelital mediana 0.111,,,,202611
+Adrian <=15 m | DINO,DIATO,18,>0,18.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (18/18),,,,202611
+Adrian <=15 m | DINO,DIATO,18,>=10,16.0,2.0,Mann-Whitney,mediana fracción sat. detectadas 0.213 vs no 0.141,25.0,0.2321794206,0.583133348,202611
+Adrian <=15 m | DINO,DIATO,18,>=10,16.0,2.0,logística,coeficiente por unidad de fracción,27.47515274,0.2023163975,0.583133348,202611
+Adrian <=15 m | DINO,DIATO,18,,,,Spearman (5 grupos),mediana eDNA 0.105; sat 0.206,0.2570986404,0.3030506813,0.6061013627,202611
+Adrian <=15 m | DINO,DIATO,18,,,,Spearman (4 comunes),mediana eDNA 0.113; sat 0.226,0.2860093308,0.249914292,0.583133348,202611
+Adrian <=15 m | DINO,DINO,18,>0,18.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (18/18),,,,202611
+Adrian <=15 m | DINO,DINO,18,>=10,18.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (18/18),,,,202611
+Adrian <=15 m | DINO,DINO,18,,,,Spearman (5 grupos),mediana eDNA 0.671; sat 0.073,-0.1982447347,0.4303613423,0.6694509769,202611
+Adrian <=15 m | DINO,DINO,18,,,,Spearman (4 comunes),mediana eDNA 0.768; sat 0.083,-0.0567888563,0.8228992646,0.8861992081,202611
+Adrian <=15 m | DINO,GREEN,18,>0,18.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (18/18),,,,202611
+Adrian <=15 m | DINO,GREEN,18,>=10,18.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (18/18),,,,202611
+Adrian <=15 m | DINO,GREEN,18,,,,Spearman (5 grupos),mediana eDNA 0.051; sat 0.342,0.1404233538,0.5783741252,0.8097237753,202611
+Adrian <=15 m | DINO,GREEN,18,,,,Spearman (4 comunes),mediana eDNA 0.056; sat 0.373,0.07330925086,0.7725164789,0.8861992081,202611
+Adrian <=15 m | DINO,HAPTO,18,>0,17.0,1.0,Mann-Whitney,mediana fracción sat. detectadas 0.261 vs no 0.303,2.0,0.247238115,0.583133348,202611
+Adrian <=15 m | DINO,HAPTO,18,>0,17.0,1.0,logística,coeficiente por unidad de fracción,-32.172631,0.3820230711,0.6685403745,202611
+Adrian <=15 m | DINO,HAPTO,18,>=10,11.0,7.0,Mann-Whitney,mediana fracción sat. detectadas 0.261 vs no 0.291,39.0,1.0,1.0,202611
+Adrian <=15 m | DINO,HAPTO,18,>=10,11.0,7.0,logística,coeficiente por unidad de fracción,2.519705364,0.8209720566,0.8861992081,202611
+Adrian <=15 m | DINO,HAPTO,18,,,,Spearman (5 grupos),mediana eDNA 0.013; sat 0.261,-0.3696438283,0.1311083249,0.583133348,202611
+Adrian <=15 m | DINO,HAPTO,18,,,,Spearman (4 comunes),mediana eDNA 0.014; sat 0.290,-0.3014972007,0.2240396391,0.583133348,202611
+Adrian <=15 m | DINO,PROKAR,18,,,,descriptiva,PROKAR: 0 detecciones en eDNA (marcador 18S); fracción satelital mediana 0.111,,,,202611
+Adrian <=30 m sin Yelapa | DINO,DIATO,34,>0,34.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (34/34),,,,202611
+Adrian <=30 m sin Yelapa | DINO,DIATO,34,>=10,29.0,5.0,Mann-Whitney,mediana fracción sat. detectadas 0.214 vs no 0.158,83.0,0.6267532804,0.7713886528,202611
+Adrian <=30 m sin Yelapa | DINO,DIATO,34,>=10,29.0,5.0,logística,coeficiente por unidad de fracción,5.42023814,0.4597721969,0.6783296197,202611
+Adrian <=30 m sin Yelapa | DINO,DIATO,34,,,,Spearman (5 grupos),mediana eDNA 0.097; sat 0.213,0.2123920856,0.2278396363,0.5254127172,202611
+Adrian <=30 m sin Yelapa | DINO,DIATO,34,,,,Spearman (4 comunes),mediana eDNA 0.102; sat 0.233,0.1975704796,0.2627063586,0.5254127172,202611
+Adrian <=30 m sin Yelapa | DINO,DINO,34,>0,34.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (34/34),,,,202611
+Adrian <=30 m sin Yelapa | DINO,DINO,34,>=10,34.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (34/34),,,,202611
+Adrian <=30 m sin Yelapa | DINO,DINO,34,,,,Spearman (5 grupos),mediana eDNA 0.709; sat 0.071,-0.2670945076,0.1267470477,0.5254127172,202611
+Adrian <=30 m sin Yelapa | DINO,DINO,34,,,,Spearman (4 comunes),mediana eDNA 0.785; sat 0.080,-0.1842768742,0.296815648,0.5276722632,202611
+Adrian <=30 m sin Yelapa | DINO,GREEN,34,>0,34.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (34/34),,,,202611
+Adrian <=30 m sin Yelapa | DINO,GREEN,34,>=10,32.0,2.0,Mann-Whitney,mediana fracción sat. detectadas 0.342 vs no 0.328,32.0,1.0,1.0,202611
+Adrian <=30 m sin Yelapa | DINO,GREEN,34,>=10,32.0,2.0,logística,coeficiente por unidad de fracción,3.425433151,0.8284569093,0.8836873699,202611
+Adrian <=30 m sin Yelapa | DINO,GREEN,34,,,,Spearman (5 grupos),mediana eDNA 0.043; sat 0.342,0.2524257017,0.1497906815,0.5254127172,202611
+Adrian <=30 m sin Yelapa | DINO,GREEN,34,,,,Spearman (4 comunes),mediana eDNA 0.047; sat 0.375,0.07334402955,0.6801745343,0.7773423249,202611
+Adrian <=30 m sin Yelapa | DINO,HAPTO,34,>0,32.0,2.0,Mann-Whitney,mediana fracción sat. detectadas 0.259 vs no 0.304,12.0,0.1534753179,0.5254127172,202611
+Adrian <=30 m sin Yelapa | DINO,HAPTO,34,>0,32.0,2.0,logística,coeficiente por unidad de fracción,-24.26597049,0.218450944,0.5254127172,202611
+Adrian <=30 m sin Yelapa | DINO,HAPTO,34,>=10,19.0,15.0,Mann-Whitney,mediana fracción sat. detectadas 0.255 vs no 0.291,121.0,0.4663516135,0.6783296197,202611
+Adrian <=30 m sin Yelapa | DINO,HAPTO,34,>=10,19.0,15.0,logística,coeficiente por unidad de fracción,-3.993775646,0.6263831782,0.7713886528,202611
+Adrian <=30 m sin Yelapa | DINO,HAPTO,34,,,,Spearman (5 grupos),mediana eDNA 0.011; sat 0.261,-0.2555012225,0.1447240286,0.5254127172,202611
+Adrian <=30 m sin Yelapa | DINO,HAPTO,34,,,,Spearman (4 comunes),mediana eDNA 0.012; sat 0.308,-0.2053789731,0.2439241834,0.5254127172,202611
+Adrian <=30 m sin Yelapa | DINO,PROKAR,34,,,,descriptiva,PROKAR: 0 detecciones en eDNA (marcador 18S); fracción satelital mediana 0.111,,,,202611
+Mac_loughlin | DINO,DIATO,20,>0,20.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (20/20),,,,202611
+Mac_loughlin | DINO,DIATO,20,>=10,20.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (20/20),,,,202611
+Mac_loughlin | DINO,DIATO,20,,,,Spearman (5 grupos),mediana eDNA 0.054; sat 0.114,0.4270676692,0.0603760476,0.133243127,202611
+Mac_loughlin | DINO,DIATO,20,,,,Spearman (4 comunes),mediana eDNA 0.059; sat 0.134,0.4180451128,0.06662156351,0.133243127,202611
+Mac_loughlin | DINO,DINO,20,>0,20.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (20/20),,,,202611
+Mac_loughlin | DINO,DINO,20,>=10,20.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (20/20),,,,202611
+Mac_loughlin | DINO,DINO,20,,,,Spearman (5 grupos),mediana eDNA 0.519; sat 0.054,-0.04511278195,0.8502061902,0.8502061902,202611
+Mac_loughlin | DINO,DINO,20,,,,Spearman (4 comunes),mediana eDNA 0.594; sat 0.066,-0.2,0.3978729794,0.5304973058,202611
+Mac_loughlin | DINO,GREEN,20,>0,20.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (20/20),,,,202611
+Mac_loughlin | DINO,GREEN,20,>=10,20.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (20/20),,,,202611
+Mac_loughlin | DINO,GREEN,20,,,,Spearman (5 grupos),mediana eDNA 0.235; sat 0.357,0.3067669173,0.1883231985,0.3013171176,202611
+Mac_loughlin | DINO,GREEN,20,,,,Spearman (4 comunes),mediana eDNA 0.263; sat 0.418,-0.07218045113,0.7623392575,0.8502061902,202611
+Mac_loughlin | DINO,HAPTO,20,>0,20.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (20/20),,,,202611
+Mac_loughlin | DINO,HAPTO,20,>=10,20.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (20/20),,,,202611
+Mac_loughlin | DINO,HAPTO,20,,,,Spearman (5 grupos),mediana eDNA 0.045; sat 0.297,0.5157894737,0.01991976346,0.07967905384,202611
+Mac_loughlin | DINO,HAPTO,20,,,,Spearman (4 comunes),mediana eDNA 0.049; sat 0.353,0.5669172932,0.009146270048,0.07317016038,202611
+Mac_loughlin | DINO,PROKAR,20,,,,descriptiva,PROKAR: 0 detecciones en eDNA (marcador 18S); fracción satelital mediana 0.131,,,,202611
+Adrian <=30 m | DINO_auto,DIATO,36,>0,36.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (36/36),,,,202611
+Adrian <=30 m | DINO_auto,DIATO,36,>=10,30.0,6.0,Mann-Whitney,mediana fracción sat. detectadas 0.216 vs no 0.153,117.0,0.2606166869,0.4169866991,202611
+Adrian <=30 m | DINO_auto,DIATO,36,>=10,30.0,6.0,logística,coeficiente por unidad de fracción,9.038824752,0.1905996367,0.4169866991,202611
+Adrian <=30 m | DINO_auto,DIATO,36,,,,Spearman (5 grupos),mediana eDNA 0.105; sat 0.213,0.2269129292,0.1832331714,0.4169866991,202611
+Adrian <=30 m | DINO_auto,DIATO,36,,,,Spearman (4 comunes),mediana eDNA 0.116; sat 0.233,0.2055473329,0.2291108413,0.4169866991,202611
+Adrian <=30 m | DINO_auto,DINO,36,>0,36.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (36/36),,,,202611
+Adrian <=30 m | DINO_auto,DINO,36,>=10,36.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (36/36),,,,202611
+Adrian <=30 m | DINO_auto,DINO,36,,,,Spearman (5 grupos),mediana eDNA 0.730; sat 0.071,-0.2680996209,0.1138952158,0.4169866991,202611
+Adrian <=30 m | DINO_auto,DINO,36,,,,Spearman (4 comunes),mediana eDNA 0.789; sat 0.080,-0.2020722058,0.2372514119,0.4169866991,202611
+Adrian <=30 m | DINO_auto,GREEN,36,>0,36.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (36/36),,,,202611
+Adrian <=30 m | DINO_auto,GREEN,36,>=10,33.0,3.0,Mann-Whitney,mediana fracción sat. detectadas 0.341 vs no 0.362,32.0,0.3305130007,0.4807461828,202611
+Adrian <=30 m | DINO_auto,GREEN,36,>=10,33.0,3.0,logística,coeficiente por unidad de fracción,-12.73010098,0.179378779,0.4169866991,202611
+Adrian <=30 m | DINO_auto,GREEN,36,,,,Spearman (5 grupos),mediana eDNA 0.049; sat 0.342,0.3401763312,0.04235486093,0.4169866991,202611
+Adrian <=30 m | DINO_auto,GREEN,36,,,,Spearman (4 comunes),mediana eDNA 0.054; sat 0.375,0.2060621666,0.2279211836,0.4169866991,202611
+Adrian <=30 m | DINO_auto,HAPTO,36,>0,33.0,3.0,Mann-Whitney,mediana fracción sat. detectadas 0.256 vs no 0.303,45.0,0.818899806,0.818899806,202611
+Adrian <=30 m | DINO_auto,HAPTO,36,>0,33.0,3.0,logística,coeficiente por unidad de fracción,5.688972307,0.6029640327,0.6891017516,202611
+Adrian <=30 m | DINO_auto,HAPTO,36,>=10,20.0,16.0,Mann-Whitney,mediana fracción sat. detectadas 0.255 vs no 0.278,141.0,0.5558620432,0.6841378993,202611
+Adrian <=30 m | DINO_auto,HAPTO,36,>=10,20.0,16.0,logística,coeficiente por unidad de fracción,-1.628352763,0.8011571323,0.818899806,202611
+Adrian <=30 m | DINO_auto,HAPTO,36,,,,Spearman (5 grupos),mediana eDNA 0.011; sat 0.259,-0.2074026431,0.224843406,0.4169866991,202611
+Adrian <=30 m | DINO_auto,HAPTO,36,,,,Spearman (4 comunes),mediana eDNA 0.012; sat 0.293,-0.1420019338,0.4087239865,0.5449653154,202611
+Adrian <=30 m | DINO_auto,PROKAR,36,,,,descriptiva,PROKAR: 0 detecciones en eDNA (marcador 18S); fracción satelital mediana 0.111,,,,202611
+Adrian <=15 m | DINO_auto,DIATO,18,>0,18.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (18/18),,,,202611
+Adrian <=15 m | DINO_auto,DIATO,18,>=10,16.0,2.0,Mann-Whitney,mediana fracción sat. detectadas 0.213 vs no 0.141,25.0,0.2321794206,0.6084632345,202611
+Adrian <=15 m | DINO_auto,DIATO,18,>=10,16.0,2.0,logística,coeficiente por unidad de fracción,27.47515274,0.2023163975,0.6084632345,202611
+Adrian <=15 m | DINO_auto,DIATO,18,,,,Spearman (5 grupos),mediana eDNA 0.112; sat 0.206,0.2509034924,0.3152552175,0.6305104349,202611
+Adrian <=15 m | DINO_auto,DIATO,18,,,,Spearman (4 comunes),mediana eDNA 0.121; sat 0.226,0.2798141829,0.2607699576,0.6084632345,202611
+Adrian <=15 m | DINO_auto,DINO,18,>0,18.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (18/18),,,,202611
+Adrian <=15 m | DINO_auto,DINO,18,>=10,18.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (18/18),,,,202611
+Adrian <=15 m | DINO_auto,DINO,18,,,,Spearman (5 grupos),mediana eDNA 0.630; sat 0.073,-0.1879194881,0.4552271034,0.6373179447,202611
+Adrian <=15 m | DINO_auto,DINO,18,,,,Spearman (4 comunes),mediana eDNA 0.734; sat 0.083,-0.08879712076,0.7260525384,0.8470612948,202611
+Adrian <=15 m | DINO_auto,GREEN,18,>0,18.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (18/18),,,,202611
+Adrian <=15 m | DINO_auto,GREEN,18,>=10,18.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (18/18),,,,202611
+Adrian <=15 m | DINO_auto,GREEN,18,,,,Spearman (5 grupos),mediana eDNA 0.058; sat 0.342,0.1982447347,0.4303613423,0.6373179447,202611
+Adrian <=15 m | DINO_auto,GREEN,18,,,,Spearman (4 comunes),mediana eDNA 0.067; sat 0.373,0.0929272194,0.7138071554,0.8470612948,202611
+Adrian <=15 m | DINO_auto,HAPTO,18,>0,17.0,1.0,Mann-Whitney,mediana fracción sat. detectadas 0.261 vs no 0.303,2.0,0.247238115,0.6084632345,202611
+Adrian <=15 m | DINO_auto,HAPTO,18,>0,17.0,1.0,logística,coeficiente por unidad de fracción,-32.172631,0.3820230711,0.6373179447,202611
+Adrian <=15 m | DINO_auto,HAPTO,18,>=10,11.0,7.0,Mann-Whitney,mediana fracción sat. detectadas 0.261 vs no 0.291,39.0,1.0,1.0,202611
+Adrian <=15 m | DINO_auto,HAPTO,18,>=10,11.0,7.0,logística,coeficiente por unidad de fracción,2.519705364,0.8209720566,0.8841237532,202611
+Adrian <=15 m | DINO_auto,HAPTO,18,,,,Spearman (5 grupos),mediana eDNA 0.014; sat 0.261,-0.4501807518,0.06083937454,0.6084632345,202611
+Adrian <=15 m | DINO_auto,HAPTO,18,,,,Spearman (4 comunes),mediana eDNA 0.015; sat 0.290,-0.3242127433,0.1893306818,0.6084632345,202611
+Adrian <=15 m | DINO_auto,PROKAR,18,,,,descriptiva,PROKAR: 0 detecciones en eDNA (marcador 18S); fracción satelital mediana 0.111,,,,202611
+Adrian <=30 m sin Yelapa | DINO_auto,DIATO,34,>0,34.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (34/34),,,,202611
+Adrian <=30 m sin Yelapa | DINO_auto,DIATO,34,>=10,29.0,5.0,Mann-Whitney,mediana fracción sat. detectadas 0.214 vs no 0.158,83.0,0.6267532804,0.7162894633,202611
+Adrian <=30 m sin Yelapa | DINO_auto,DIATO,34,>=10,29.0,5.0,logística,coeficiente por unidad de fracción,5.42023814,0.4597721969,0.6715308667,202611
+Adrian <=30 m sin Yelapa | DINO_auto,DIATO,34,,,,Spearman (5 grupos),mediana eDNA 0.105; sat 0.213,0.2259912911,0.1987374193,0.4819150851,202611
+Adrian <=30 m sin Yelapa | DINO_auto,DIATO,34,,,,Spearman (4 comunes),mediana eDNA 0.116; sat 0.233,0.1942088783,0.2710772354,0.4819150851,202611
+Adrian <=30 m sin Yelapa | DINO_auto,DINO,34,>0,34.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (34/34),,,,202611
+Adrian <=30 m sin Yelapa | DINO_auto,DINO,34,>=10,34.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (34/34),,,,202611
+Adrian <=30 m sin Yelapa | DINO_auto,DINO,34,,,,Spearman (5 grupos),mediana eDNA 0.699; sat 0.071,-0.2677057079,0.1258475184,0.4819150851,202611
+Adrian <=30 m sin Yelapa | DINO_auto,DINO,34,,,,Spearman (4 comunes),mediana eDNA 0.769; sat 0.080,-0.1990984802,0.2589582229,0.4819150851,202611
+Adrian <=30 m sin Yelapa | DINO_auto,GREEN,34,>0,34.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (34/34),,,,202611
+Adrian <=30 m sin Yelapa | DINO_auto,GREEN,34,>=10,32.0,2.0,Mann-Whitney,mediana fracción sat. detectadas 0.342 vs no 0.328,32.0,1.0,1.0,202611
+Adrian <=30 m sin Yelapa | DINO_auto,GREEN,34,>=10,32.0,2.0,logística,coeficiente por unidad de fracción,3.425433151,0.8284569093,0.8836873699,202611
+Adrian <=30 m sin Yelapa | DINO_auto,GREEN,34,,,,Spearman (5 grupos),mediana eDNA 0.049; sat 0.342,0.2699977088,0.1225164299,0.4819150851,202611
+Adrian <=30 m sin Yelapa | DINO_auto,GREEN,34,,,,Spearman (4 comunes),mediana eDNA 0.054; sat 0.375,0.1187256478,0.50364815,0.6715308667,202611
+Adrian <=30 m sin Yelapa | DINO_auto,HAPTO,34,>0,32.0,2.0,Mann-Whitney,mediana fracción sat. detectadas 0.259 vs no 0.304,12.0,0.1534753179,0.4819150851,202611
+Adrian <=30 m sin Yelapa | DINO_auto,HAPTO,34,>0,32.0,2.0,logística,coeficiente por unidad de fracción,-24.26597049,0.218450944,0.4819150851,202611
+Adrian <=30 m sin Yelapa | DINO_auto,HAPTO,34,>=10,19.0,15.0,Mann-Whitney,mediana fracción sat. detectadas 0.255 vs no 0.291,121.0,0.4663516135,0.6715308667,202611
+Adrian <=30 m sin Yelapa | DINO_auto,HAPTO,34,>=10,19.0,15.0,logística,coeficiente por unidad de fracción,-3.993775646,0.6263831782,0.7162894633,202611
+Adrian <=30 m sin Yelapa | DINO_auto,HAPTO,34,,,,Spearman (5 grupos),mediana eDNA 0.011; sat 0.261,-0.2842298289,0.1032835823,0.4819150851,202611
+Adrian <=30 m sin Yelapa | DINO_auto,HAPTO,34,,,,Spearman (4 comunes),mediana eDNA 0.012; sat 0.308,-0.2082823961,0.2371755177,0.4819150851,202611
+Adrian <=30 m sin Yelapa | DINO_auto,PROKAR,34,,,,descriptiva,PROKAR: 0 detecciones en eDNA (marcador 18S); fracción satelital mediana 0.111,,,,202611
+Mac_loughlin | DINO_auto,DIATO,20,>0,20.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (20/20),,,,202611
+Mac_loughlin | DINO_auto,DIATO,20,>=10,20.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (20/20),,,,202611
+Mac_loughlin | DINO_auto,DIATO,20,,,,Spearman (5 grupos),mediana eDNA 0.055; sat 0.114,0.4345864662,0.0555187914,0.1110375828,202611
+Mac_loughlin | DINO_auto,DIATO,20,,,,Spearman (4 comunes),mediana eDNA 0.061; sat 0.134,0.4421052632,0.05096470341,0.1110375828,202611
+Mac_loughlin | DINO_auto,DINO,20,>0,20.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (20/20),,,,202611
+Mac_loughlin | DINO_auto,DINO,20,>=10,20.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (20/20),,,,202611
+Mac_loughlin | DINO_auto,DINO,20,,,,Spearman (5 grupos),mediana eDNA 0.510; sat 0.054,-0.02105263158,0.9297994024,0.9297994024,202611
+Mac_loughlin | DINO_auto,DINO,20,,,,Spearman (4 comunes),mediana eDNA 0.586; sat 0.066,-0.1729323308,0.4659400852,0.6212534469,202611
+Mac_loughlin | DINO_auto,GREEN,20,>0,20.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (20/20),,,,202611
+Mac_loughlin | DINO_auto,GREEN,20,>=10,20.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (20/20),,,,202611
+Mac_loughlin | DINO_auto,GREEN,20,,,,Spearman (5 grupos),mediana eDNA 0.237; sat 0.357,0.2977443609,0.202319986,0.3237119776,202611
+Mac_loughlin | DINO_auto,GREEN,20,,,,Spearman (4 comunes),mediana eDNA 0.266; sat 0.418,-0.08421052632,0.7241036435,0.8275470212,202611
+Mac_loughlin | DINO_auto,HAPTO,20,>0,20.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (20/20),,,,202611
+Mac_loughlin | DINO_auto,HAPTO,20,>=10,20.0,0.0,Mann-Whitney y logística,no se prueba: sin variación en la detección (20/20),,,,202611
+Mac_loughlin | DINO_auto,HAPTO,20,,,,Spearman (5 grupos),mediana eDNA 0.047; sat 0.297,0.5368421053,0.01466329443,0.0586531777,202611
+Mac_loughlin | DINO_auto,HAPTO,20,,,,Spearman (4 comunes),mediana eDNA 0.052; sat 0.353,0.5669172932,0.009146270048,0.0586531777,202611
+Mac_loughlin | DINO_auto,PROKAR,20,,,,descriptiva,PROKAR: 0 detecciones en eDNA (marcador 18S); fracción satelital mediana 0.131,,,,202611

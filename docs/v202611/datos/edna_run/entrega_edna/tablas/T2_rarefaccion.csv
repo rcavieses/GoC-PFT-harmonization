@@ -1,0 +1,5 @@
+fuente,variante,profundidad,muestras,muestras_rarefactas,excluidas,product_version
+Adrian,DINO,100,74,72,ADR_03;ADR_70,202611
+Adrian,DINO_auto,100,74,72,ADR_03;ADR_70,202611
+Mac_loughlin,DINO,199221,20,20,,202611
+Mac_loughlin,DINO_auto,195970,20,20,,202611

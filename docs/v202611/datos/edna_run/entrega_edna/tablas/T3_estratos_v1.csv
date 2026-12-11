@@ -1,0 +1,7 @@
+definicion,estrato,muestras,prof_min,prof_max,prof_mediana,meses,cruceros,product_version
+<=30 m,superficial,36,4,26,17,14,11,202611
+<=30 m,intermedio,21,35,140,81,9,8,202611
+<=30 m,profundo,18,220,1000,305,6,4,202611
+<=15 m,superficial,18,4,15,10,9,7,202611
+<=15 m,intermedio,39,19,140,40,11,10,202611
+<=15 m,profundo,18,220,1000,305,6,4,202611

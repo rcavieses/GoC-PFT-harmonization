@@ -1,0 +1,101 @@
+fuente,linaje,motivo,n_otus,lecturas,pct_lecturas_fuente,detecciones,product_version
+Adrian,NCBI;cellular organisms;Eukaryota;,linaje que termina en un rango alto (Eukaryota),2219,80914,9.243078315,11979,202611
+Mac_loughlin,Algae NA;Synchromophyceae;HLNA;HLNA;Synchroma;Synchroma pusillum,fotosintético (o posible) fuera de la lista: Synchromophyceae,5,23512,0.1575641198,54,202611
+Mac_loughlin,Cercozoa;Chlorarachniophyceae,fotosintético (o posible) fuera de la lista: Chlorarachniophyceae,142,22179,0.1486311081,375,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;environmental samples <eukaryotes,superkingdom Eukaryota>;uncultured marine eukaryote;",linaje sin resolver (environmental/unclassified/uncultured/clone),302,18257,2.085558504,2244,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Rhizaria;,linaje que termina en un rango alto (Rhizaria),210,15427,1.762278087,1074,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;environmental samples <eukaryotes,superkingdom Eukaryota>;named eukaryotic clones;eukaryote clone OLI11027;",linaje sin resolver (environmental/unclassified/uncultured/clone),56,10034,1.146217562,240,202611
+Mac_loughlin,Algae NA;Synurophyceae;Ochromonadales;Ochromonadaceae,fotosintético (o posible) fuera de la lista: Synurophyceae,15,9123,0.06113718379,76,202611
+Mac_loughlin,Cercozoa;Chlorarachniophyceae;HLNA;HLNA;Partenskyella;Partenskyella glossopodia,fotosintético (o posible) fuera de la lista: Chlorarachniophyceae,36,8754,0.05866435458,127,202611
+Mac_loughlin,Algae NA;Pinguiophyceae;Pinguiochrysidales;Pinguiochrysidaceae;Polypodochrysis;Polypodochrysis teissieri,fotosintético (o posible) fuera de la lista: Pinguiophyceae,19,6258,0.04193757493,74,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Stramenopiles;,linaje que termina en un rango alto (Stramenopiles),116,5063,0.5783635157,623,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;,linaje que termina en un rango alto (Sar),112,4686,0.5352975379,644,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Alveolata;,linaje que termina en un rango alto (Alveolata),71,3731,0.4262046765,371,202611
+Mac_loughlin,Algae NA;Phaeophyceae,fotosintético (o posible) fuera de la lista: Phaeophyceae,36,3010,0.0201713168,70,202611
+Mac_loughlin,Cercozoa;Chlorarachniophyceae;HLNA;HLNA;Minorisa;Minorisa minuta,fotosintético (o posible) fuera de la lista: Chlorarachniophyceae,26,2895,0.01940065188,73,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;environmental samples <eukaryotes,superkingdom Eukaryota>;named eukaryotic clones;eukaryote clone OLI11001;",linaje sin resolver (environmental/unclassified/uncultured/clone),8,1659,0.1895131488,47,202611
+Adrian,NCBI;cellular organisms;Eukaryota;unclassified eukaryotes;phototrophic eukaryote;,fotosintético (o posible) fuera de la lista: phototrophic eukaryote,5,1621,0.185172281,102,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Stramenopiles;unclassified stramenopiles;Marine_stramenopiles_MASTs group;Stramenopiles sp. MAST-3C-sp1;,linaje sin resolver (environmental/unclassified/uncultured/clone),2,1426,0.1628967753,51,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;environmental samples <eukaryotes,superkingdom Eukaryota>;uncultured marine picoeukaryote;",linaje sin resolver (environmental/unclassified/uncultured/clone),49,1417,0.161868675,259,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Stramenopiles;unclassified stramenopiles;Marine_stramenopiles_MASTs group;Stramenopiles sp. MAST-1C-sp1;,linaje sin resolver (environmental/unclassified/uncultured/clone),14,1224,0.139821636,156,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Eukaryota incertae sedis;Picozoa;unclassified Picozoa;Picobiliphyte sp. MS584-11;,fotosintético (o posible) fuera de la lista: Picozoa,13,1155,0.131939534,106,202611
+Mac_loughlin,Cercozoa;Chlorarachniophyceae;HLNA;HLNA;Chlorarachnion;Chlorarachnion reptans,fotosintético (o posible) fuera de la lista: Chlorarachniophyceae,9,1077,0.007217444584,23,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;environmental samples <eukaryotes,superkingdom Eukaryota>;named eukaryotic clones;eukaryote clone OLI11032;",linaje sin resolver (environmental/unclassified/uncultured/clone),28,921,0.1052089271,185,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Rhizaria;Cercozoa;unclassified Cercozoa;Cercozoa sp. Panama96;,linaje sin resolver (environmental/unclassified/uncultured/clone),1,669,0.07642211969,7,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;Sar;Alveolata;environmental samples <eukaryotes,clade Alveolata>;Uncultured marine alveolate Group II DH148-EKD14;",linaje sin resolver (environmental/unclassified/uncultured/clone),6,655,0.07482285261,28,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Stramenopiles;unclassified stramenopiles;Leukarachnion sp. ATCC PRA-24;,linaje sin resolver (environmental/unclassified/uncultured/clone),3,649,0.07413745244,8,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Viridiplantae;,linaje que termina en un rango alto (Viridiplantae),37,646,0.07379475235,165,202611
+Mac_loughlin,Algae NA;Synurophyceae;Synurales;Mallomonadaceae,fotosintético (o posible) fuera de la lista: Synurophyceae,4,641,0.004295619293,14,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;environmental samples <eukaryotes,superkingdom Eukaryota>;named eukaryotic clones;eukaryote clone OLI11012;",linaje sin resolver (environmental/unclassified/uncultured/clone),5,609,0.06956811793,31,202611
+Mac_loughlin,Algae NA;Phaeophyceae;Fucales;Sargassaceae,fotosintético (o posible) fuera de la lista: Phaeophyceae,7,556,0.00372599739,17,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;environmental samples <eukaryotes,superkingdom Eukaryota>;named eukaryotic clones;eukaryote clone OLI11345;",linaje sin resolver (environmental/unclassified/uncultured/clone),33,461,0.05266158024,134,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Rhizaria;Cercozoa;Granofilosea;Massisteriidae;Massisteria;unclassified Massisteria;,linaje sin resolver (environmental/unclassified/uncultured/clone),17,456,0.05209041342,63,202611
+Mac_loughlin,Cercozoa;Chlorarachniophyceae;HLNA;HLNA;Minorisa;Minorisa sp. SRT705,fotosintético (o posible) fuera de la lista: Chlorarachniophyceae,6,440,0.002948631028,15,202611
+Mac_loughlin,Algae NA;Phaeophyceae;Dictyotales;Dictyotaceae;Dictyota,fotosintético (o posible) fuera de la lista: Phaeophyceae,5,431,0.00288831812,15,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Opisthokonta;,linaje que termina en un rango alto (Opisthokonta),41,399,0.04557911174,112,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;Sar;Alveolata;environmental samples <eukaryotes,clade Alveolata>;Uncultured marine alveolate Group II DH145-EKD20;",linaje sin resolver (environmental/unclassified/uncultured/clone),9,383,0.04375137794,58,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;Sar;Alveolata;environmental samples <eukaryotes,clade Alveolata>;",linaje sin resolver (environmental/unclassified/uncultured/clone),5,376,0.0429517444,38,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Rhizaria;Cercozoa;Chlorarachniophyceae;Partenskyella;Partenskyella glossopodia;,fotosintético (o posible) fuera de la lista: Chlorarachniophyceae,9,375,0.04283751104,55,202611
+Mac_loughlin,Cercozoa;Chlorarachniophyceae;HLNA;HLNA;Lotharella;Lotharella globosa,fotosintético (o posible) fuera de la lista: Chlorarachniophyceae,4,323,0.002164563232,9,202611
+Mac_loughlin,Algae NA;Phaeophyceae;Ectocarpales,fotosintético (o posible) fuera de la lista: Phaeophyceae,12,322,0.002157861798,17,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;environmental samples <eukaryotes,superkingdom Eukaryota>;named eukaryotic clones;eukaryote clone OLI11055;",linaje sin resolver (environmental/unclassified/uncultured/clone),8,302,0.03449847556,84,202611
+Mac_loughlin,Algae NA;Synurophyceae;Synurales;Mallomonadaceae;Mallomonas,fotosintético (o posible) fuera de la lista: Synurophyceae,7,286,0.001916610168,9,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Stramenopiles;Ochrophyta;,fotosintético (o posible) fuera de la lista: Ochrophyta,22,238,0.02718754034,72,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Rhizaria;Cercozoa;unclassified Cercozoa;Cercozoa sp. CC-2009d;,linaje sin resolver (environmental/unclassified/uncultured/clone),8,213,0.02433170627,24,202611
+Mac_loughlin,Algae NA;Phaeophyceae;Dictyotales;Dictyotaceae;Lobophora;Lobophora variegata,fotosintético (o posible) fuera de la lista: Phaeophyceae,2,212,0.001420704041,4,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;environmental samples <eukaryotes,superkingdom Eukaryota>;named eukaryotic clones;eukaryote clone OLI11029;",linaje sin resolver (environmental/unclassified/uncultured/clone),2,211,0.02410323954,24,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Eukaryota incertae sedis;,linaje sin resolver (environmental/unclassified/uncultured/clone),5,192,0.02193280565,39,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;Sar;Alveolata;environmental samples <eukaryotes,clade Alveolata>;Uncultured marine alveolate Group II DH148-EKD27;",linaje sin resolver (environmental/unclassified/uncultured/clone),8,185,0.02113317211,44,202611
+Mac_loughlin,Algae NA;Phaeophyceae;Dictyotales;Dictyotaceae,fotosintético (o posible) fuera de la lista: Phaeophyceae,3,165,0.001105736635,3,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;Sar;Alveolata;environmental samples <eukaryotes,clade Alveolata>;Uncultured marine alveolate Group I DH147-EKD18;",linaje sin resolver (environmental/unclassified/uncultured/clone),3,162,0.01850580477,17,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Rhizaria;Cercozoa;Thecofilosea;Cryomonadida;Protaspidae;Cryothecomonas;unclassified Cryothecomonas;Cryothecomonas sp. APCC MC5-1Cryo;,linaje sin resolver (environmental/unclassified/uncultured/clone),11,153,0.0174777045,62,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;environmental samples <eukaryotes,superkingdom Eukaryota>;named eukaryotic clones;eukaryote clone OLI11038;",linaje sin resolver (environmental/unclassified/uncultured/clone),6,130,0.01485033716,27,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;Sar;Alveolata;environmental samples <eukaryotes,clade Alveolata>;Uncultured marine alveolate Group II DH147-EKD3;",linaje sin resolver (environmental/unclassified/uncultured/clone),3,130,0.01485033716,15,202611
+Mac_loughlin,Algae NA;Glaucocystophyceae;HLNA;Cyanophoraceae;Cyanophora;Cyanophora paradoxa,fotosintético (o posible) fuera de la lista: Glaucocystophyceae,1,125,0.0008376792692,1,202611
+Mac_loughlin,Algae NA;Phaeophyceae;Dictyotales;Dictyotaceae;Padina,fotosintético (o posible) fuera de la lista: Phaeophyceae,4,119,0.0007974706643,6,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Rhizaria;Cercozoa;Chlorarachniophyceae;Chlorarachnion;Chlorarachnion reptans;,fotosintético (o posible) fuera de la lista: Chlorarachniophyceae,1,110,0.0125656699,3,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Stramenopiles;Ochrophyta;PX clade;Phaeophyceae;,fotosintético (o posible) fuera de la lista: Phaeophyceae,18,110,0.0125656699,57,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Rhizaria;Cercozoa;unclassified Cercozoa;Quadricilia;Quadricilia rotu ndata;,linaje sin resolver (environmental/unclassified/uncultured/clone),4,100,0.01142333628,22,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Stramenopiles;Ochrophyta;PX clade;Phaeophyceae;Laminariales;,fotosintético (o posible) fuera de la lista: Phaeophyceae,6,99,0.01130910291,32,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Rhizaria;Cercozoa;Chlorarachniophyceae;Minorisa;unclassified Minorisa;Minorisa sp. SRT705;,fotosintético (o posible) fuera de la lista: Chlorarachniophyceae,1,97,0.01108063619,16,202611
+Mac_loughlin,Algae NA;Eustigmatophyceae;Eustigmatales,fotosintético (o posible) fuera de la lista: Eustigmatophyceae,2,89,0.0005964276397,4,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Stramenopiles;Ochrophyta;PX clade;Phaeophyceae;Ectocarpales;,fotosintético (o posible) fuera de la lista: Phaeophyceae,4,82,0.009367135747,16,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Rhizaria;Imbricatea;Silicofilosea;Thaumatomonadida;Thaumatomastigidae;Thaumatomastix;unclassified Thaumatomastix;Thaumatomastix sp. CC002-Boundary Bay;,linaje sin resolver (environmental/unclassified/uncultured/clone),3,82,0.009367135747,18,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Rhizaria;Cercozoa;Thecofilosea;Ventricleftida;Ventrifissuridae;Ventrifissura;unclassified Ventrifissura;Ventrifissura sp. SRT122;,linaje sin resolver (environmental/unclassified/uncultured/clone),2,74,0.008453268845,17,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;environmental samples <eukaryotes,superkingdom Eukaryota>;named eukaryotic clones;eukaryote clone OLI11255;",linaje sin resolver (environmental/unclassified/uncultured/clone),2,70,0.007996335394,19,202611
+Mac_loughlin,Algae NA;Eustigmatophyceae;Eustigmatales;Eustigmataceae;Characiopsis,fotosintético (o posible) fuera de la lista: Eustigmatophyceae,1,70,0.0004691003908,3,202611
+Mac_loughlin,Algae NA;Glaucocystophyceae,fotosintético (o posible) fuera de la lista: Glaucocystophyceae,6,66,0.0004422946542,9,202611
+Mac_loughlin,Algae NA;Phaeophyceae;Dictyotales;Dictyotaceae;Newhousia;Newhousia sp. CVie-2021b,fotosintético (o posible) fuera de la lista: Phaeophyceae,5,65,0.00043559322,6,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Cryptophyceae;Cyathomonadacea;Goniomonadaceae;Goniomonas;unclassified Goniomonas;Goniomonas sp. HFCC157;,linaje sin resolver (environmental/unclassified/uncultured/clone),2,57,0.006511301678,7,202611
+Adrian,"NCBI;cellular organisms;Eukaryota;environmental samples <eukaryotes,superkingdom Eukaryota>;named eukaryotic clones;eukaryote clone OLI11033;",linaje sin resolver (environmental/unclassified/uncultured/clone),1,56,0.006397068315,8,202611
+Mac_loughlin,Algae NA;Synurophyceae;Synurales;Synuraceae;Chrysosphaerella,fotosintético (o posible) fuera de la lista: Synurophyceae,1,55,0.0003685788785,1,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Rhizaria;Cercozoa;Thecofilosea;unclassified Thecofilosea;Mataza;Mataza hastifera;,linaje sin resolver (environmental/unclassified/uncultured/clone),7,54,0.006168601589,36,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Rhizaria;Cercozoa;Thecofilosea;unclassified Thecofilosea;Mataza;,linaje sin resolver (environmental/unclassified/uncultured/clone),3,54,0.006168601589,9,202611
+Mac_loughlin,Algae NA;Eustigmatophyceae,fotosintético (o posible) fuera de la lista: Eustigmatophyceae,6,50,0.0003350717077,6,202611
+Mac_loughlin,Algae NA;Eustigmatophyceae;Eustigmatales;Monodopsidaceae;Nannochloropsis,fotosintético (o posible) fuera de la lista: Eustigmatophyceae,3,40,0.0002680573662,3,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Rhizaria;Cercozoa;Chlorarachniophyceae;,fotosintético (o posible) fuera de la lista: Chlorarachniophyceae,5,40,0.004569334511,20,202611
+Adrian,NCBI;cellular organisms;Eukaryota;Sar;Rhizaria;Cercozoa;Chlorarachniophyceae;Minorisa;unclassified Minorisa;Minorisa sp. SRT710;,fotosintético (o posible) fuera de la lista: Chlorarachniophyceae,1,37,0.004226634422,9,202611
+Mac_loughlin,Cercozoa;Chlorarachniophyceae;HLNA;HLNA;Minorisa,fotosintético (o posible) fuera de la lista: Chlorarachniophyceae,4,32,0.0002144458929,6,202611
+Mac_loughlin,Algae NA;Pinguiophyceae;Pinguiochrysidales;Pinguiochrysidaceae;Pinguiochrysis;Pinguiochrysis pyriformis,fotosintético (o posible) fuera de la lista: Pinguiophyceae,4,32,0.0002144458929,5,202611
+Mac_loughlin,Algae NA;Synurophyceae,fotosintético (o posible) fuera de la lista: Synurophyceae,4,30,0.0002010430246,12,202611
+Mac_loughlin,Algae NA;Xanthophyceae;Tribonematales;Xanthonemataceae;Xanthonema,fotosintético (o posible) fuera de la lista: Xanthophyceae,4,27,0.0001809387222,7,202611
+Mac_loughlin,Cercozoa;Chlorarachniophyceae;HLNA;HLNA;Viridiuvalis;Viridiuvalis adhaerens,fotosintético (o posible) fuera de la lista: Chlorarachniophyceae,3,26,0.000174237288,3,202611
+Mac_loughlin,Algae NA;Synurophyceae;Synurales;Synuraceae;Chrysosphaerella;Chrysosphaerella sp. summer,fotosintético (o posible) fuera de la lista: Synurophyceae,2,26,0.000174237288,3,202611
+Mac_loughlin,Cercozoa;Chlorarachniophyceae;HLNA;HLNA;Lotharella;Lotharella oceanica,fotosintético (o posible) fuera de la lista: Chlorarachniophyceae,1,19,0.0001273272489,2,202611
+Mac_loughlin,Algae NA;Synurophyceae;Synurales;Mallomonadaceae;Mallomonas;Mallomonas heterospina,fotosintético (o posible) fuera de la lista: Synurophyceae,1,18,0.0001206258148,1,202611
+Mac_loughlin,Algae NA;Phaeophyceae;Laminariales;Lessoniaceae;Egregia;Egregia menziesii,fotosintético (o posible) fuera de la lista: Phaeophyceae,2,17,0.0001139243806,2,202611
+Mac_loughlin,Algae NA;Xanthophyceae;Mischococcales;Ophiocytiaceae;Ophiocytium,fotosintético (o posible) fuera de la lista: Xanthophyceae,1,16,0.0001072229465,3,202611
+Mac_loughlin,Algae NA;Glaucocystophyceae;HLNA;Cyanophoraceae;Cyanophora;Cyanophora tetracyanea,fotosintético (o posible) fuera de la lista: Glaucocystophyceae,1,16,0.0001072229465,1,202611
+Mac_loughlin,Euglenozoa;Euglenida;Heteronematales;Lentomonadidae;Lentomonas,fotosintético (o posible) fuera de la lista: Euglenida,1,15,0.0001005215123,1,202611
+Mac_loughlin,Cercozoa;Chlorarachniophyceae;HLNA;HLNA;Chlorarachnion;Chlorarachnion sp. CCMP242,fotosintético (o posible) fuera de la lista: Chlorarachniophyceae,1,13,8.7118644e-05,1,202611
+Mac_loughlin,Algae NA;Phaeophyceae;Scytothamnales;HLNA;Splachnidium;Splachnidium rugosum,fotosintético (o posible) fuera de la lista: Phaeophyceae,2,11,7.371577569e-05,2,202611
+Mac_loughlin,Algae NA;Glaucocystophyceae;Gloeochaetales;Gloeochaetaceae;Gloeochaete;Gloeochaete wittrockiana,fotosintético (o posible) fuera de la lista: Glaucocystophyceae,1,11,7.371577569e-05,2,202611
+Mac_loughlin,Algae NA;Glaucocystophyceae;HLNA;HLNA;Cyanoptyche;Cyanoptyche gloeocystis,fotosintético (o posible) fuera de la lista: Glaucocystophyceae,1,9,6.031290738e-05,1,202611
+Mac_loughlin,Algae NA;Synurophyceae;Synurales;Mallomonadaceae;Synura;Synura sphagnicola,fotosintético (o posible) fuera de la lista: Synurophyceae,2,9,6.031290738e-05,2,202611
+Mac_loughlin,Algae NA;Phaeophyceae;Dictyotales;Dictyotaceae;Lobophora,fotosintético (o posible) fuera de la lista: Phaeophyceae,1,8,5.361147323e-05,3,202611
+Mac_loughlin,Algae NA;Eustigmatophyceae;Eustigmatales;Neomonodaceae;Munda;Munda aquilonaris,fotosintético (o posible) fuera de la lista: Eustigmatophyceae,1,8,5.361147323e-05,1,202611
+Mac_loughlin,Picozoa;Picomonadea;Picomonadida;Picomonadidae;Picomonas;Picomonas judraskeda,fotosintético (o posible) fuera de la lista: Picozoa,3,7,4.691003908e-05,4,202611
+Mac_loughlin,Algae NA;Synurophyceae;Synurales,fotosintético (o posible) fuera de la lista: Synurophyceae,2,7,4.691003908e-05,3,202611
+Mac_loughlin,Algae NA;Phaeophyceae;Fucales;Durvillaeaceae;Durvillaea;Durvillaea potatorum,fotosintético (o posible) fuera de la lista: Phaeophyceae,1,6,4.020860492e-05,1,202611
+Mac_loughlin,Algae NA;Phaeophyceae;Ectocarpales;Chordariaceae,fotosintético (o posible) fuera de la lista: Phaeophyceae,1,4,2.680573662e-05,1,202611
+Mac_loughlin,Algae NA;Pinguiophyceae;Pinguiochrysidales;Pinguiochrysidaceae;Pinguiococcus;Pinguiococcus pyrenoidosus,fotosintético (o posible) fuera de la lista: Pinguiophyceae,1,3,2.010430246e-05,2,202611

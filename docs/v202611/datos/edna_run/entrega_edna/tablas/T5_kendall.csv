@@ -1,0 +1,9 @@
+config,n,tau_mediana,tau_media,pct_tau_pos,pct_misma_dominante,dominante_edna,dominante_sat,wilcoxon_p,product_version
+Adrian <=30 m | DINO,36,-0.4405279454,-0.5011147523,0,0.0,"{'DINO': 34, 'DIATO': 2}","{'GREEN': 24, 'HAPTO': 8, 'DIATO': 4}",5.193561423e-07,202611
+Adrian <=15 m | DINO,18,-0.5,-0.4951594961,0,0.0,"{'DINO': 17, 'DIATO': 1}","{'GREEN': 12, 'HAPTO': 4, 'DIATO': 2}",0.0003384826903,202611
+Adrian <=30 m sin Yelapa | DINO,34,-0.5,-0.5046786821,0,0.0,"{'DINO': 32, 'DIATO': 2}","{'GREEN': 23, 'HAPTO': 8, 'DIATO': 3}",1.132043288e-06,202611
+Mac_loughlin | DINO,20,-0.3333333333,-0.2333333333,5,0.0,{'DINO': 20},"{'GREEN': 16, 'HAPTO': 4}",0.001830695902,202611
+Adrian <=30 m | DINO_auto,36,-0.4405279454,-0.491855493,0,2.777777778,"{'DINO': 33, 'DIATO': 2, 'GREEN': 1}","{'GREEN': 24, 'HAPTO': 8, 'DIATO': 4}",7.8848326e-07,202611
+Adrian <=15 m | DINO_auto,18,-0.5,-0.4951594961,0,0.0,"{'DINO': 17, 'DIATO': 1}","{'GREEN': 12, 'HAPTO': 4, 'DIATO': 2}",0.0003384826903,202611
+Adrian <=30 m sin Yelapa | DINO_auto,34,-0.5,-0.4948747605,0,2.941176471,"{'DINO': 31, 'DIATO': 2, 'GREEN': 1}","{'GREEN': 23, 'HAPTO': 8, 'DIATO': 3}",1.714900102e-06,202611
+Mac_loughlin | DINO_auto,20,-0.3333333333,-0.2166666667,5,5.0,"{'DINO': 19, 'GREEN': 1}","{'GREEN': 16, 'HAPTO': 4}",0.002997892025,202611

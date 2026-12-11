@@ -1,0 +1,88 @@
+pos,sitio,fecha_txt,lat,lon,prof_m,SAMPLE_NUM,rol,nota,product_version
+0,Jaime 18,20/06/2018,28.79635,-112.7395333,10.0,1,muestra,,202611
+1,Jaime19,04/07/2019,28.52039167,-112.8402833,10.0,3,muestra,,202611
+2,"Isla Angel de la Guarda, El anegado",16/07/2019,29.549767,-113.56105,25.0,5,muestra,,202611
+3,Angel de la Guarda,12/07/2021,29.55609,-113.53893,40.0,6,muestra,,202611
+4,"Isla San Esteban, Punta sureste",12/07/2019,28.727431,-112.54945,25.0,9,muestra,,202611
+5,Jaime 18,22/06/2018,29.05011667,-112.8493833,10.0,11,muestra,,202611
+6,"San Esteban NW, San Esteban",16/07/2021,28.72047,-112.6117,15.0,13,muestra,,202611
+7,Jaime 18,24/06/2018,29.01473333,-113.33435,10.0,15,muestra,,202611
+8,Jaime 18,21/06/2018,28.79635,-112.7395333,300.0,2,muestra,,202611
+9,Jaime18,19/06/2018,28.5203916666667,-112.8402833,400.0,4,muestra,,202611
+10,"Isla Tiburon, Tordilla",12/07/2019,28.8784,-112.58155,25.0,7,muestra,,202611
+11,Jaime19,03/07/2019,28.9833333333333,-112.6666667,70.0,8,muestra,,202611
+12,Jaime19,29/06/2019,28.6529833333333,-112.6695667,130.0,10,muestra,,202611
+13,Jaime 18,05/07/2019,29.05011667,-112.8493833,300.0,12,muestra,,202611
+14,"San Esteban NW, San Esteban",16/07/2021,28.74589,-112.61862,80.0,14,muestra,,202611
+15,Jaime 18,25/06/2018,29.01473333,-113.33435,450.0,16,muestra,,202611
+16,Isla Tortuga,27/10/2018,27.4264833333333,-111.87015,15.0,17,muestra,,202611
+17,Jaime19,13/07/2019,27.51445,-111.7304333,300.0,18,muestra,,202611
+18,El Rodadero,20/10/2021,25.26482,-110.71121,22.0,21,muestra,,202611
+19,San Marcial ZDR,22/10/2021,25.52775,-111.00423,9.0,25,muestra,"duplicado del join con metadatos distintos: en la secuencia de la tabla de sitios va entre 24 (San Damián) y 26 (San Marcial, Niskin); la otra fila (San Mateo ZDR, 23/10/2021, mismas coordenadas) parece ser otra muestra con número repetido",202611
+20,San Mateo ZDR,23/10/2021,25.52775,-111.00423,9.0,25,duplicado_join,"duplicado del join con metadatos distintos: en la secuencia de la tabla de sitios va entre 24 (San Damián) y 26 (San Marcial, Niskin); la otra fila (San Mateo ZDR, 23/10/2021, mismas coordenadas) parece ser otra muestra con número repetido",202611
+21,Las Animas,25/10/2021,25.11338,-110.50772,20.0,28,muestra,,202611
+22,"Las Animas, Niskin",25/10/2021,25.1236,-110.50605,110.0,29,muestra,,202611
+23,"San Mateo, Niskin",23/10/2021,25.36553,-110.96463,109.4,31,muestra,,202611
+24,"San Francisquito, Niskin",28/10/2021,24.83471,-110.52802,108.0,33,muestra,,202611
+25,La Morena,21/10/2022,25.24639,-110.92087,15.0,35,muestra,,202611
+26,"Bajo Seco, San Francisquito",26/10/2022,24.80866,-110.52476,25.0,37,muestra,,202611
+27,San Diego,22/10/2022,25.18317,-110.70998,15.0,39,muestra,,202611
+28,"El Bajo, Espiritu Santo",31/10/2021,24.69787,-110.30468,25.0,41,muestra,,202611
+29,"El Bajo,Espiritu Santo",31/10/2021,24.69787,-110.30468,50.0,42,muestra,,202611
+30,Isla Tortuga,27/10/2018,27.4264833333333,-111.87015,15.0,45,muestra,duplicado del join con metadatos idénticos,202611
+31,Isla Tortuga,27/10/2018,27.4264833333333,-111.87015,15.0,45,duplicado_join,duplicado del join con metadatos idénticos,202611
+32,Jaime18,05/07/2018,27.5725,-111.6577,1000.0,47,muestra,duplicado del join con metadatos idénticos,202611
+33,Jaime18,05/07/2018,27.5725,-111.6577,1000.0,47,duplicado_join,duplicado del join con metadatos idénticos,202611
+34,Jaime18,04/07/2018,27.5725,-111.6577,10.0,49,muestra,,202611
+35,Jaime19,13/07/2019,28.50468333,-112.49635,300.0,51,muestra,,202611
+36,Jaime19,13/07/2019,28.0396833333333,-111.7826833,300.0,53,muestra,,202611
+37,Jaime19,22/07/2019,26.8792166666667,-111.36395,1000.0,56,muestra,,202611
+38,Jaime19,27/06/2019,28.5942833333333,-112.4324833,250.0,58,muestra,,202611
+39,"El Bajo, Espiritu Santo",11/06/2021,24.69787,-110.30468,25.0,61,muestra,,202611
+40,"El Bajo, Espiritu Santo",21/04/2022,24.426,-110.184,25.0,63,muestra,,202611
+41,"Balandra, Isla Carmen",09/05/2023,26.01073,-111.10192,20.0,65,muestra,,202611
+42,"I. Monserrat, Ensenada Amarilla",10/05/2023,25.41671,-111.08195,5.0,67,muestra,,202611
+43,,,,,,69,sin_metadatos,,202611
+44,Isla San Ildefonso,05/11/2018,26.6348333333333,-111.4403833,26.0,19,muestra,,202611
+45,El Pardito ZDR,27/10/2021,24.7628,-110.66371,4.0,32,muestra,duplicado del join con metadatos idénticos,202611
+46,El Pardito ZDR,27/10/2021,24.7628,-110.66371,4.0,32,duplicado_join,duplicado del join con metadatos idénticos,202611
+47,S. Francisquito,26/10/2022,24.7944,-110.5554,81.0,38,muestra,,202611
+48,Frente San Diego,23/10/2022,25.13496,-110.72789,281.0,40,muestra,,202611
+49,"El Bajo, Espiritu Santo",28/10/2022,24.69787,-110.184,20.0,43,muestra,,202611
+50,"El Bajo, Espiritu Santo",28/10/2022,24.69787,-110.184,35.0,44,muestra,,202611
+51,Jaime18,07/07/2019,27.3457333333333,-111.9637333,500.0,46,duplicado_join,"duplicado del join con metadatos distintos: el nombre del crucero es Jaime18 y la secuencia 48 (02/07), 46 (03/07), 49 (04/07), 47 (05/07) es la del crucero de 2018; la otra fila dice 07/07/2019",202611
+52,Jaime18,03/07/2018,27.3457333333333,-111.9637333,500.0,46,muestra,"duplicado del join con metadatos distintos: el nombre del crucero es Jaime18 y la secuencia 48 (02/07), 46 (03/07), 49 (04/07), 47 (05/07) es la del crucero de 2018; la otra fila dice 07/07/2019",202611
+53,San Pedro Martir Los Morritos,11/07/2019,28.371867,-112.2991,25.0,50,muestra,,202611
+54,"San Pedro Nolasco, Roca Partida",10/07/2019,27.96654,-111.37181,25.0,52,muestra,,202611
+55,Jaime19,21/07/2019,28.03968333,-111.7826833,500.0,54,muestra,,202611
+56,Jaime19,26/06/2019,28.59428333,-112.4324833,10.0,57,muestra,,202611
+57,San Pedro Martir Norte,14/07/2021,28.39065,-112.30057,20.0,59,muestra,,202611
+58,"San Pedro Martir Norte, Niskin",14/07/2021,28.39236,-112.33068,110.0,60,muestra,"duplicado del join con metadatos distintos: acompaña a 59 (San Pedro Mártir Norte, 20 m, mismo día); la otra fila (I. Coronado, Este, 140 m, 08/05/2023) está entre 68 y 70 y parece ser la muestra 69 con un error de captura; la 69 queda sin metadatos y se excluye",202611
+59,"I. Coronado, Este",08/05/2023,26.06906,-111.12,140.0,60,duplicado_join,"duplicado del join con metadatos distintos: acompaña a 59 (San Pedro Mártir Norte, 20 m, mismo día); la otra fila (I. Coronado, Este, 140 m, 08/05/2023) está entre 68 y 70 y parece ser la muestra 69 con un error de captura; la 69 queda sin metadatos y se excluye",202611
+60,"El Bajo, Espiritu Santo",21/04/2022,24.426,-110.184,83.0,64,muestra,,202611
+61,"Balandra, Isla Carmen",09/05/2023,26.01073,-111.10192,240.0,66,muestra,,202611
+62,"I. Monserrat, Ensenada Amarilla",10/05/2023,25.41671,-111.08195,220.0,68,muestra,,202611
+63,"Yelapa, Jalisco",31/08/2022,20.5278,-105.4567,20.0,70,muestra,,202611
+64,Jaime19,22/07/2019,26.8792166666667,-111.36395,1000.0,20,muestra,,202611
+65,"El Rodadero, Niskin",20/10/2021,25.26074,-110.69651,108.0,22,muestra,,202611
+66,San Damian,21/10/2021,25.58483,-111.12927,19.0,23,muestra,,202611
+67,"San Damian, Niskin",21/10/2021,25.590005,-111.11633,108.0,24,muestra,,202611
+68,"San Marcial, Niskin",22/10/2021,25.519987,-110.98534,78.6,26,muestra,,202611
+69,"San Mateo, Niskin",23/10/2021,25.36553,-110.96463,109.4,27,muestra,,202611
+70,Los Nidos,24/10/2021,25.27544,-110.93343,7.0,30,muestra,,202611
+71,"El portugues, Niskin",26/10/2021,24.744931,-110.65793,105.0,34,muestra,,202611
+72,"Bajo Seco a San Mateo, Cerca S. Mateo",20/10/2022,25.3892,-110.9311,380.0,36,muestra,,202611
+73,Jaime18,02/07/2018,27.34573333,-111.9637333,10.0,48,muestra,,202611
+74,Jaime19,04/07/2019,26.87921667,-111.36395,10.0,55,muestra,,202611
+75,"El Bajo, Espiritu Santo",11/06/2021,24.69787,-110.30468,50.0,62,muestra,,202611
+76,"Yelapa, Jalisco",01/05/2021,20.5278,-105.4567,20.0,71,muestra,,202611
+77,"Isla Ceralvo, Blanquzal",17/05/2023,24.11,-109.78,60.0,74,muestra,,202611
+78,"Isla Ceralvo, Los Piles, Punta Este",18/05/2023,24.26,-109.85,64.0,75,muestra,,202611
+79,"Yelapa, Jalisco",01/05/2021,20.5278,-105.4567,50.0,72,muestra,,202611
+80,"Isla Ceralvo, Punta Sur",17/05/2023,24.14,-109.8,15.0,73,muestra,,202611
+81,Punta Maldonado,09/02/2023,16.31123,-98.6985,20.0,76,muestra,,202611
+82,Punta Maldonado,09/02/2023,16.31123,-98.6985,36.0,77,muestra,,202611
+83,Punta Maldonado,10/02/2023,16.28531,-98.59162,36.0,79,muestra,,202611
+84,,,,,,81,sin_metadatos,,202611
+85,Punta Maldonado,10/02/2023,16.28531,-98.59162,20.0,78,muestra,,202611
+86,Punta Maldonado,11/02/2023,16.31155,-98.60235,20.0,80,muestra,,202611

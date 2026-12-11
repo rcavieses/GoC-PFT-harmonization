@@ -1,0 +1,8 @@
+Unnamed: 0,valor,product_version
+orientacion_costa_grados_desde_N,140.42978987032882,202611
+vector_a_lo_largo_costa_E_N,"0.6370, -0.7708",202611
+vertices_costa,43213,202611
+celdas_viento_0.25,70,202611
+celdas_viento_0.125,282,202611
+pixeles_OSTIA_poligono,9662,202611
+glorys,"{'niveles_m': [0.49402499198913574, 92.3260726928711, 109.72930145263672], 'peso_100m': 0.440948486328125, 'celdas_con_100m': {'Polígono': 2535, 'Alto Golfo': 108, 'Grandes Islas': 276, 'Golfo central': 593, 'Golfo sur': 812, 'Entrada': 746}, 'celdas_region': {'Polígono': 3473, 'Alto Golfo': 386, 'Grandes Islas': 419, 'Golfo central': 721, 'Golfo sur': 1027, 'Entrada': 920}}",202611

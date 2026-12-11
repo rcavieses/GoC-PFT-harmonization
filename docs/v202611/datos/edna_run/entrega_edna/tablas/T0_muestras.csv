@@ -1,0 +1,102 @@
+fuente,sample_id,SAMPLE_NUM,posiciones_87,sitio,fecha,lat,lon,prof_m,estrato,estrato15,banda,crucero,replica,n_replicas,dentro_poligono,dentro_poligono_tol,coord_en_tolerancia,incluida,motivo_exclusion,lecturas_totales,otus_detectados,rol,nota,product_version
+Adrian,ADR_01,1.0,0,Jaime 18,2018-06-20,28.79635,-112.7395333,10.0,superficial,superficial,Grandes Islas,2018-06/07,1.0,1.0,True,True,False,True,,2808,867,muestra,,202611
+Adrian,ADR_03,3.0,1,Jaime19,2019-07-04,28.52039167,-112.8402833,10.0,superficial,superficial,Grandes Islas,2019-06/07,1.0,1.0,True,True,False,True,,417,260,muestra,,202611
+Adrian,ADR_05,5.0,2,"Isla Angel de la Guarda, El anegado",2019-07-16,29.549767,-113.56105,25.0,superficial,intermedio,Grandes Islas,2019-06/07,1.0,1.0,True,True,False,True,,411,275,muestra,,202611
+Adrian,ADR_06,6.0,3,Angel de la Guarda,2021-07-12,29.55609,-113.53893,40.0,intermedio,intermedio,Grandes Islas,2021-07,1.0,1.0,True,True,False,True,,7929,996,muestra,,202611
+Adrian,ADR_09,9.0,4,"Isla San Esteban, Punta sureste",2019-07-12,28.727431,-112.54945,25.0,superficial,intermedio,Grandes Islas,2019-06/07,1.0,1.0,True,True,False,True,,8409,989,muestra,,202611
+Adrian,ADR_11,11.0,5,Jaime 18,2018-06-22,29.05011667,-112.8493833,10.0,superficial,superficial,Grandes Islas,2018-06/07,1.0,1.0,True,True,False,True,,1757,1030,muestra,,202611
+Adrian,ADR_13,13.0,6,"San Esteban NW, San Esteban",2021-07-16,28.72047,-112.6117,15.0,superficial,superficial,Grandes Islas,2021-07,1.0,1.0,True,True,False,True,,2672,1027,muestra,,202611
+Adrian,ADR_15,15.0,7,Jaime 18,2018-06-24,29.01473333,-113.33435,10.0,superficial,superficial,Grandes Islas,2018-06/07,1.0,1.0,True,True,False,True,,3610,807,muestra,,202611
+Adrian,ADR_02,2.0,8,Jaime 18,2018-06-21,28.79635,-112.7395333,300.0,profundo,profundo,Grandes Islas,2018-06/07,1.0,1.0,True,True,False,True,,521,340,muestra,,202611
+Adrian,ADR_04,4.0,9,Jaime18,2018-06-19,28.52039167,-112.8402833,400.0,profundo,profundo,Grandes Islas,2018-06/07,1.0,1.0,True,True,False,True,,673,454,muestra,,202611
+Adrian,ADR_07,7.0,10,"Isla Tiburon, Tordilla",2019-07-12,28.8784,-112.58155,25.0,superficial,intermedio,Grandes Islas,2019-06/07,1.0,1.0,True,True,False,True,,2436,952,muestra,,202611
+Adrian,ADR_08,8.0,11,Jaime19,2019-07-03,28.98333333,-112.6666667,70.0,intermedio,intermedio,Grandes Islas,2019-06/07,1.0,1.0,True,True,False,True,,3943,1188,muestra,,202611
+Adrian,ADR_10,10.0,12,Jaime19,2019-06-29,28.65298333,-112.6695667,130.0,intermedio,intermedio,Grandes Islas,2019-06/07,1.0,1.0,True,True,False,True,,9150,1099,muestra,,202611
+Adrian,ADR_12,12.0,13,Jaime 18,2019-07-05,29.05011667,-112.8493833,300.0,profundo,profundo,Grandes Islas,2019-06/07,1.0,1.0,True,True,False,True,,1644,1017,muestra,,202611
+Adrian,ADR_14,14.0,14,"San Esteban NW, San Esteban",2021-07-16,28.74589,-112.61862,80.0,intermedio,intermedio,Grandes Islas,2021-07,1.0,1.0,True,True,False,True,,2230,1207,muestra,,202611
+Adrian,ADR_16,16.0,15,Jaime 18,2018-06-25,29.01473333,-113.33435,450.0,profundo,profundo,Grandes Islas,2018-06/07,1.0,1.0,True,True,False,True,,978,650,muestra,,202611
+Adrian,ADR_17,17.0,16,Isla Tortuga,2018-10-27,27.42648333,-111.87015,15.0,superficial,superficial,Golfo central,2018-10/11,1.0,2.0,True,True,False,True,,8130,1647,muestra,,202611
+Adrian,ADR_18,18.0,17,Jaime19,2019-07-13,27.51445,-111.7304333,300.0,profundo,profundo,Golfo central,2019-06/07,1.0,1.0,True,True,False,True,,2822,1250,muestra,,202611
+Adrian,ADR_21,21.0,18,El Rodadero,2021-10-20,25.26482,-110.71121,22.0,superficial,intermedio,Golfo sur,2021-10,1.0,1.0,True,True,False,True,,1831,426,muestra,,202611
+Adrian,ADR_25,25.0,19;20,San Marcial ZDR,2021-10-22,25.52775,-111.00423,9.0,superficial,superficial,Golfo central,2021-10,1.0,1.0,True,True,False,True,,484,355,muestra,"duplicado del join con metadatos distintos: en la secuencia de la tabla de sitios va entre 24 (San Damián) y 26 (San Marcial, Niskin); la otra fila (San Mateo ZDR, 23/10/2021, mismas coordenadas) parece ser otra muestra con número repetido",202611
+Adrian,ADR_28,28.0,21,Las Animas,2021-10-25,25.11338,-110.50772,20.0,superficial,intermedio,Golfo sur,2021-10,1.0,1.0,True,True,False,True,,1132,497,muestra,,202611
+Adrian,ADR_29,29.0,22,"Las Animas, Niskin",2021-10-25,25.1236,-110.50605,110.0,intermedio,intermedio,Golfo sur,2021-10,1.0,1.0,True,True,False,True,,3203,1026,muestra,,202611
+Adrian,ADR_31,31.0,23,"San Mateo, Niskin",2021-10-23,25.36553,-110.96463,109.4,intermedio,intermedio,Golfo sur,2021-10,1.0,2.0,True,True,False,True,,6728,1190,muestra,,202611
+Adrian,ADR_33,33.0,24,"San Francisquito, Niskin",2021-10-28,24.83471,-110.52802,108.0,intermedio,intermedio,Golfo sur,2021-10,1.0,1.0,True,True,False,True,,5343,949,muestra,,202611
+Adrian,ADR_35,35.0,25,La Morena,2022-10-21,25.24639,-110.92087,15.0,superficial,superficial,Golfo sur,2022-10,1.0,1.0,True,True,False,True,,8941,1468,muestra,,202611
+Adrian,ADR_37,37.0,26,"Bajo Seco, San Francisquito",2022-10-26,24.80866,-110.52476,25.0,superficial,intermedio,Golfo sur,2022-10,1.0,1.0,True,True,False,True,,20557,1435,muestra,,202611
+Adrian,ADR_39,39.0,27,San Diego,2022-10-22,25.18317,-110.70998,15.0,superficial,superficial,Golfo sur,2022-10,1.0,1.0,True,True,False,True,,14683,972,muestra,,202611
+Adrian,ADR_41,41.0,28,"El Bajo, Espiritu Santo",2021-10-31,24.69787,-110.30468,25.0,superficial,intermedio,Golfo sur,2021-10,1.0,1.0,True,True,False,True,,51446,2760,muestra,,202611
+Adrian,ADR_42,42.0,29,"El Bajo,Espiritu Santo",2021-10-31,24.69787,-110.30468,50.0,intermedio,intermedio,Golfo sur,2021-10,1.0,1.0,True,True,False,True,,11842,1502,muestra,,202611
+Adrian,ADR_45,45.0,30;31,Isla Tortuga,2018-10-27,27.42648333,-111.87015,15.0,superficial,superficial,Golfo central,2018-10/11,2.0,2.0,True,True,False,True,,6177,890,muestra,duplicado del join con metadatos idénticos,202611
+Adrian,ADR_47,47.0,32;33,Jaime18,2018-07-05,27.5725,-111.6577,1000.0,profundo,profundo,Golfo central,2018-06/07,1.0,1.0,True,True,False,True,,4082,857,muestra,duplicado del join con metadatos idénticos,202611
+Adrian,ADR_49,49.0,34,Jaime18,2018-07-04,27.5725,-111.6577,10.0,superficial,superficial,Golfo central,2018-06/07,1.0,1.0,True,True,False,True,,2632,423,muestra,,202611
+Adrian,ADR_51,51.0,35,Jaime19,2019-07-13,28.50468333,-112.49635,300.0,profundo,profundo,Grandes Islas,2019-06/07,1.0,1.0,True,True,False,True,,2530,408,muestra,,202611
+Adrian,ADR_53,53.0,36,Jaime19,2019-07-13,28.03968333,-111.7826833,300.0,profundo,profundo,Grandes Islas,2019-06/07,1.0,1.0,True,True,False,True,,4017,721,muestra,,202611
+Adrian,ADR_56,56.0,37,Jaime19,2019-07-22,26.87921667,-111.36395,1000.0,profundo,profundo,Golfo central,2019-06/07,1.0,2.0,True,True,False,True,,6444,830,muestra,,202611
+Adrian,ADR_58,58.0,38,Jaime19,2019-06-27,28.59428333,-112.4324833,250.0,profundo,profundo,Grandes Islas,2019-06/07,1.0,1.0,True,True,False,True,,5881,923,muestra,,202611
+Adrian,ADR_61,61.0,39,"El Bajo, Espiritu Santo",2021-06-11,24.69787,-110.30468,25.0,superficial,intermedio,Golfo sur,2021-06,1.0,1.0,True,True,False,True,,14197,1535,muestra,,202611
+Adrian,ADR_63,63.0,40,"El Bajo, Espiritu Santo",2022-04-21,24.426,-110.184,25.0,superficial,intermedio,Golfo sur,2022-04,1.0,1.0,True,True,False,True,,11791,837,muestra,,202611
+Adrian,ADR_65,65.0,41,"Balandra, Isla Carmen",2023-05-09,26.01073,-111.10192,20.0,superficial,intermedio,Golfo central,2023-05,1.0,1.0,True,True,False,True,,17934,1186,muestra,,202611
+Adrian,ADR_67,67.0,42,"I. Monserrat, Ensenada Amarilla",2023-05-10,25.41671,-111.08195,5.0,superficial,superficial,Golfo sur,2023-05,1.0,1.0,False,True,True,True,,7610,776,muestra,,202611
+Adrian,ADR_69,69.0,43,,,,,,,,,,,,False,False,False,False,sin metadatos (SAMPLE_NUM sin fila en la tabla de sitios),20248,384,sin_metadatos,,202611
+Adrian,ADR_19,19.0,44,Isla San Ildefonso,2018-11-05,26.63483333,-111.4403833,26.0,superficial,intermedio,Golfo central,2018-10/11,1.0,1.0,True,True,False,True,,4017,579,muestra,,202611
+Adrian,ADR_32,32.0,45;46,El Pardito ZDR,2021-10-27,24.7628,-110.66371,4.0,superficial,superficial,Golfo sur,2021-10,1.0,1.0,True,True,False,True,,3905,1008,muestra,duplicado del join con metadatos idénticos,202611
+Adrian,ADR_38,38.0,47,S. Francisquito,2022-10-26,24.7944,-110.5554,81.0,intermedio,intermedio,Golfo sur,2022-10,1.0,1.0,True,True,False,True,,63828,2159,muestra,,202611
+Adrian,ADR_40,40.0,48,Frente San Diego,2022-10-23,25.13496,-110.72789,281.0,profundo,profundo,Golfo sur,2022-10,1.0,1.0,True,True,False,True,,36674,1323,muestra,,202611
+Adrian,ADR_43,43.0,49,"El Bajo, Espiritu Santo",2022-10-28,24.69787,-110.184,20.0,superficial,intermedio,Golfo sur,2022-10,1.0,1.0,True,True,False,True,,12253,1506,muestra,,202611
+Adrian,ADR_44,44.0,50,"El Bajo, Espiritu Santo",2022-10-28,24.69787,-110.184,35.0,intermedio,intermedio,Golfo sur,2022-10,1.0,1.0,True,True,False,True,,70105,2763,muestra,,202611
+Adrian,ADR_46,46.0,51;52,Jaime18,2018-07-03,27.34573333,-111.9637333,500.0,profundo,profundo,Golfo central,2018-06/07,1.0,1.0,True,True,False,True,,3660,344,muestra,"duplicado del join con metadatos distintos: el nombre del crucero es Jaime18 y la secuencia 48 (02/07), 46 (03/07), 49 (04/07), 47 (05/07) es la del crucero de 2018; la otra fila dice 07/07/2019",202611
+Adrian,ADR_50,50.0,53,San Pedro Martir Los Morritos,2019-07-11,28.371867,-112.2991,25.0,superficial,intermedio,Grandes Islas,2019-06/07,1.0,1.0,True,True,False,True,,2426,436,muestra,,202611
+Adrian,ADR_52,52.0,54,"San Pedro Nolasco, Roca Partida",2019-07-10,27.96654,-111.37181,25.0,superficial,intermedio,Golfo central,2019-06/07,1.0,1.0,True,True,False,True,,5000,726,muestra,,202611
+Adrian,ADR_54,54.0,55,Jaime19,2019-07-21,28.03968333,-111.7826833,500.0,profundo,profundo,Grandes Islas,2019-06/07,1.0,1.0,True,True,False,True,,9372,1320,muestra,,202611
+Adrian,ADR_57,57.0,56,Jaime19,2019-06-26,28.59428333,-112.4324833,10.0,superficial,superficial,Grandes Islas,2019-06/07,1.0,1.0,True,True,False,True,,11843,1221,muestra,,202611
+Adrian,ADR_59,59.0,57,San Pedro Martir Norte,2021-07-14,28.39065,-112.30057,20.0,superficial,intermedio,Grandes Islas,2021-07,1.0,1.0,True,True,False,True,,7230,1262,muestra,,202611
+Adrian,ADR_60,60.0,58;59,"San Pedro Martir Norte, Niskin",2021-07-14,28.39236,-112.33068,110.0,intermedio,intermedio,Grandes Islas,2021-07,1.0,1.0,True,True,False,True,,8311,1541,muestra,"duplicado del join con metadatos distintos: acompaña a 59 (San Pedro Mártir Norte, 20 m, mismo día); la otra fila (I. Coronado, Este, 140 m, 08/05/2023) está entre 68 y 70 y parece ser la muestra 69 con un error de captura; la 69 queda sin metadatos y se excluye",202611
+Adrian,ADR_64,64.0,60,"El Bajo, Espiritu Santo",2022-04-21,24.426,-110.184,83.0,intermedio,intermedio,Golfo sur,2022-04,1.0,1.0,True,True,False,True,,9454,732,muestra,,202611
+Adrian,ADR_66,66.0,61,"Balandra, Isla Carmen",2023-05-09,26.01073,-111.10192,240.0,profundo,profundo,Golfo central,2023-05,1.0,1.0,True,True,False,True,,7940,1006,muestra,,202611
+Adrian,ADR_68,68.0,62,"I. Monserrat, Ensenada Amarilla",2023-05-10,25.41671,-111.08195,220.0,profundo,profundo,Golfo sur,2023-05,1.0,1.0,False,True,True,True,,56673,1082,muestra,,202611
+Adrian,ADR_70,70.0,63,"Yelapa, Jalisco",2022-08-31,20.5278,-105.4567,20.0,superficial,intermedio,Entrada,2022-08,1.0,1.0,True,True,False,True,,1058,184,muestra,,202611
+Adrian,ADR_20,20.0,64,Jaime19,2019-07-22,26.87921667,-111.36395,1000.0,profundo,profundo,Golfo central,2019-06/07,2.0,2.0,True,True,False,True,,15942,1397,muestra,,202611
+Adrian,ADR_22,22.0,65,"El Rodadero, Niskin",2021-10-20,25.26074,-110.69651,108.0,intermedio,intermedio,Golfo sur,2021-10,1.0,1.0,True,True,False,True,,12039,1109,muestra,,202611
+Adrian,ADR_23,23.0,66,San Damian,2021-10-21,25.58483,-111.12927,19.0,superficial,intermedio,Golfo central,2021-10,1.0,1.0,True,True,False,True,,4498,891,muestra,,202611
+Adrian,ADR_24,24.0,67,"San Damian, Niskin",2021-10-21,25.590005,-111.11633,108.0,intermedio,intermedio,Golfo central,2021-10,1.0,1.0,True,True,False,True,,378,205,muestra,,202611
+Adrian,ADR_26,26.0,68,"San Marcial, Niskin",2021-10-22,25.519987,-110.98534,78.6,intermedio,intermedio,Golfo central,2021-10,1.0,1.0,True,True,False,True,,2189,862,muestra,,202611
+Adrian,ADR_27,27.0,69,"San Mateo, Niskin",2021-10-23,25.36553,-110.96463,109.4,intermedio,intermedio,Golfo sur,2021-10,2.0,2.0,True,True,False,True,,8721,1854,muestra,,202611
+Adrian,ADR_30,30.0,70,Los Nidos,2021-10-24,25.27544,-110.93343,7.0,superficial,superficial,Golfo sur,2021-10,1.0,1.0,True,True,False,True,,7864,2134,muestra,,202611
+Adrian,ADR_34,34.0,71,"El portugues, Niskin",2021-10-26,24.744931,-110.65793,105.0,intermedio,intermedio,Golfo sur,2021-10,1.0,1.0,True,True,False,True,,8259,1627,muestra,,202611
+Adrian,ADR_36,36.0,72,"Bajo Seco a San Mateo, Cerca S. Mateo",2022-10-20,25.3892,-110.9311,380.0,profundo,profundo,Golfo sur,2022-10,1.0,1.0,True,True,False,True,,8990,1077,muestra,,202611
+Adrian,ADR_48,48.0,73,Jaime18,2018-07-02,27.34573333,-111.9637333,10.0,superficial,superficial,Golfo central,2018-06/07,1.0,1.0,True,True,False,True,,1473,376,muestra,,202611
+Adrian,ADR_55,55.0,74,Jaime19,2019-07-04,26.87921667,-111.36395,10.0,superficial,superficial,Golfo central,2019-06/07,1.0,1.0,True,True,False,True,,4859,831,muestra,,202611
+Adrian,ADR_62,62.0,75,"El Bajo, Espiritu Santo",2021-06-11,24.69787,-110.30468,50.0,intermedio,intermedio,Golfo sur,2021-06,1.0,1.0,True,True,False,True,,6654,1064,muestra,,202611
+Adrian,ADR_71,71.0,76,"Yelapa, Jalisco",2021-05-01,20.5278,-105.4567,20.0,superficial,intermedio,Entrada,2021-05,1.0,1.0,True,True,False,True,,79628,1823,muestra,,202611
+Adrian,ADR_74,74.0,77,"Isla Ceralvo, Blanquzal",2023-05-17,24.11,-109.78,60.0,intermedio,intermedio,Golfo sur,2023-05,1.0,1.0,True,True,False,True,,29480,199,muestra,,202611
+Adrian,ADR_75,75.0,78,"Isla Ceralvo, Los Piles, Punta Este",2023-05-18,24.26,-109.85,64.0,intermedio,intermedio,Golfo sur,2023-05,1.0,1.0,True,True,False,True,,32365,277,muestra,,202611
+Adrian,ADR_72,72.0,79,"Yelapa, Jalisco",2021-05-01,20.5278,-105.4567,50.0,intermedio,intermedio,Entrada,2021-05,1.0,1.0,True,True,False,True,,31319,1141,muestra,,202611
+Adrian,ADR_73,73.0,80,"Isla Ceralvo, Punta Sur",2023-05-17,24.14,-109.8,15.0,superficial,superficial,Golfo sur,2023-05,1.0,1.0,True,True,False,True,,36969,1725,muestra,,202611
+Adrian,ADR_76,76.0,81,Punta Maldonado,2023-02-09,16.31123,-98.6985,20.0,superficial,intermedio,fuera,2023-02,1.0,1.0,False,False,False,False,fuera del polígono del golfo,4483,136,muestra,,202611
+Adrian,ADR_77,77.0,82,Punta Maldonado,2023-02-09,16.31123,-98.6985,36.0,intermedio,intermedio,fuera,2023-02,1.0,1.0,False,False,False,False,fuera del polígono del golfo,10023,970,muestra,,202611
+Adrian,ADR_79,79.0,83,Punta Maldonado,2023-02-10,16.28531,-98.59162,36.0,intermedio,intermedio,fuera,2023-02,1.0,1.0,False,False,False,False,fuera del polígono del golfo,9730,755,muestra,,202611
+Adrian,ADR_81,81.0,84,,,,,,,,,,,,False,False,False,False,sin metadatos (SAMPLE_NUM sin fila en la tabla de sitios),14154,1454,sin_metadatos,,202611
+Adrian,ADR_78,78.0,85,Punta Maldonado,2023-02-10,16.28531,-98.59162,20.0,superficial,intermedio,fuera,2023-02,1.0,1.0,False,False,False,False,fuera del polígono del golfo,7161,670,muestra,,202611
+Adrian,ADR_80,80.0,86,Punta Maldonado,2023-02-11,16.31155,-98.60235,20.0,superficial,intermedio,fuera,2023-02,1.0,1.0,False,False,False,False,fuera del polígono del golfo,18394,1567,muestra,,202611
+Mac_loughlin,MAC_01.PLO,,,Puerto Lobos,2016-11-11,30.22188,-112.96634,3.0,superficial,superficial,Alto Golfo,2016-10/11,1.0,1.0,True,True,False,True,,694108,4372,muestra,fecha corregida: serial de Excel con día y mes invertidos,202611
+Mac_loughlin,MAC_02.PLI,,,Puerto Libertad,2016-11-11,29.90258,-112.7291,4.6,superficial,superficial,Grandes Islas,2016-10/11,1.0,1.0,True,True,False,True,,692700,5205,muestra,fecha corregida: serial de Excel con día y mes invertidos,202611
+Mac_loughlin,MAC_03.SLG,,,San Luis Gonzaga,2016-11-10,29.80552,-114.37281,8.2,superficial,superficial,Grandes Islas,2016-10/11,1.0,1.0,True,True,False,True,,749483,4981,muestra,fecha corregida: serial de Excel con día y mes invertidos,202611
+Mac_loughlin,MAC_04.AGU1,,,I. Angel de la Guarda NO,2016-11-09,29.55492,-113.55855,10.7,superficial,superficial,Grandes Islas,2016-10/11,1.0,1.0,True,True,False,True,,829954,6270,muestra,fecha corregida: serial de Excel con día y mes invertidos,202611
+Mac_loughlin,MAC_05.AGU2,,,I. Angel de la Guarda NE,2016-11-09,29.55194,-113.51441,14.6,superficial,superficial,Grandes Islas,2016-10/11,1.0,1.0,True,True,False,True,,711464,6224,muestra,fecha corregida: serial de Excel con día y mes invertidos,202611
+Mac_loughlin,MAC_06.PAT,,,I. Patos,2016-11-12,29.26635,-112.46409,8.5,superficial,superficial,Grandes Islas,2016-10/11,1.0,1.0,True,True,False,True,,773707,5024,muestra,fecha corregida: serial de Excel con día y mes invertidos,202611
+Mac_loughlin,MAC_07.LOR,,,I. San Lorenzo,2016-11-08,28.58472,-112.75922,15.2,superficial,intermedio,Grandes Islas,2016-10/11,1.0,1.0,True,True,False,True,,687140,5429,muestra,fecha corregida: serial de Excel con día y mes invertidos,202611
+Mac_loughlin,MAC_08.SPM,,,I. San Pedro Martir,2016-11-07,28.38201,-112.29588,13.1,superficial,superficial,Grandes Islas,2016-10/11,1.0,1.0,True,True,False,True,,684644,5190,muestra,fecha corregida: serial de Excel con día y mes invertidos,202611
+Mac_loughlin,MAC_09.SPN,,,I. San Pedro Nolasco,2016-11-06,27.96585,-111.37097,20.1,superficial,intermedio,Golfo central,2016-10/11,1.0,1.0,True,True,False,True,,672986,5139,muestra,fecha corregida: serial de Excel con día y mes invertidos,202611
+Mac_loughlin,MAC_10.TOR,,,I. Tortuga,2016-11-04,27.43053,-111.86171,16.8,superficial,intermedio,Golfo central,2016-10/11,1.0,1.0,True,True,False,True,,813975,5644,muestra,fecha corregida: serial de Excel con día y mes invertidos,202611
+Mac_loughlin,MAC_11.MAR,,,I. San Marcos,2016-11-04,27.26016,-112.08899,7.6,superficial,superficial,Golfo central,2016-10/11,1.0,1.0,True,True,False,True,,842743,5545,muestra,fecha corregida: serial de Excel con día y mes invertidos,202611
+Mac_loughlin,MAC_12.PUL,,,Punta Pulpito,2016-11-03,26.51492,-111.44327,4.3,superficial,superficial,Golfo central,2016-10/11,1.0,1.0,True,True,False,True,,763653,5930,muestra,fecha corregida: serial de Excel con día y mes invertidos,202611
+Mac_loughlin,MAC_13.CAR,,,I. Carmen,2016-11-02,26.01657,-111.16914,6.4,superficial,superficial,Golfo central,2016-10/11,1.0,1.0,True,True,False,True,,862995,6415,muestra,fecha corregida: serial de Excel con día y mes invertidos,202611
+Mac_loughlin,MAC_14.DAN,,,I.Danzante,2016-11-01,25.81281,-111.25526,12.8,superficial,superficial,Golfo central,2016-10/11,1.0,1.0,True,True,False,True,,840174,6124,muestra,fecha corregida: serial de Excel con día y mes invertidos,202611
+Mac_loughlin,MAC_15.MON,,,I. Monserrat,2016-11-01,25.74411,-111.04932,7.3,superficial,superficial,Golfo central,2016-10/11,1.0,1.0,True,True,False,True,,608960,5061,muestra,fecha corregida: serial de Excel con día y mes invertidos,202611
+Mac_loughlin,MAC_16.CAT,,,I. Catalana,2016-10-31,25.71534,-110.7756,11.9,superficial,superficial,Golfo central,2016-10/11,1.0,1.0,True,True,False,True,,706628,4886,muestra,fecha de texto M/D/AAAA,202611
+Mac_loughlin,MAC_17.MAT,,,I. San Mateo,2016-10-31,25.37902,-110.99271,7.9,superficial,superficial,Golfo sur,2016-10/11,1.0,1.0,True,True,False,True,,754530,4867,muestra,fecha de texto M/D/AAAA,202611
+Mac_loughlin,MAC_18.CRU,,,I. Santa Cruz,2016-10-30,25.31262,-110.68939,10.7,superficial,superficial,Golfo sur,2016-10/11,1.0,1.0,True,True,False,True,,843280,5535,muestra,fecha de texto M/D/AAAA,202611
+Mac_loughlin,MAC_19.DIE,,,I. San Diego,2016-10-30,25.20403,-110.6949,4.6,superficial,superficial,Golfo sur,2016-10/11,1.0,1.0,True,True,False,True,,876993,5786,muestra,fecha de texto M/D/AAAA,202611
+Mac_loughlin,MAC_20.POR,,,El Portugues,2016-10-29,24.74921,-110.67361,5.5,superficial,superficial,Golfo sur,2016-10/11,1.0,1.0,True,True,False,True,,512062,3918,muestra,fecha de texto M/D/AAAA,202611

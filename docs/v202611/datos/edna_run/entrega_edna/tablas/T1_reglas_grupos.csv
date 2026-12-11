@@ -1,0 +1,11 @@
+regla,grupo_destino,terminos,nota,Adrian_otus,Adrian_lecturas,Mac_loughlin_otus,Mac_loughlin_lecturas,product_version
+PROKAR,PROKAR,Cyanobacteria; Cyanobacteriota; Cyanophyceae,Cianobacterias; con 18S se espera 0,0,0,0,0,202611
+SYNDIN,NO_FOTO (Syndiniales),Syndiniales; Syndiniophyceae,Parásitos (Syndiniales); van a NO_FOTO y se reportan aparte,857,42607,7331,2161548,202611
+DIATO,DIATO,Bacillariophyta; Bacillariophyceae; Mediophyceae; Coscinodiscophyceae; Fragilariophyceae,Diatomeas (Fragilariophyceae es clase de Bacillariophyta),554,26818,2286,599187,202611
+DINO,DINO,Dinophyceae,"Dinoflagelados, excluyendo Syndiniales",3875,164848,12410,3560587,202611
+HAPTO,HAPTO,Haptophyta; Prymnesiophyceae; Pavlovophyceae,Haptofitas (no incluye Centroplasthelida),75,3897,1277,311791,202611
+GREEN,GREEN,Chlorophyta; Mamiellophyceae; Prasinophyceae; Prasinodermophyta; Chloropicophyceae; Pyramimonadophyceae; Nephroselmidophyceae; Pycnococcaceae,Algas verdes (Chlorophyta),399,11049,3019,1579069,202611
+HET_CRYPTO,NO_FOTO,Goniomonadaceae; Goniomonas; Cyathomonadacea,Criptofitas heterótrofas (Goniomonas): van a NO_FOTO,14,554,62,5996,202611
+OTROS_FOTO,OTROS_FOTO,Cryptophyceae; Cryptophyta; Pelagophyceae; Dictyochophyceae; Chrysophyceae; Bolidophyceae; Raphidophyceae; Rhodophyta,Otros fotosintéticos de la lista del prompt,330,15249,2447,757671,202611
+NO_FOTO,NO_FOTO,(todo lo demás),"metazoos, ciliados, Rhizaria, hongos, Syndiniales, linajes sin resolver, etc.",10612,653540,25964,8113874,202611
+DINO_het (sensibilidad),DINO -> se resta en DINO_auto,Protoperidinium; Protoperidiniaceae; Diplopsalis; Diplopsalopsis; Diplopsalidaceae; Oblea; Preperidinium; Archaeperidinium; Noctiluca; Noctilucales; Noctilucaceae; Pronoctiluca; Kofoidinium; Kofoidiniaceae; Spatulodinium; Gyrodinium; Warnowia; Warnowiaceae; Nematodinium; Erythropsidinium; Proterythropsis; Greuetodinium; Polykrikos; Polykrikaceae; Oxyrrhis; Oxyrrhinaceae; Oxyrrhinales; Pfiesteria; Pfiesteriaceae; Luciella; Cryptoperidiniopsis; Paulsenella; Amyloodinium; Blastodinium; Blastodiniaceae; Blastodiniales; Chytriodinium; Dissodinium; Phalacroma; Crypthecodinium; Abedinium,dinoflagelados heterótrofos o parásitos conocidos; géneros mixótrofos no se marcan,402,16625,506,170896,202611

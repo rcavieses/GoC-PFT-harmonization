@@ -1,0 +1,8 @@
+filtro,registros,product_version
+0. Registros en el archivo,190650,202611
+1. Con fecha válida,188325,202611
+2. Fecha entre 2000 y 2024,188325,202611
+3. Asignados a un grupo de productores primarios,45198,202611
+4. ... y en estrato superficial (1-26 m),21762,202611
+5. ... y fuera de 'Pacífico Sur',20088,202611
+6. ... y en meses con PFT satelital (jul-2002 a dic-2024),20088,202611

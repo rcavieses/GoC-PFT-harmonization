@@ -1,0 +1,838 @@
+fuente,agrupacion,nivel,grupo,umbral_lecturas,k,n,frecuencia,ic95_inf,ic95_sup,product_version
+Adrian,todas,todas,DIATO,>0,74,74,1.0,0.9506484964,1.0,202611
+Adrian,todas,todas,DINO,>0,74,74,1.0,0.9506484964,1.0,202611
+Adrian,todas,todas,DINO_auto,>0,74,74,1.0,0.9506484964,1.0,202611
+Adrian,todas,todas,FOTO,>0,74,74,1.0,0.9506484964,1.0,202611
+Adrian,todas,todas,GREEN,>0,74,74,1.0,0.9506484964,1.0,202611
+Adrian,todas,todas,HAPTO,>0,67,74,0.9054054054,0.8173754241,0.9534206541,202611
+Adrian,todas,todas,OTROS_FOTO,>0,74,74,1.0,0.9506484964,1.0,202611
+Adrian,todas,todas,PROKAR,>0,0,74,0.0,0.0,0.04935150357,202611
+Adrian,todas,todas,SYNDIN,>0,74,74,1.0,0.9506484964,1.0,202611
+Mac_loughlin,todas,todas,DIATO,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,DINO,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,DINO_auto,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,FOTO,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,GREEN,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,HAPTO,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,OTROS_FOTO,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,PROKAR,>0,0,20,0.0,0.0,0.1611301255,202611
+Mac_loughlin,todas,todas,SYNDIN,>0,20,20,1.0,0.8388698745,1.0,202611
+Adrian,estrato,intermedio,DIATO,>0,21,21,1.0,0.8453561767,1.0,202611
+Adrian,estrato,profundo,DIATO,>0,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,DIATO,>0,36,36,1.0,0.9035781696,1.0,202611
+Adrian,estrato,intermedio,DINO,>0,21,21,1.0,0.8453561767,1.0,202611
+Adrian,estrato,profundo,DINO,>0,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,DINO,>0,36,36,1.0,0.9035781696,1.0,202611
+Adrian,estrato,intermedio,DINO_auto,>0,21,21,1.0,0.8453561767,1.0,202611
+Adrian,estrato,profundo,DINO_auto,>0,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,DINO_auto,>0,36,36,1.0,0.9035781696,1.0,202611
+Adrian,estrato,intermedio,FOTO,>0,21,21,1.0,0.8453561767,1.0,202611
+Adrian,estrato,profundo,FOTO,>0,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,FOTO,>0,36,36,1.0,0.9035781696,1.0,202611
+Adrian,estrato,intermedio,GREEN,>0,21,21,1.0,0.8453561767,1.0,202611
+Adrian,estrato,profundo,GREEN,>0,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,GREEN,>0,36,36,1.0,0.9035781696,1.0,202611
+Adrian,estrato,intermedio,HAPTO,>0,20,21,0.9523809524,0.7733018341,0.9915442305,202611
+Adrian,estrato,profundo,HAPTO,>0,14,17,0.8235294118,0.5897007098,0.9380898629,202611
+Adrian,estrato,superficial,HAPTO,>0,33,36,0.9166666667,0.7817298972,0.9712519107,202611
+Adrian,estrato,intermedio,OTROS_FOTO,>0,21,21,1.0,0.8453561767,1.0,202611
+Adrian,estrato,profundo,OTROS_FOTO,>0,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,OTROS_FOTO,>0,36,36,1.0,0.9035781696,1.0,202611
+Adrian,estrato,intermedio,PROKAR,>0,0,21,0.0,0.0,0.1546438233,202611
+Adrian,estrato,profundo,PROKAR,>0,0,17,0.0,0.0,0.1843236604,202611
+Adrian,estrato,superficial,PROKAR,>0,0,36,0.0,0.0,0.09642183045,202611
+Adrian,estrato,intermedio,SYNDIN,>0,21,21,1.0,0.8453561767,1.0,202611
+Adrian,estrato,profundo,SYNDIN,>0,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,SYNDIN,>0,36,36,1.0,0.9035781696,1.0,202611
+Mac_loughlin,estrato,superficial,DIATO,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,DINO,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,DINO_auto,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,FOTO,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,GREEN,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,HAPTO,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,OTROS_FOTO,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,PROKAR,>0,0,20,0.0,0.0,0.1611301255,202611
+Mac_loughlin,estrato,superficial,SYNDIN,>0,20,20,1.0,0.8388698745,1.0,202611
+Adrian,estrato15,intermedio,DIATO,>0,39,39,1.0,0.9103301464,1.0,202611
+Adrian,estrato15,profundo,DIATO,>0,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,DIATO,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,estrato15,intermedio,DINO,>0,39,39,1.0,0.9103301464,1.0,202611
+Adrian,estrato15,profundo,DINO,>0,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,DINO,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,estrato15,intermedio,DINO_auto,>0,39,39,1.0,0.9103301464,1.0,202611
+Adrian,estrato15,profundo,DINO_auto,>0,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,DINO_auto,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,estrato15,intermedio,FOTO,>0,39,39,1.0,0.9103301464,1.0,202611
+Adrian,estrato15,profundo,FOTO,>0,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,FOTO,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,estrato15,intermedio,GREEN,>0,39,39,1.0,0.9103301464,1.0,202611
+Adrian,estrato15,profundo,GREEN,>0,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,GREEN,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,estrato15,intermedio,HAPTO,>0,36,39,0.9230769231,0.7967862687,0.9734930859,202611
+Adrian,estrato15,profundo,HAPTO,>0,14,17,0.8235294118,0.5897007098,0.9380898629,202611
+Adrian,estrato15,superficial,HAPTO,>0,17,18,0.9444444444,0.742422002,0.9901250642,202611
+Adrian,estrato15,intermedio,OTROS_FOTO,>0,39,39,1.0,0.9103301464,1.0,202611
+Adrian,estrato15,profundo,OTROS_FOTO,>0,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,OTROS_FOTO,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,estrato15,intermedio,PROKAR,>0,0,39,0.0,0.0,0.0896698536,202611
+Adrian,estrato15,profundo,PROKAR,>0,0,17,0.0,0.0,0.1843236604,202611
+Adrian,estrato15,superficial,PROKAR,>0,0,18,0.0,0.0,0.1758845506,202611
+Adrian,estrato15,intermedio,SYNDIN,>0,39,39,1.0,0.9103301464,1.0,202611
+Adrian,estrato15,profundo,SYNDIN,>0,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,SYNDIN,>0,18,18,1.0,0.8241154494,1.0,202611
+Mac_loughlin,estrato15,intermedio,DIATO,>0,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,DIATO,>0,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,DINO,>0,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,DINO,>0,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,DINO_auto,>0,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,DINO_auto,>0,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,FOTO,>0,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,FOTO,>0,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,GREEN,>0,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,GREEN,>0,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,HAPTO,>0,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,HAPTO,>0,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,OTROS_FOTO,>0,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,OTROS_FOTO,>0,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,PROKAR,>0,0,3,0.0,0.0,0.5615060804,202611
+Mac_loughlin,estrato15,superficial,PROKAR,>0,0,17,0.0,0.0,0.1843236604,202611
+Mac_loughlin,estrato15,intermedio,SYNDIN,>0,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,SYNDIN,>0,17,17,1.0,0.8156763396,1.0,202611
+Adrian,banda,Entrada,DIATO,>0,3,3,1.0,0.4384939196,1.0,202611
+Adrian,banda,Golfo central,DIATO,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,banda,Golfo sur,DIATO,>0,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,DIATO,>0,24,24,1.0,0.8620194242,1.0,202611
+Adrian,banda,Entrada,DINO,>0,3,3,1.0,0.4384939196,1.0,202611
+Adrian,banda,Golfo central,DINO,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,banda,Golfo sur,DINO,>0,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,DINO,>0,24,24,1.0,0.8620194242,1.0,202611
+Adrian,banda,Entrada,DINO_auto,>0,3,3,1.0,0.4384939196,1.0,202611
+Adrian,banda,Golfo central,DINO_auto,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,banda,Golfo sur,DINO_auto,>0,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,DINO_auto,>0,24,24,1.0,0.8620194242,1.0,202611
+Adrian,banda,Entrada,FOTO,>0,3,3,1.0,0.4384939196,1.0,202611
+Adrian,banda,Golfo central,FOTO,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,banda,Golfo sur,FOTO,>0,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,FOTO,>0,24,24,1.0,0.8620194242,1.0,202611
+Adrian,banda,Entrada,GREEN,>0,3,3,1.0,0.4384939196,1.0,202611
+Adrian,banda,Golfo central,GREEN,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,banda,Golfo sur,GREEN,>0,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,GREEN,>0,24,24,1.0,0.8620194242,1.0,202611
+Adrian,banda,Entrada,HAPTO,>0,2,3,0.6666666667,0.2076549551,0.9385096847,202611
+Adrian,banda,Golfo central,HAPTO,>0,16,18,0.8888888889,0.6719975513,0.9689811315,202611
+Adrian,banda,Golfo sur,HAPTO,>0,28,29,0.9655172414,0.8282410894,0.9938869434,202611
+Adrian,banda,Grandes Islas,HAPTO,>0,21,24,0.875,0.6899571185,0.9565574496,202611
+Adrian,banda,Entrada,OTROS_FOTO,>0,3,3,1.0,0.4384939196,1.0,202611
+Adrian,banda,Golfo central,OTROS_FOTO,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,banda,Golfo sur,OTROS_FOTO,>0,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,OTROS_FOTO,>0,24,24,1.0,0.8620194242,1.0,202611
+Adrian,banda,Entrada,PROKAR,>0,0,3,0.0,0.0,0.5615060804,202611
+Adrian,banda,Golfo central,PROKAR,>0,0,18,0.0,0.0,0.1758845506,202611
+Adrian,banda,Golfo sur,PROKAR,>0,0,29,0.0,0.0,0.1169735945,202611
+Adrian,banda,Grandes Islas,PROKAR,>0,0,24,0.0,0.0,0.1379805758,202611
+Adrian,banda,Entrada,SYNDIN,>0,3,3,1.0,0.4384939196,1.0,202611
+Adrian,banda,Golfo central,SYNDIN,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,banda,Golfo sur,SYNDIN,>0,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,SYNDIN,>0,24,24,1.0,0.8620194242,1.0,202611
+Mac_loughlin,banda,Alto Golfo,DIATO,>0,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,DIATO,>0,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,DIATO,>0,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,DIATO,>0,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,DINO,>0,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,DINO,>0,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,DINO,>0,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,DINO,>0,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,DINO_auto,>0,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,DINO_auto,>0,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,DINO_auto,>0,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,DINO_auto,>0,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,FOTO,>0,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,FOTO,>0,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,FOTO,>0,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,FOTO,>0,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,GREEN,>0,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,GREEN,>0,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,GREEN,>0,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,GREEN,>0,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,HAPTO,>0,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,HAPTO,>0,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,HAPTO,>0,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,HAPTO,>0,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,OTROS_FOTO,>0,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,OTROS_FOTO,>0,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,OTROS_FOTO,>0,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,OTROS_FOTO,>0,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,PROKAR,>0,0,1,0.0,0.0,0.7934567085,202611
+Mac_loughlin,banda,Golfo central,PROKAR,>0,0,8,0.0,0.0,0.3244156195,202611
+Mac_loughlin,banda,Golfo sur,PROKAR,>0,0,4,0.0,0.0,0.4899000204,202611
+Mac_loughlin,banda,Grandes Islas,PROKAR,>0,0,7,0.0,0.0,0.354338843,202611
+Mac_loughlin,banda,Alto Golfo,SYNDIN,>0,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,SYNDIN,>0,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,SYNDIN,>0,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,SYNDIN,>0,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,DIATO,>0,10,10,1.0,0.7224598312,1.0,202611
+Adrian,crucero,2018-10/11,DIATO,>0,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,DIATO,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,crucero,2021-05,DIATO,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,DIATO,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,DIATO,>0,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,DIATO,>0,16,16,1.0,0.8063865817,1.0,202611
+Adrian,crucero,2022-04,DIATO,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,DIATO,>0,1,1,1.0,0.2065432915,1.0,202611
+Adrian,crucero,2022-10,DIATO,>0,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,DIATO,>0,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,DINO,>0,10,10,1.0,0.7224598312,1.0,202611
+Adrian,crucero,2018-10/11,DINO,>0,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,DINO,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,crucero,2021-05,DINO,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,DINO,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,DINO,>0,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,DINO,>0,16,16,1.0,0.8063865817,1.0,202611
+Adrian,crucero,2022-04,DINO,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,DINO,>0,1,1,1.0,0.2065432915,1.0,202611
+Adrian,crucero,2022-10,DINO,>0,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,DINO,>0,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,DINO_auto,>0,10,10,1.0,0.7224598312,1.0,202611
+Adrian,crucero,2018-10/11,DINO_auto,>0,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,DINO_auto,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,crucero,2021-05,DINO_auto,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,DINO_auto,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,DINO_auto,>0,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,DINO_auto,>0,16,16,1.0,0.8063865817,1.0,202611
+Adrian,crucero,2022-04,DINO_auto,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,DINO_auto,>0,1,1,1.0,0.2065432915,1.0,202611
+Adrian,crucero,2022-10,DINO_auto,>0,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,DINO_auto,>0,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,FOTO,>0,10,10,1.0,0.7224598312,1.0,202611
+Adrian,crucero,2018-10/11,FOTO,>0,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,FOTO,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,crucero,2021-05,FOTO,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,FOTO,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,FOTO,>0,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,FOTO,>0,16,16,1.0,0.8063865817,1.0,202611
+Adrian,crucero,2022-04,FOTO,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,FOTO,>0,1,1,1.0,0.2065432915,1.0,202611
+Adrian,crucero,2022-10,FOTO,>0,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,FOTO,>0,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,GREEN,>0,10,10,1.0,0.7224598312,1.0,202611
+Adrian,crucero,2018-10/11,GREEN,>0,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,GREEN,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,crucero,2021-05,GREEN,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,GREEN,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,GREEN,>0,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,GREEN,>0,16,16,1.0,0.8063865817,1.0,202611
+Adrian,crucero,2022-04,GREEN,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,GREEN,>0,1,1,1.0,0.2065432915,1.0,202611
+Adrian,crucero,2022-10,GREEN,>0,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,GREEN,>0,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,HAPTO,>0,8,10,0.8,0.4901568467,0.943319052,202611
+Adrian,crucero,2018-10/11,HAPTO,>0,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,HAPTO,>0,17,18,0.9444444444,0.742422002,0.9901250642,202611
+Adrian,crucero,2021-05,HAPTO,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,HAPTO,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,HAPTO,>0,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,HAPTO,>0,13,16,0.8125,0.5699064013,0.9340852123,202611
+Adrian,crucero,2022-04,HAPTO,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,HAPTO,>0,0,1,0.0,0.0,0.7934567085,202611
+Adrian,crucero,2022-10,HAPTO,>0,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,HAPTO,>0,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,OTROS_FOTO,>0,10,10,1.0,0.7224598312,1.0,202611
+Adrian,crucero,2018-10/11,OTROS_FOTO,>0,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,OTROS_FOTO,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,crucero,2021-05,OTROS_FOTO,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,OTROS_FOTO,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,OTROS_FOTO,>0,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,OTROS_FOTO,>0,16,16,1.0,0.8063865817,1.0,202611
+Adrian,crucero,2022-04,OTROS_FOTO,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,OTROS_FOTO,>0,1,1,1.0,0.2065432915,1.0,202611
+Adrian,crucero,2022-10,OTROS_FOTO,>0,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,OTROS_FOTO,>0,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,PROKAR,>0,0,10,0.0,0.0,0.2775401688,202611
+Adrian,crucero,2018-10/11,PROKAR,>0,0,3,0.0,0.0,0.5615060804,202611
+Adrian,crucero,2019-06/07,PROKAR,>0,0,18,0.0,0.0,0.1758845506,202611
+Adrian,crucero,2021-05,PROKAR,>0,0,2,0.0,0.0,0.6576280471,202611
+Adrian,crucero,2021-06,PROKAR,>0,0,2,0.0,0.0,0.6576280471,202611
+Adrian,crucero,2021-07,PROKAR,>0,0,5,0.0,0.0,0.4344914948,202611
+Adrian,crucero,2021-10,PROKAR,>0,0,16,0.0,0.0,0.1936134183,202611
+Adrian,crucero,2022-04,PROKAR,>0,0,2,0.0,0.0,0.6576280471,202611
+Adrian,crucero,2022-08,PROKAR,>0,0,1,0.0,0.0,0.7934567085,202611
+Adrian,crucero,2022-10,PROKAR,>0,0,8,0.0,0.0,0.3244156195,202611
+Adrian,crucero,2023-05,PROKAR,>0,0,7,0.0,0.0,0.354338843,202611
+Adrian,crucero,2018-06/07,SYNDIN,>0,10,10,1.0,0.7224598312,1.0,202611
+Adrian,crucero,2018-10/11,SYNDIN,>0,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,SYNDIN,>0,18,18,1.0,0.8241154494,1.0,202611
+Adrian,crucero,2021-05,SYNDIN,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,SYNDIN,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,SYNDIN,>0,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,SYNDIN,>0,16,16,1.0,0.8063865817,1.0,202611
+Adrian,crucero,2022-04,SYNDIN,>0,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,SYNDIN,>0,1,1,1.0,0.2065432915,1.0,202611
+Adrian,crucero,2022-10,SYNDIN,>0,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,SYNDIN,>0,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,crucero,2016-10/11,DIATO,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,DINO,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,DINO_auto,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,FOTO,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,GREEN,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,HAPTO,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,OTROS_FOTO,>0,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,PROKAR,>0,0,20,0.0,0.0,0.1611301255,202611
+Mac_loughlin,crucero,2016-10/11,SYNDIN,>0,20,20,1.0,0.8388698745,1.0,202611
+Adrian,todas,todas,DIATO,>=2,74,74,1.0,0.9506484964,1.0,202611
+Adrian,todas,todas,DINO,>=2,74,74,1.0,0.9506484964,1.0,202611
+Adrian,todas,todas,DINO_auto,>=2,74,74,1.0,0.9506484964,1.0,202611
+Adrian,todas,todas,FOTO,>=2,74,74,1.0,0.9506484964,1.0,202611
+Adrian,todas,todas,GREEN,>=2,74,74,1.0,0.9506484964,1.0,202611
+Adrian,todas,todas,HAPTO,>=2,63,74,0.8513513514,0.7531029908,0.914920277,202611
+Adrian,todas,todas,OTROS_FOTO,>=2,72,74,0.972972973,0.9067052878,0.9925568034,202611
+Adrian,todas,todas,PROKAR,>=2,0,74,0.0,0.0,0.04935150357,202611
+Adrian,todas,todas,SYNDIN,>=2,74,74,1.0,0.9506484964,1.0,202611
+Mac_loughlin,todas,todas,DIATO,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,DINO,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,DINO_auto,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,FOTO,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,GREEN,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,HAPTO,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,OTROS_FOTO,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,PROKAR,>=2,0,20,0.0,0.0,0.1611301255,202611
+Mac_loughlin,todas,todas,SYNDIN,>=2,20,20,1.0,0.8388698745,1.0,202611
+Adrian,estrato,intermedio,DIATO,>=2,21,21,1.0,0.8453561767,1.0,202611
+Adrian,estrato,profundo,DIATO,>=2,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,DIATO,>=2,36,36,1.0,0.9035781696,1.0,202611
+Adrian,estrato,intermedio,DINO,>=2,21,21,1.0,0.8453561767,1.0,202611
+Adrian,estrato,profundo,DINO,>=2,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,DINO,>=2,36,36,1.0,0.9035781696,1.0,202611
+Adrian,estrato,intermedio,DINO_auto,>=2,21,21,1.0,0.8453561767,1.0,202611
+Adrian,estrato,profundo,DINO_auto,>=2,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,DINO_auto,>=2,36,36,1.0,0.9035781696,1.0,202611
+Adrian,estrato,intermedio,FOTO,>=2,21,21,1.0,0.8453561767,1.0,202611
+Adrian,estrato,profundo,FOTO,>=2,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,FOTO,>=2,36,36,1.0,0.9035781696,1.0,202611
+Adrian,estrato,intermedio,GREEN,>=2,21,21,1.0,0.8453561767,1.0,202611
+Adrian,estrato,profundo,GREEN,>=2,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,GREEN,>=2,36,36,1.0,0.9035781696,1.0,202611
+Adrian,estrato,intermedio,HAPTO,>=2,20,21,0.9523809524,0.7733018341,0.9915442305,202611
+Adrian,estrato,profundo,HAPTO,>=2,13,17,0.7647058824,0.5273775411,0.9044511093,202611
+Adrian,estrato,superficial,HAPTO,>=2,30,36,0.8333333333,0.6810888527,0.9212965937,202611
+Adrian,estrato,intermedio,OTROS_FOTO,>=2,21,21,1.0,0.8453561767,1.0,202611
+Adrian,estrato,profundo,OTROS_FOTO,>=2,16,17,0.9411764706,0.730174548,0.9895398694,202611
+Adrian,estrato,superficial,OTROS_FOTO,>=2,35,36,0.9722222222,0.8582996626,0.9950797197,202611
+Adrian,estrato,intermedio,PROKAR,>=2,0,21,0.0,0.0,0.1546438233,202611
+Adrian,estrato,profundo,PROKAR,>=2,0,17,0.0,0.0,0.1843236604,202611
+Adrian,estrato,superficial,PROKAR,>=2,0,36,0.0,0.0,0.09642183045,202611
+Adrian,estrato,intermedio,SYNDIN,>=2,21,21,1.0,0.8453561767,1.0,202611
+Adrian,estrato,profundo,SYNDIN,>=2,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,SYNDIN,>=2,36,36,1.0,0.9035781696,1.0,202611
+Mac_loughlin,estrato,superficial,DIATO,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,DINO,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,DINO_auto,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,FOTO,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,GREEN,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,HAPTO,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,OTROS_FOTO,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,PROKAR,>=2,0,20,0.0,0.0,0.1611301255,202611
+Mac_loughlin,estrato,superficial,SYNDIN,>=2,20,20,1.0,0.8388698745,1.0,202611
+Adrian,estrato15,intermedio,DIATO,>=2,39,39,1.0,0.9103301464,1.0,202611
+Adrian,estrato15,profundo,DIATO,>=2,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,DIATO,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,estrato15,intermedio,DINO,>=2,39,39,1.0,0.9103301464,1.0,202611
+Adrian,estrato15,profundo,DINO,>=2,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,DINO,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,estrato15,intermedio,DINO_auto,>=2,39,39,1.0,0.9103301464,1.0,202611
+Adrian,estrato15,profundo,DINO_auto,>=2,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,DINO_auto,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,estrato15,intermedio,FOTO,>=2,39,39,1.0,0.9103301464,1.0,202611
+Adrian,estrato15,profundo,FOTO,>=2,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,FOTO,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,estrato15,intermedio,GREEN,>=2,39,39,1.0,0.9103301464,1.0,202611
+Adrian,estrato15,profundo,GREEN,>=2,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,GREEN,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,estrato15,intermedio,HAPTO,>=2,34,39,0.8717948718,0.7329395096,0.9439726505,202611
+Adrian,estrato15,profundo,HAPTO,>=2,13,17,0.7647058824,0.5273775411,0.9044511093,202611
+Adrian,estrato15,superficial,HAPTO,>=2,16,18,0.8888888889,0.6719975513,0.9689811315,202611
+Adrian,estrato15,intermedio,OTROS_FOTO,>=2,38,39,0.9743589744,0.8681871352,0.9954594139,202611
+Adrian,estrato15,profundo,OTROS_FOTO,>=2,16,17,0.9411764706,0.730174548,0.9895398694,202611
+Adrian,estrato15,superficial,OTROS_FOTO,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,estrato15,intermedio,PROKAR,>=2,0,39,0.0,0.0,0.0896698536,202611
+Adrian,estrato15,profundo,PROKAR,>=2,0,17,0.0,0.0,0.1843236604,202611
+Adrian,estrato15,superficial,PROKAR,>=2,0,18,0.0,0.0,0.1758845506,202611
+Adrian,estrato15,intermedio,SYNDIN,>=2,39,39,1.0,0.9103301464,1.0,202611
+Adrian,estrato15,profundo,SYNDIN,>=2,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,SYNDIN,>=2,18,18,1.0,0.8241154494,1.0,202611
+Mac_loughlin,estrato15,intermedio,DIATO,>=2,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,DIATO,>=2,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,DINO,>=2,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,DINO,>=2,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,DINO_auto,>=2,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,DINO_auto,>=2,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,FOTO,>=2,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,FOTO,>=2,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,GREEN,>=2,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,GREEN,>=2,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,HAPTO,>=2,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,HAPTO,>=2,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,OTROS_FOTO,>=2,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,OTROS_FOTO,>=2,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,PROKAR,>=2,0,3,0.0,0.0,0.5615060804,202611
+Mac_loughlin,estrato15,superficial,PROKAR,>=2,0,17,0.0,0.0,0.1843236604,202611
+Mac_loughlin,estrato15,intermedio,SYNDIN,>=2,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,SYNDIN,>=2,17,17,1.0,0.8156763396,1.0,202611
+Adrian,banda,Entrada,DIATO,>=2,3,3,1.0,0.4384939196,1.0,202611
+Adrian,banda,Golfo central,DIATO,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,banda,Golfo sur,DIATO,>=2,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,DIATO,>=2,24,24,1.0,0.8620194242,1.0,202611
+Adrian,banda,Entrada,DINO,>=2,3,3,1.0,0.4384939196,1.0,202611
+Adrian,banda,Golfo central,DINO,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,banda,Golfo sur,DINO,>=2,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,DINO,>=2,24,24,1.0,0.8620194242,1.0,202611
+Adrian,banda,Entrada,DINO_auto,>=2,3,3,1.0,0.4384939196,1.0,202611
+Adrian,banda,Golfo central,DINO_auto,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,banda,Golfo sur,DINO_auto,>=2,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,DINO_auto,>=2,24,24,1.0,0.8620194242,1.0,202611
+Adrian,banda,Entrada,FOTO,>=2,3,3,1.0,0.4384939196,1.0,202611
+Adrian,banda,Golfo central,FOTO,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,banda,Golfo sur,FOTO,>=2,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,FOTO,>=2,24,24,1.0,0.8620194242,1.0,202611
+Adrian,banda,Entrada,GREEN,>=2,3,3,1.0,0.4384939196,1.0,202611
+Adrian,banda,Golfo central,GREEN,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,banda,Golfo sur,GREEN,>=2,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,GREEN,>=2,24,24,1.0,0.8620194242,1.0,202611
+Adrian,banda,Entrada,HAPTO,>=2,2,3,0.6666666667,0.2076549551,0.9385096847,202611
+Adrian,banda,Golfo central,HAPTO,>=2,14,18,0.7777777778,0.5478497355,0.9099921809,202611
+Adrian,banda,Golfo sur,HAPTO,>=2,28,29,0.9655172414,0.8282410894,0.9938869434,202611
+Adrian,banda,Grandes Islas,HAPTO,>=2,19,24,0.7916666667,0.5952915551,0.907553109,202611
+Adrian,banda,Entrada,OTROS_FOTO,>=2,2,3,0.6666666667,0.2076549551,0.9385096847,202611
+Adrian,banda,Golfo central,OTROS_FOTO,>=2,17,18,0.9444444444,0.742422002,0.9901250642,202611
+Adrian,banda,Golfo sur,OTROS_FOTO,>=2,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,OTROS_FOTO,>=2,24,24,1.0,0.8620194242,1.0,202611
+Adrian,banda,Entrada,PROKAR,>=2,0,3,0.0,0.0,0.5615060804,202611
+Adrian,banda,Golfo central,PROKAR,>=2,0,18,0.0,0.0,0.1758845506,202611
+Adrian,banda,Golfo sur,PROKAR,>=2,0,29,0.0,0.0,0.1169735945,202611
+Adrian,banda,Grandes Islas,PROKAR,>=2,0,24,0.0,0.0,0.1379805758,202611
+Adrian,banda,Entrada,SYNDIN,>=2,3,3,1.0,0.4384939196,1.0,202611
+Adrian,banda,Golfo central,SYNDIN,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,banda,Golfo sur,SYNDIN,>=2,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,SYNDIN,>=2,24,24,1.0,0.8620194242,1.0,202611
+Mac_loughlin,banda,Alto Golfo,DIATO,>=2,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,DIATO,>=2,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,DIATO,>=2,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,DIATO,>=2,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,DINO,>=2,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,DINO,>=2,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,DINO,>=2,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,DINO,>=2,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,DINO_auto,>=2,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,DINO_auto,>=2,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,DINO_auto,>=2,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,DINO_auto,>=2,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,FOTO,>=2,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,FOTO,>=2,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,FOTO,>=2,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,FOTO,>=2,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,GREEN,>=2,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,GREEN,>=2,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,GREEN,>=2,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,GREEN,>=2,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,HAPTO,>=2,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,HAPTO,>=2,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,HAPTO,>=2,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,HAPTO,>=2,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,OTROS_FOTO,>=2,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,OTROS_FOTO,>=2,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,OTROS_FOTO,>=2,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,OTROS_FOTO,>=2,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,PROKAR,>=2,0,1,0.0,0.0,0.7934567085,202611
+Mac_loughlin,banda,Golfo central,PROKAR,>=2,0,8,0.0,0.0,0.3244156195,202611
+Mac_loughlin,banda,Golfo sur,PROKAR,>=2,0,4,0.0,0.0,0.4899000204,202611
+Mac_loughlin,banda,Grandes Islas,PROKAR,>=2,0,7,0.0,0.0,0.354338843,202611
+Mac_loughlin,banda,Alto Golfo,SYNDIN,>=2,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,SYNDIN,>=2,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,SYNDIN,>=2,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,SYNDIN,>=2,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,DIATO,>=2,10,10,1.0,0.7224598312,1.0,202611
+Adrian,crucero,2018-10/11,DIATO,>=2,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,DIATO,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,crucero,2021-05,DIATO,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,DIATO,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,DIATO,>=2,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,DIATO,>=2,16,16,1.0,0.8063865817,1.0,202611
+Adrian,crucero,2022-04,DIATO,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,DIATO,>=2,1,1,1.0,0.2065432915,1.0,202611
+Adrian,crucero,2022-10,DIATO,>=2,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,DIATO,>=2,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,DINO,>=2,10,10,1.0,0.7224598312,1.0,202611
+Adrian,crucero,2018-10/11,DINO,>=2,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,DINO,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,crucero,2021-05,DINO,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,DINO,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,DINO,>=2,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,DINO,>=2,16,16,1.0,0.8063865817,1.0,202611
+Adrian,crucero,2022-04,DINO,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,DINO,>=2,1,1,1.0,0.2065432915,1.0,202611
+Adrian,crucero,2022-10,DINO,>=2,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,DINO,>=2,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,DINO_auto,>=2,10,10,1.0,0.7224598312,1.0,202611
+Adrian,crucero,2018-10/11,DINO_auto,>=2,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,DINO_auto,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,crucero,2021-05,DINO_auto,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,DINO_auto,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,DINO_auto,>=2,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,DINO_auto,>=2,16,16,1.0,0.8063865817,1.0,202611
+Adrian,crucero,2022-04,DINO_auto,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,DINO_auto,>=2,1,1,1.0,0.2065432915,1.0,202611
+Adrian,crucero,2022-10,DINO_auto,>=2,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,DINO_auto,>=2,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,FOTO,>=2,10,10,1.0,0.7224598312,1.0,202611
+Adrian,crucero,2018-10/11,FOTO,>=2,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,FOTO,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,crucero,2021-05,FOTO,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,FOTO,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,FOTO,>=2,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,FOTO,>=2,16,16,1.0,0.8063865817,1.0,202611
+Adrian,crucero,2022-04,FOTO,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,FOTO,>=2,1,1,1.0,0.2065432915,1.0,202611
+Adrian,crucero,2022-10,FOTO,>=2,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,FOTO,>=2,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,GREEN,>=2,10,10,1.0,0.7224598312,1.0,202611
+Adrian,crucero,2018-10/11,GREEN,>=2,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,GREEN,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,crucero,2021-05,GREEN,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,GREEN,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,GREEN,>=2,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,GREEN,>=2,16,16,1.0,0.8063865817,1.0,202611
+Adrian,crucero,2022-04,GREEN,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,GREEN,>=2,1,1,1.0,0.2065432915,1.0,202611
+Adrian,crucero,2022-10,GREEN,>=2,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,GREEN,>=2,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,HAPTO,>=2,7,10,0.7,0.39677322,0.8922107125,202611
+Adrian,crucero,2018-10/11,HAPTO,>=2,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,HAPTO,>=2,15,18,0.8333333333,0.6077750036,0.941635296,202611
+Adrian,crucero,2021-05,HAPTO,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,HAPTO,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,HAPTO,>=2,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,HAPTO,>=2,12,16,0.75,0.5050123107,0.8981809802,202611
+Adrian,crucero,2022-04,HAPTO,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,HAPTO,>=2,0,1,0.0,0.0,0.7934567085,202611
+Adrian,crucero,2022-10,HAPTO,>=2,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,HAPTO,>=2,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,OTROS_FOTO,>=2,9,10,0.9,0.5958436145,0.9821242505,202611
+Adrian,crucero,2018-10/11,OTROS_FOTO,>=2,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,OTROS_FOTO,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,crucero,2021-05,OTROS_FOTO,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,OTROS_FOTO,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,OTROS_FOTO,>=2,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,OTROS_FOTO,>=2,16,16,1.0,0.8063865817,1.0,202611
+Adrian,crucero,2022-04,OTROS_FOTO,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,OTROS_FOTO,>=2,0,1,0.0,0.0,0.7934567085,202611
+Adrian,crucero,2022-10,OTROS_FOTO,>=2,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,OTROS_FOTO,>=2,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,PROKAR,>=2,0,10,0.0,0.0,0.2775401688,202611
+Adrian,crucero,2018-10/11,PROKAR,>=2,0,3,0.0,0.0,0.5615060804,202611
+Adrian,crucero,2019-06/07,PROKAR,>=2,0,18,0.0,0.0,0.1758845506,202611
+Adrian,crucero,2021-05,PROKAR,>=2,0,2,0.0,0.0,0.6576280471,202611
+Adrian,crucero,2021-06,PROKAR,>=2,0,2,0.0,0.0,0.6576280471,202611
+Adrian,crucero,2021-07,PROKAR,>=2,0,5,0.0,0.0,0.4344914948,202611
+Adrian,crucero,2021-10,PROKAR,>=2,0,16,0.0,0.0,0.1936134183,202611
+Adrian,crucero,2022-04,PROKAR,>=2,0,2,0.0,0.0,0.6576280471,202611
+Adrian,crucero,2022-08,PROKAR,>=2,0,1,0.0,0.0,0.7934567085,202611
+Adrian,crucero,2022-10,PROKAR,>=2,0,8,0.0,0.0,0.3244156195,202611
+Adrian,crucero,2023-05,PROKAR,>=2,0,7,0.0,0.0,0.354338843,202611
+Adrian,crucero,2018-06/07,SYNDIN,>=2,10,10,1.0,0.7224598312,1.0,202611
+Adrian,crucero,2018-10/11,SYNDIN,>=2,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,SYNDIN,>=2,18,18,1.0,0.8241154494,1.0,202611
+Adrian,crucero,2021-05,SYNDIN,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,SYNDIN,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,SYNDIN,>=2,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,SYNDIN,>=2,16,16,1.0,0.8063865817,1.0,202611
+Adrian,crucero,2022-04,SYNDIN,>=2,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,SYNDIN,>=2,1,1,1.0,0.2065432915,1.0,202611
+Adrian,crucero,2022-10,SYNDIN,>=2,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,SYNDIN,>=2,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,crucero,2016-10/11,DIATO,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,DINO,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,DINO_auto,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,FOTO,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,GREEN,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,HAPTO,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,OTROS_FOTO,>=2,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,PROKAR,>=2,0,20,0.0,0.0,0.1611301255,202611
+Mac_loughlin,crucero,2016-10/11,SYNDIN,>=2,20,20,1.0,0.8388698745,1.0,202611
+Adrian,todas,todas,DIATO,>=10,67,74,0.9054054054,0.8173754241,0.9534206541,202611
+Adrian,todas,todas,DINO,>=10,74,74,1.0,0.9506484964,1.0,202611
+Adrian,todas,todas,DINO_auto,>=10,74,74,1.0,0.9506484964,1.0,202611
+Adrian,todas,todas,FOTO,>=10,74,74,1.0,0.9506484964,1.0,202611
+Adrian,todas,todas,GREEN,>=10,66,74,0.8918918919,0.8009095373,0.9441933383,202611
+Adrian,todas,todas,HAPTO,>=10,42,74,0.5675675676,0.4541253909,0.6743406221,202611
+Adrian,todas,todas,OTROS_FOTO,>=10,65,74,0.8783783784,0.784732091,0.9346775819,202611
+Adrian,todas,todas,PROKAR,>=10,0,74,0.0,0.0,0.04935150357,202611
+Adrian,todas,todas,SYNDIN,>=10,70,74,0.9459459459,0.8690943548,0.9787813312,202611
+Mac_loughlin,todas,todas,DIATO,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,DINO,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,DINO_auto,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,FOTO,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,GREEN,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,HAPTO,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,OTROS_FOTO,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,todas,todas,PROKAR,>=10,0,20,0.0,0.0,0.1611301255,202611
+Mac_loughlin,todas,todas,SYNDIN,>=10,20,20,1.0,0.8388698745,1.0,202611
+Adrian,estrato,intermedio,DIATO,>=10,20,21,0.9523809524,0.7733018341,0.9915442305,202611
+Adrian,estrato,profundo,DIATO,>=10,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,DIATO,>=10,30,36,0.8333333333,0.6810888527,0.9212965937,202611
+Adrian,estrato,intermedio,DINO,>=10,21,21,1.0,0.8453561767,1.0,202611
+Adrian,estrato,profundo,DINO,>=10,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,DINO,>=10,36,36,1.0,0.9035781696,1.0,202611
+Adrian,estrato,intermedio,DINO_auto,>=10,21,21,1.0,0.8453561767,1.0,202611
+Adrian,estrato,profundo,DINO_auto,>=10,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,DINO_auto,>=10,36,36,1.0,0.9035781696,1.0,202611
+Adrian,estrato,intermedio,FOTO,>=10,21,21,1.0,0.8453561767,1.0,202611
+Adrian,estrato,profundo,FOTO,>=10,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,FOTO,>=10,36,36,1.0,0.9035781696,1.0,202611
+Adrian,estrato,intermedio,GREEN,>=10,19,21,0.9047619048,0.7108541614,0.9734817912,202611
+Adrian,estrato,profundo,GREEN,>=10,14,17,0.8235294118,0.5897007098,0.9380898629,202611
+Adrian,estrato,superficial,GREEN,>=10,33,36,0.9166666667,0.7817298972,0.9712519107,202611
+Adrian,estrato,intermedio,HAPTO,>=10,17,21,0.8095238095,0.5999901346,0.9233255938,202611
+Adrian,estrato,profundo,HAPTO,>=10,5,17,0.2941176471,0.1327979387,0.5313353333,202611
+Adrian,estrato,superficial,HAPTO,>=10,20,36,0.5555555556,0.3958078732,0.7045897012,202611
+Adrian,estrato,intermedio,OTROS_FOTO,>=10,20,21,0.9523809524,0.7733018341,0.9915442305,202611
+Adrian,estrato,profundo,OTROS_FOTO,>=10,15,17,0.8823529412,0.656631575,0.96712092,202611
+Adrian,estrato,superficial,OTROS_FOTO,>=10,30,36,0.8333333333,0.6810888527,0.9212965937,202611
+Adrian,estrato,intermedio,PROKAR,>=10,0,21,0.0,0.0,0.1546438233,202611
+Adrian,estrato,profundo,PROKAR,>=10,0,17,0.0,0.0,0.1843236604,202611
+Adrian,estrato,superficial,PROKAR,>=10,0,36,0.0,0.0,0.09642183045,202611
+Adrian,estrato,intermedio,SYNDIN,>=10,20,21,0.9523809524,0.7733018341,0.9915442305,202611
+Adrian,estrato,profundo,SYNDIN,>=10,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato,superficial,SYNDIN,>=10,33,36,0.9166666667,0.7817298972,0.9712519107,202611
+Mac_loughlin,estrato,superficial,DIATO,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,DINO,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,DINO_auto,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,FOTO,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,GREEN,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,HAPTO,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,OTROS_FOTO,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,estrato,superficial,PROKAR,>=10,0,20,0.0,0.0,0.1611301255,202611
+Mac_loughlin,estrato,superficial,SYNDIN,>=10,20,20,1.0,0.8388698745,1.0,202611
+Adrian,estrato15,intermedio,DIATO,>=10,34,39,0.8717948718,0.7329395096,0.9439726505,202611
+Adrian,estrato15,profundo,DIATO,>=10,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,DIATO,>=10,16,18,0.8888888889,0.6719975513,0.9689811315,202611
+Adrian,estrato15,intermedio,DINO,>=10,39,39,1.0,0.9103301464,1.0,202611
+Adrian,estrato15,profundo,DINO,>=10,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,DINO,>=10,18,18,1.0,0.8241154494,1.0,202611
+Adrian,estrato15,intermedio,DINO_auto,>=10,39,39,1.0,0.9103301464,1.0,202611
+Adrian,estrato15,profundo,DINO_auto,>=10,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,DINO_auto,>=10,18,18,1.0,0.8241154494,1.0,202611
+Adrian,estrato15,intermedio,FOTO,>=10,39,39,1.0,0.9103301464,1.0,202611
+Adrian,estrato15,profundo,FOTO,>=10,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,FOTO,>=10,18,18,1.0,0.8241154494,1.0,202611
+Adrian,estrato15,intermedio,GREEN,>=10,34,39,0.8717948718,0.7329395096,0.9439726505,202611
+Adrian,estrato15,profundo,GREEN,>=10,14,17,0.8235294118,0.5897007098,0.9380898629,202611
+Adrian,estrato15,superficial,GREEN,>=10,18,18,1.0,0.8241154494,1.0,202611
+Adrian,estrato15,intermedio,HAPTO,>=10,26,39,0.6666666667,0.5097710432,0.7936723389,202611
+Adrian,estrato15,profundo,HAPTO,>=10,5,17,0.2941176471,0.1327979387,0.5313353333,202611
+Adrian,estrato15,superficial,HAPTO,>=10,11,18,0.6111111111,0.3861866858,0.7969500807,202611
+Adrian,estrato15,intermedio,OTROS_FOTO,>=10,33,39,0.8461538462,0.7027023013,0.9275262615,202611
+Adrian,estrato15,profundo,OTROS_FOTO,>=10,15,17,0.8823529412,0.656631575,0.96712092,202611
+Adrian,estrato15,superficial,OTROS_FOTO,>=10,17,18,0.9444444444,0.742422002,0.9901250642,202611
+Adrian,estrato15,intermedio,PROKAR,>=10,0,39,0.0,0.0,0.0896698536,202611
+Adrian,estrato15,profundo,PROKAR,>=10,0,17,0.0,0.0,0.1843236604,202611
+Adrian,estrato15,superficial,PROKAR,>=10,0,18,0.0,0.0,0.1758845506,202611
+Adrian,estrato15,intermedio,SYNDIN,>=10,36,39,0.9230769231,0.7967862687,0.9734930859,202611
+Adrian,estrato15,profundo,SYNDIN,>=10,17,17,1.0,0.8156763396,1.0,202611
+Adrian,estrato15,superficial,SYNDIN,>=10,17,18,0.9444444444,0.742422002,0.9901250642,202611
+Mac_loughlin,estrato15,intermedio,DIATO,>=10,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,DIATO,>=10,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,DINO,>=10,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,DINO,>=10,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,DINO_auto,>=10,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,DINO_auto,>=10,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,FOTO,>=10,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,FOTO,>=10,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,GREEN,>=10,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,GREEN,>=10,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,HAPTO,>=10,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,HAPTO,>=10,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,OTROS_FOTO,>=10,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,OTROS_FOTO,>=10,17,17,1.0,0.8156763396,1.0,202611
+Mac_loughlin,estrato15,intermedio,PROKAR,>=10,0,3,0.0,0.0,0.5615060804,202611
+Mac_loughlin,estrato15,superficial,PROKAR,>=10,0,17,0.0,0.0,0.1843236604,202611
+Mac_loughlin,estrato15,intermedio,SYNDIN,>=10,3,3,1.0,0.4384939196,1.0,202611
+Mac_loughlin,estrato15,superficial,SYNDIN,>=10,17,17,1.0,0.8156763396,1.0,202611
+Adrian,banda,Entrada,DIATO,>=10,2,3,0.6666666667,0.2076549551,0.9385096847,202611
+Adrian,banda,Golfo central,DIATO,>=10,13,18,0.7222222222,0.4912692245,0.8750043085,202611
+Adrian,banda,Golfo sur,DIATO,>=10,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,DIATO,>=10,23,24,0.9583333333,0.7975777375,0.9926067346,202611
+Adrian,banda,Entrada,DINO,>=10,3,3,1.0,0.4384939196,1.0,202611
+Adrian,banda,Golfo central,DINO,>=10,18,18,1.0,0.8241154494,1.0,202611
+Adrian,banda,Golfo sur,DINO,>=10,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,DINO,>=10,24,24,1.0,0.8620194242,1.0,202611
+Adrian,banda,Entrada,DINO_auto,>=10,3,3,1.0,0.4384939196,1.0,202611
+Adrian,banda,Golfo central,DINO_auto,>=10,18,18,1.0,0.8241154494,1.0,202611
+Adrian,banda,Golfo sur,DINO_auto,>=10,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,DINO_auto,>=10,24,24,1.0,0.8620194242,1.0,202611
+Adrian,banda,Entrada,FOTO,>=10,3,3,1.0,0.4384939196,1.0,202611
+Adrian,banda,Golfo central,FOTO,>=10,18,18,1.0,0.8241154494,1.0,202611
+Adrian,banda,Golfo sur,FOTO,>=10,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,FOTO,>=10,24,24,1.0,0.8620194242,1.0,202611
+Adrian,banda,Entrada,GREEN,>=10,1,3,0.3333333333,0.06149031528,0.7923450449,202611
+Adrian,banda,Golfo central,GREEN,>=10,14,18,0.7777777778,0.5478497355,0.9099921809,202611
+Adrian,banda,Golfo sur,GREEN,>=10,27,29,0.9310344828,0.780350524,0.9808791359,202611
+Adrian,banda,Grandes Islas,GREEN,>=10,24,24,1.0,0.8620194242,1.0,202611
+Adrian,banda,Entrada,HAPTO,>=10,2,3,0.6666666667,0.2076549551,0.9385096847,202611
+Adrian,banda,Golfo central,HAPTO,>=10,8,18,0.4444444444,0.245592311,0.6628393057,202611
+Adrian,banda,Golfo sur,HAPTO,>=10,19,29,0.6551724138,0.4734477651,0.8005949125,202611
+Adrian,banda,Grandes Islas,HAPTO,>=10,13,24,0.5416666667,0.3507455355,0.7210894165,202611
+Adrian,banda,Entrada,OTROS_FOTO,>=10,2,3,0.6666666667,0.2076549551,0.9385096847,202611
+Adrian,banda,Golfo central,OTROS_FOTO,>=10,15,18,0.8333333333,0.6077750036,0.941635296,202611
+Adrian,banda,Golfo sur,OTROS_FOTO,>=10,26,29,0.8965517241,0.7361455275,0.9641857596,202611
+Adrian,banda,Grandes Islas,OTROS_FOTO,>=10,22,24,0.9166666667,0.741507848,0.9768416722,202611
+Adrian,banda,Entrada,PROKAR,>=10,0,3,0.0,0.0,0.5615060804,202611
+Adrian,banda,Golfo central,PROKAR,>=10,0,18,0.0,0.0,0.1758845506,202611
+Adrian,banda,Golfo sur,PROKAR,>=10,0,29,0.0,0.0,0.1169735945,202611
+Adrian,banda,Grandes Islas,PROKAR,>=10,0,24,0.0,0.0,0.1379805758,202611
+Adrian,banda,Entrada,SYNDIN,>=10,2,3,0.6666666667,0.2076549551,0.9385096847,202611
+Adrian,banda,Golfo central,SYNDIN,>=10,17,18,0.9444444444,0.742422002,0.9901250642,202611
+Adrian,banda,Golfo sur,SYNDIN,>=10,29,29,1.0,0.8830264055,1.0,202611
+Adrian,banda,Grandes Islas,SYNDIN,>=10,22,24,0.9166666667,0.741507848,0.9768416722,202611
+Mac_loughlin,banda,Alto Golfo,DIATO,>=10,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,DIATO,>=10,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,DIATO,>=10,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,DIATO,>=10,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,DINO,>=10,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,DINO,>=10,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,DINO,>=10,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,DINO,>=10,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,DINO_auto,>=10,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,DINO_auto,>=10,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,DINO_auto,>=10,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,DINO_auto,>=10,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,FOTO,>=10,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,FOTO,>=10,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,FOTO,>=10,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,FOTO,>=10,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,GREEN,>=10,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,GREEN,>=10,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,GREEN,>=10,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,GREEN,>=10,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,HAPTO,>=10,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,HAPTO,>=10,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,HAPTO,>=10,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,HAPTO,>=10,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,OTROS_FOTO,>=10,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,OTROS_FOTO,>=10,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,OTROS_FOTO,>=10,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,OTROS_FOTO,>=10,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,banda,Alto Golfo,PROKAR,>=10,0,1,0.0,0.0,0.7934567085,202611
+Mac_loughlin,banda,Golfo central,PROKAR,>=10,0,8,0.0,0.0,0.3244156195,202611
+Mac_loughlin,banda,Golfo sur,PROKAR,>=10,0,4,0.0,0.0,0.4899000204,202611
+Mac_loughlin,banda,Grandes Islas,PROKAR,>=10,0,7,0.0,0.0,0.354338843,202611
+Mac_loughlin,banda,Alto Golfo,SYNDIN,>=10,1,1,1.0,0.2065432915,1.0,202611
+Mac_loughlin,banda,Golfo central,SYNDIN,>=10,8,8,1.0,0.6755843805,1.0,202611
+Mac_loughlin,banda,Golfo sur,SYNDIN,>=10,4,4,1.0,0.5100999796,1.0,202611
+Mac_loughlin,banda,Grandes Islas,SYNDIN,>=10,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,DIATO,>=10,8,10,0.8,0.4901568467,0.943319052,202611
+Adrian,crucero,2018-10/11,DIATO,>=10,2,3,0.6666666667,0.2076549551,0.9385096847,202611
+Adrian,crucero,2019-06/07,DIATO,>=10,17,18,0.9444444444,0.742422002,0.9901250642,202611
+Adrian,crucero,2021-05,DIATO,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,DIATO,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,DIATO,>=10,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,DIATO,>=10,14,16,0.875,0.6397666856,0.9650232507,202611
+Adrian,crucero,2022-04,DIATO,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,DIATO,>=10,0,1,0.0,0.0,0.7934567085,202611
+Adrian,crucero,2022-10,DIATO,>=10,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,DIATO,>=10,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,DINO,>=10,10,10,1.0,0.7224598312,1.0,202611
+Adrian,crucero,2018-10/11,DINO,>=10,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,DINO,>=10,18,18,1.0,0.8241154494,1.0,202611
+Adrian,crucero,2021-05,DINO,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,DINO,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,DINO,>=10,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,DINO,>=10,16,16,1.0,0.8063865817,1.0,202611
+Adrian,crucero,2022-04,DINO,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,DINO,>=10,1,1,1.0,0.2065432915,1.0,202611
+Adrian,crucero,2022-10,DINO,>=10,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,DINO,>=10,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,DINO_auto,>=10,10,10,1.0,0.7224598312,1.0,202611
+Adrian,crucero,2018-10/11,DINO_auto,>=10,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,DINO_auto,>=10,18,18,1.0,0.8241154494,1.0,202611
+Adrian,crucero,2021-05,DINO_auto,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,DINO_auto,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,DINO_auto,>=10,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,DINO_auto,>=10,16,16,1.0,0.8063865817,1.0,202611
+Adrian,crucero,2022-04,DINO_auto,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,DINO_auto,>=10,1,1,1.0,0.2065432915,1.0,202611
+Adrian,crucero,2022-10,DINO_auto,>=10,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,DINO_auto,>=10,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,FOTO,>=10,10,10,1.0,0.7224598312,1.0,202611
+Adrian,crucero,2018-10/11,FOTO,>=10,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,FOTO,>=10,18,18,1.0,0.8241154494,1.0,202611
+Adrian,crucero,2021-05,FOTO,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,FOTO,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,FOTO,>=10,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,FOTO,>=10,16,16,1.0,0.8063865817,1.0,202611
+Adrian,crucero,2022-04,FOTO,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,FOTO,>=10,1,1,1.0,0.2065432915,1.0,202611
+Adrian,crucero,2022-10,FOTO,>=10,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,FOTO,>=10,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,GREEN,>=10,8,10,0.8,0.4901568467,0.943319052,202611
+Adrian,crucero,2018-10/11,GREEN,>=10,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,GREEN,>=10,17,18,0.9444444444,0.742422002,0.9901250642,202611
+Adrian,crucero,2021-05,GREEN,>=10,1,2,0.5,0.0945286548,0.9054713452,202611
+Adrian,crucero,2021-06,GREEN,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,GREEN,>=10,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,GREEN,>=10,13,16,0.8125,0.5699064013,0.9340852123,202611
+Adrian,crucero,2022-04,GREEN,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,GREEN,>=10,0,1,0.0,0.0,0.7934567085,202611
+Adrian,crucero,2022-10,GREEN,>=10,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,GREEN,>=10,7,7,1.0,0.645661157,1.0,202611
+Adrian,crucero,2018-06/07,HAPTO,>=10,3,10,0.3,0.1077892875,0.60322678,202611
+Adrian,crucero,2018-10/11,HAPTO,>=10,2,3,0.6666666667,0.2076549551,0.9385096847,202611
+Adrian,crucero,2019-06/07,HAPTO,>=10,9,18,0.5,0.2903070396,0.7096929604,202611
+Adrian,crucero,2021-05,HAPTO,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,HAPTO,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,HAPTO,>=10,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,HAPTO,>=10,9,16,0.5625,0.3317819561,0.7690163666,202611
+Adrian,crucero,2022-04,HAPTO,>=10,1,2,0.5,0.0945286548,0.9054713452,202611
+Adrian,crucero,2022-08,HAPTO,>=10,0,1,0.0,0.0,0.7934567085,202611
+Adrian,crucero,2022-10,HAPTO,>=10,4,8,0.5,0.2152125268,0.7847874732,202611
+Adrian,crucero,2023-05,HAPTO,>=10,5,7,0.7142857143,0.3589290901,0.9177828343,202611
+Adrian,crucero,2018-06/07,OTROS_FOTO,>=10,8,10,0.8,0.4901568467,0.943319052,202611
+Adrian,crucero,2018-10/11,OTROS_FOTO,>=10,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,OTROS_FOTO,>=10,16,18,0.8888888889,0.6719975513,0.9689811315,202611
+Adrian,crucero,2021-05,OTROS_FOTO,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,OTROS_FOTO,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,OTROS_FOTO,>=10,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,OTROS_FOTO,>=10,14,16,0.875,0.6397666856,0.9650232507,202611
+Adrian,crucero,2022-04,OTROS_FOTO,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,OTROS_FOTO,>=10,0,1,0.0,0.0,0.7934567085,202611
+Adrian,crucero,2022-10,OTROS_FOTO,>=10,7,8,0.875,0.5291051942,0.9775830911,202611
+Adrian,crucero,2023-05,OTROS_FOTO,>=10,6,7,0.8571428571,0.4868654967,0.9743210441,202611
+Adrian,crucero,2018-06/07,PROKAR,>=10,0,10,0.0,0.0,0.2775401688,202611
+Adrian,crucero,2018-10/11,PROKAR,>=10,0,3,0.0,0.0,0.5615060804,202611
+Adrian,crucero,2019-06/07,PROKAR,>=10,0,18,0.0,0.0,0.1758845506,202611
+Adrian,crucero,2021-05,PROKAR,>=10,0,2,0.0,0.0,0.6576280471,202611
+Adrian,crucero,2021-06,PROKAR,>=10,0,2,0.0,0.0,0.6576280471,202611
+Adrian,crucero,2021-07,PROKAR,>=10,0,5,0.0,0.0,0.4344914948,202611
+Adrian,crucero,2021-10,PROKAR,>=10,0,16,0.0,0.0,0.1936134183,202611
+Adrian,crucero,2022-04,PROKAR,>=10,0,2,0.0,0.0,0.6576280471,202611
+Adrian,crucero,2022-08,PROKAR,>=10,0,1,0.0,0.0,0.7934567085,202611
+Adrian,crucero,2022-10,PROKAR,>=10,0,8,0.0,0.0,0.3244156195,202611
+Adrian,crucero,2023-05,PROKAR,>=10,0,7,0.0,0.0,0.354338843,202611
+Adrian,crucero,2018-06/07,SYNDIN,>=10,10,10,1.0,0.7224598312,1.0,202611
+Adrian,crucero,2018-10/11,SYNDIN,>=10,3,3,1.0,0.4384939196,1.0,202611
+Adrian,crucero,2019-06/07,SYNDIN,>=10,16,18,0.8888888889,0.6719975513,0.9689811315,202611
+Adrian,crucero,2021-05,SYNDIN,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-06,SYNDIN,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2021-07,SYNDIN,>=10,5,5,1.0,0.5655085052,1.0,202611
+Adrian,crucero,2021-10,SYNDIN,>=10,15,16,0.9375,0.7167073163,0.9888809427,202611
+Adrian,crucero,2022-04,SYNDIN,>=10,2,2,1.0,0.3423719529,1.0,202611
+Adrian,crucero,2022-08,SYNDIN,>=10,0,1,0.0,0.0,0.7934567085,202611
+Adrian,crucero,2022-10,SYNDIN,>=10,8,8,1.0,0.6755843805,1.0,202611
+Adrian,crucero,2023-05,SYNDIN,>=10,7,7,1.0,0.645661157,1.0,202611
+Mac_loughlin,crucero,2016-10/11,DIATO,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,DINO,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,DINO_auto,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,FOTO,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,GREEN,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,HAPTO,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,OTROS_FOTO,>=10,20,20,1.0,0.8388698745,1.0,202611
+Mac_loughlin,crucero,2016-10/11,PROKAR,>=10,0,20,0.0,0.0,0.1611301255,202611
+Mac_loughlin,crucero,2016-10/11,SYNDIN,>=10,20,20,1.0,0.8388698745,1.0,202611

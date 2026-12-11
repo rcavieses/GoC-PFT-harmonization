@@ -1,0 +1,154 @@
+[2026-12-11T02:28:18Z] 1 preprocess: /home/atlantis/venvs/opp_reanalisis/bin/python src/pipeline/preprocess_pft_data.py --raw /home/atlantis/datos_v202611/raw/pft_golfo_california_2000_2024_v202611.nc --out /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc
+  -> ok (131 s)
+[2026-12-11T02:30:29Z] 2 serie_cuenca: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/serie_cuenca.py --nc /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --etiqueta poligono --out /home/atlantis/datos_v202611/salidas/poligono/serie_cuenca
+  -> ok (12 s)
+[2026-12-11T02:30:41Z] 3 stl: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/stl_recortado.py --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --out /home/atlantis/datos_v202611/salidas/poligono/stl
+  -> ok (2 s)
+[2026-12-11T02:30:43Z] 4 hmm: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/hmm_semillas.py --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --original /home/atlantis/atlantis_primary_producton/ocean_primary_production/results/satellite/figures/hmm_regimen_change/DIATO_mean_hmm_states.csv --configuraciones B --forzar-figura --fig-actual /home/atlantis/datos_v202611/salidas/poligono/stl/Fig5_diatomeas_STL_HMM.png --out /home/atlantis/datos_v202611/salidas/poligono/hmm
+  -> ok (2 s)
+[2026-12-11T02:30:45Z] 5 granger_robusto: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/granger_robusto.py --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --indices /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/raw --out /home/atlantis/datos_v202611/salidas/poligono/granger_robusto
+  -> ok (2 s)
+[2026-12-11T02:30:47Z] 6 granger: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/granger_revision.py --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --indices /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/raw --prochlo-fin 2016-03 --ref-validacion  --out /home/atlantis/datos_v202611/salidas/poligono/granger
+  -> ok (3 s)
+[2026-12-11T02:30:50Z] 7 tendencias: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/tendencias_escalon_green.py --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --out /home/atlantis/datos_v202611/salidas/poligono/tendencias
+  -> ok (2 s)
+[2026-12-11T02:30:52Z] 8 enso: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/enso_fases.py --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --nino /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/raw/nino34.long.anom.csv --out /home/atlantis/datos_v202611/salidas/poligono/enso
+  -> ok (3 s)
+[2026-12-11T02:30:55Z] 9 regional: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/composicion_regional.py --raw /home/atlantis/datos_v202611/raw/pft_golfo_california_2000_2024_v202611.nc --out /home/atlantis/datos_v202611/salidas
+  -> ok (88 s)
+[2026-12-11T02:32:23Z] 10 regional_tabla: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/regional_tabla_figura.py --dir /home/atlantis/datos_v202611/salidas
+  -> ok (1 s)
+[2026-12-11T02:32:24Z] 11 edna_v1: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_auditoria.py --csv /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/insitu/taxonomy_corrected_edna.csv --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --out /home/atlantis/datos_v202611/salidas/edna_v1
+  -> ok (3 s)
+[2026-12-11T02:32:27Z] 12 edna_v2: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_auditoria.py --csv /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/insitu/taxonomy_corrected_edna_2.csv --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --out /home/atlantis/datos_v202611/salidas/edna_v2
+  -> ok (3 s)
+[2026-12-11T02:32:30Z] 13 edna_merged: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_auditoria.py --csv /home/atlantis/atlantis_db/Atlantis_data_base/data/ADN_merged_data_20251001_161630.csv --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --out /home/atlantis/datos_v202611/salidas/edna_merged
+  -> ok (12 s)
+[2026-12-11T02:32:42Z] 14 edna_det_v1: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_auditoria.py --csv /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/insitu/taxonomy_corrected_edna.csv --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --solo-detecciones --out /home/atlantis/datos_v202611/salidas/edna_detecciones/v1
+  -> ok (1 s)
+[2026-12-11T02:32:43Z] 15 edna_det_v2: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_auditoria.py --csv /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/insitu/taxonomy_corrected_edna_2.csv --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --solo-detecciones --out /home/atlantis/datos_v202611/salidas/edna_detecciones/v2
+  -> ok (3 s)
+[2026-12-11T02:32:46Z] 16 edna_det_merged: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_auditoria.py --csv /home/atlantis/atlantis_db/Atlantis_data_base/data/ADN_merged_data_20251001_161630.csv --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --solo-detecciones --out /home/atlantis/datos_v202611/salidas/edna_detecciones/merged
+  -> ok (11 s)
+[2026-12-11T02:32:57Z] 17 edna_panel: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_panel_detecciones.py --csv /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/insitu/taxonomy_corrected_edna_2.csv --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --out /home/atlantis/datos_v202611/salidas/edna_detecciones
+  -> ok (0 s)
+[2026-12-11T02:32:57Z] 18 edna_tablas: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_detecciones_tablas.py --dir /home/atlantis/datos_v202611/salidas
+  -> ok (1 s)
+[2026-12-11T02:32:58Z] 19 edna_normalizado: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_normalizado.py --csv /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/insitu/taxonomy_corrected_edna.csv --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --raw /home/atlantis/datos_v202611/raw/pft_golfo_california_2000_2024_v202611.nc --regional /home/atlantis/datos_v202611/salidas/regional_mensual.csv --out /home/atlantis/datos_v202611/salidas/poligono/edna_normalizado
+  -> ok (8 s)
+[2026-12-11T02:33:06Z] 20 procedencia: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/procedencia_mensual.py --raw /home/atlantis/datos_v202611/raw/pft_golfo_california_2000_2024_v202611.nc --nc /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --meses 2010-06 2003-01 2020-08 --out /home/atlantis/datos_v202611/salidas/procedencia
+  -> ok (3 s)
+[2026-12-11T02:33:09Z] 21 fig4_escala: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/fig4_escala.py --raw /home/atlantis/datos_v202611/raw/pft_golfo_california_2000_2024_v202611.nc --out /home/atlantis/datos_v202611/salidas/poligono/fig4
+  -> ok (34 s)
+[2026-12-11T02:33:43Z] 22 quinquenal_mapas: /home/atlantis/venvs/opp_reanalisis/bin/python src/visualization/plot_pft_quinquennial_diff.py --raw /home/atlantis/datos_v202611/raw/pft_golfo_california_2000_2024_v202611.nc --vars CHL DIATO --exigir-poligono --out /home/atlantis/datos_v202611/salidas/poligono/fig4/quinquennial_diff_publication
+  -> ok (117 s)
+[2026-12-11T02:35:40Z] 31 rev01_mascaras: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python 01_mascaras.py
+  -> ok (2 s)
+[2026-12-11T02:35:42Z] 32 rev02_pasada: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python 02_pasada_diaria.py
+  -> ok (77 s)
+[2026-12-11T02:36:59Z] 33 rev05_quinquenios: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python 05_quinquenios.py
+  -> ok (3 s)
+[2026-12-11T02:37:02Z] 34 rev06_toda_yamamoto: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python 06_toda_yamamoto.py
+  -> ok (2 s)
+[2026-12-11T02:37:04Z] 35 rev08_caso2: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python 08_caso2.py
+  -> ok (8 s)
+[2026-12-11T02:37:12Z] 36 rev03_modis_hirata: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python 03_modis_hirata.py
+  -> ok (13 s)
+[2026-12-11T02:37:25Z] 37 rev07_cobertura: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python -W ignore::RuntimeWarning 07_cobertura.py
+  -> ok (17 s)
+[2026-12-11T02:37:42Z] 38 rev09_fdr: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python -W ignore::RuntimeWarning 09_significancia_fig5.py
+  -> ok (75 s)
+[2026-12-11T02:38:57Z] 39 rev04_ambientales: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python -W ignore::RuntimeWarning 04_ambientales.py
+  -> ok (32 s)
+[2026-12-11T02:39:29Z] 40 rev10_escalones: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python 10_escalon_2018.py
+  -> FALLÓ (exit 1)
+[2026-12-11T02:40:52Z] 40 rev10_escalones: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python 10_escalon_2018.py
+  -> ok (6 s)
+[2026-12-11T02:40:58Z] 51 edna_matchup: bash /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/edna/correr_edna_v202611.sh /home/atlantis/venvs/opp_reanalisis/bin/python
+  -> FALLÓ (exit 1)
+[2026-12-11T02:41:54Z] 61 figuras: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/figuras_ingles.py --nc /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --raw /home/atlantis/datos_v202611/raw/pft_golfo_california_2000_2024_v202611.nc --salidas /home/atlantis/datos_v202611/salidas --out /home/atlantis/datos_v202611/salidas/figuras_ingles
+  -> ok (48 s)
+[2026-12-11T02:42:42Z] 71 marcar: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/99_marcar_version.py --version 202611 /home/atlantis/datos_v202611/salidas /home/atlantis/datos_v202611/revision /home/atlantis/datos_v202611/ext/derivados /home/atlantis/datos_v202611/edna_run/entrega_edna/tablas /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc
+  -> ok (0 s)
+[2026-12-11T02:42:42Z] TERMINADO
+[2026-12-11T02:50:04Z] === re-corrida completa tras reensamblar con calendario completo ===
+[2026-12-11T02:50:04Z] 1 preprocess: /home/atlantis/venvs/opp_reanalisis/bin/python src/pipeline/preprocess_pft_data.py --raw /home/atlantis/datos_v202611/raw/pft_golfo_california_2000_2024_v202611.nc --out /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc
+  -> FALLÓ (exit 1)
+[2026-12-11T02:50:23Z] === re-corrida completa (2) ===
+[2026-12-11T02:50:23Z] 1 preprocess: /home/atlantis/venvs/opp_reanalisis/bin/python src/pipeline/preprocess_pft_data.py --raw /home/atlantis/datos_v202611/raw/pft_golfo_california_2000_2024_v202611.nc --out /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --sobrescribir
+  -> ok (128 s)
+[2026-12-11T02:52:31Z] 2 serie_cuenca: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/serie_cuenca.py --nc /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --etiqueta poligono --out /home/atlantis/datos_v202611/salidas/poligono/serie_cuenca
+  -> ok (12 s)
+[2026-12-11T02:52:43Z] 3 stl: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/stl_recortado.py --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --out /home/atlantis/datos_v202611/salidas/poligono/stl
+  -> ok (1 s)
+[2026-12-11T02:52:44Z] 4 hmm: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/hmm_semillas.py --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --original /home/atlantis/atlantis_primary_producton/ocean_primary_production/results/satellite/figures/hmm_regimen_change/DIATO_mean_hmm_states.csv --configuraciones B --forzar-figura --fig-actual /home/atlantis/datos_v202611/salidas/poligono/stl/Fig5_diatomeas_STL_HMM.png --out /home/atlantis/datos_v202611/salidas/poligono/hmm
+  -> ok (2 s)
+[2026-12-11T02:52:46Z] 5 granger_robusto: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/granger_robusto.py --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --indices /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/raw --out /home/atlantis/datos_v202611/salidas/poligono/granger_robusto
+  -> ok (1 s)
+[2026-12-11T02:52:47Z] 6 granger: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/granger_revision.py --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --indices /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/raw --prochlo-fin 2016-03 --ref-validacion  --out /home/atlantis/datos_v202611/salidas/poligono/granger
+  -> ok (3 s)
+[2026-12-11T02:52:50Z] 7 tendencias: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/tendencias_escalon_green.py --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --out /home/atlantis/datos_v202611/salidas/poligono/tendencias
+  -> ok (3 s)
+[2026-12-11T02:52:53Z] 8 enso: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/enso_fases.py --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --nino /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/raw/nino34.long.anom.csv --out /home/atlantis/datos_v202611/salidas/poligono/enso
+  -> ok (3 s)
+[2026-12-11T02:52:56Z] 9 regional: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/composicion_regional.py --raw /home/atlantis/datos_v202611/raw/pft_golfo_california_2000_2024_v202611.nc --out /home/atlantis/datos_v202611/salidas
+  -> ok (88 s)
+[2026-12-11T02:54:24Z] 10 regional_tabla: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/regional_tabla_figura.py --dir /home/atlantis/datos_v202611/salidas
+  -> ok (1 s)
+[2026-12-11T02:54:25Z] 11 edna_v1: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_auditoria.py --csv /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/insitu/taxonomy_corrected_edna.csv --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --out /home/atlantis/datos_v202611/salidas/edna_v1
+  -> ok (4 s)
+[2026-12-11T02:54:29Z] 12 edna_v2: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_auditoria.py --csv /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/insitu/taxonomy_corrected_edna_2.csv --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --out /home/atlantis/datos_v202611/salidas/edna_v2
+  -> ok (2 s)
+[2026-12-11T02:54:31Z] 13 edna_merged: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_auditoria.py --csv /home/atlantis/atlantis_db/Atlantis_data_base/data/ADN_merged_data_20251001_161630.csv --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --out /home/atlantis/datos_v202611/salidas/edna_merged
+  -> ok (11 s)
+[2026-12-11T02:54:42Z] 14 edna_det_v1: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_auditoria.py --csv /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/insitu/taxonomy_corrected_edna.csv --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --solo-detecciones --out /home/atlantis/datos_v202611/salidas/edna_detecciones/v1
+  -> ok (2 s)
+[2026-12-11T02:54:44Z] 15 edna_det_v2: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_auditoria.py --csv /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/insitu/taxonomy_corrected_edna_2.csv --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --solo-detecciones --out /home/atlantis/datos_v202611/salidas/edna_detecciones/v2
+  -> ok (2 s)
+[2026-12-11T02:54:46Z] 16 edna_det_merged: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_auditoria.py --csv /home/atlantis/atlantis_db/Atlantis_data_base/data/ADN_merged_data_20251001_161630.csv --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --solo-detecciones --out /home/atlantis/datos_v202611/salidas/edna_detecciones/merged
+  -> ok (11 s)
+[2026-12-11T02:54:57Z] 17 edna_panel: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_panel_detecciones.py --csv /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/insitu/taxonomy_corrected_edna_2.csv --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --out /home/atlantis/datos_v202611/salidas/edna_detecciones
+  -> ok (1 s)
+[2026-12-11T02:54:58Z] 18 edna_tablas: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_detecciones_tablas.py --dir /home/atlantis/datos_v202611/salidas
+  -> ok (1 s)
+[2026-12-11T02:54:59Z] 19 edna_normalizado: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/edna_normalizado.py --csv /home/atlantis/atlantis_primary_producton/opp_reanalisis/data/insitu/taxonomy_corrected_edna.csv --pft /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --raw /home/atlantis/datos_v202611/raw/pft_golfo_california_2000_2024_v202611.nc --regional /home/atlantis/datos_v202611/salidas/regional_mensual.csv --out /home/atlantis/datos_v202611/salidas/poligono/edna_normalizado
+  -> ok (8 s)
+[2026-12-11T02:55:07Z] 20 procedencia: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/procedencia_mensual.py --raw /home/atlantis/datos_v202611/raw/pft_golfo_california_2000_2024_v202611.nc --nc /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --meses 2010-06 2003-01 2020-08 --out /home/atlantis/datos_v202611/salidas/procedencia
+  -> ok (3 s)
+[2026-12-11T02:55:10Z] 21 fig4_escala: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/fig4_escala.py --raw /home/atlantis/datos_v202611/raw/pft_golfo_california_2000_2024_v202611.nc --out /home/atlantis/datos_v202611/salidas/poligono/fig4
+  -> ok (32 s)
+[2026-12-11T02:55:42Z] 22 quinquenal_mapas: /home/atlantis/venvs/opp_reanalisis/bin/python src/visualization/plot_pft_quinquennial_diff.py --raw /home/atlantis/datos_v202611/raw/pft_golfo_california_2000_2024_v202611.nc --vars CHL DIATO --exigir-poligono --out /home/atlantis/datos_v202611/salidas/poligono/fig4/quinquennial_diff_publication
+  -> ok (117 s)
+[2026-12-11T02:57:39Z] 31 rev01_mascaras: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python 01_mascaras.py
+  -> ok (2 s)
+[2026-12-11T02:57:41Z] 32 rev02_pasada: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python 02_pasada_diaria.py
+  -> ok (77 s)
+[2026-12-11T02:58:58Z] 33 rev05_quinquenios: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python 05_quinquenios.py
+  -> ok (3 s)
+[2026-12-11T02:59:01Z] 34 rev06_toda_yamamoto: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python 06_toda_yamamoto.py
+  -> ok (1 s)
+[2026-12-11T02:59:02Z] 35 rev08_caso2: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python 08_caso2.py
+  -> ok (8 s)
+[2026-12-11T02:59:10Z] 36 rev03_modis_hirata: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python 03_modis_hirata.py
+  -> ok (13 s)
+[2026-12-11T02:59:23Z] 37 rev07_cobertura: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python -W ignore::RuntimeWarning 07_cobertura.py
+  -> ok (17 s)
+[2026-12-11T02:59:40Z] 38 rev09_fdr: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python -W ignore::RuntimeWarning 09_significancia_fig5.py
+  -> ok (75 s)
+[2026-12-11T03:00:55Z] 39 rev04_ambientales: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python -W ignore::RuntimeWarning 04_ambientales.py
+  -> ok (20 s)
+[2026-12-11T03:01:15Z] 40 rev10_escalones: bash -c cd /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/revision && /home/atlantis/venvs/opp_reanalisis/bin/python 10_escalon_2018.py
+  -> ok (6 s)
+[2026-12-11T03:01:21Z] 51 edna_matchup: bash /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/edna/correr_edna_v202611.sh /home/atlantis/venvs/opp_reanalisis/bin/python
+  -> FALLÓ (exit 1)
+[2026-12-11T03:37:48Z] === reanuda en 51 tras unidades de tiempo 1900 (reinicio de la VM) ===
+[2026-12-11T03:37:48Z] 51 edna_matchup: bash /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/edna/correr_edna_v202611.sh /home/atlantis/venvs/opp_reanalisis/bin/python
+  -> ok (20 s)
+[2026-12-11T03:38:08Z] 61 figuras: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/reanalysis/figuras_ingles.py --nc /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc --raw /home/atlantis/datos_v202611/raw/pft_golfo_california_2000_2024_v202611.nc --salidas /home/atlantis/datos_v202611/salidas --out /home/atlantis/datos_v202611/salidas/figuras_ingles
+  -> ok (21 s)
+[2026-12-11T03:38:29Z] 71 marcar: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/99_marcar_version.py --version 202611 /home/atlantis/datos_v202611/salidas /home/atlantis/datos_v202611/revision /home/atlantis/datos_v202611/ext/derivados /home/atlantis/datos_v202611/edna_run/entrega_edna/tablas /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc
+  -> FALLÓ (exit 1)
+[2026-12-11T03:39:21Z] === reintento de 71 tras paso 3 ===
+[2026-12-11T03:39:21Z] 71 marcar: /home/atlantis/venvs/opp_reanalisis/bin/python /home/atlantis/atlantis_primary_producton/opp_v202611/manuscript/v202611/99_marcar_version.py --version 202611 /home/atlantis/datos_v202611/salidas /home/atlantis/datos_v202611/revision /home/atlantis/datos_v202611/ext/derivados /home/atlantis/datos_v202611/edna_run/entrega_edna/tablas /home/atlantis/datos_v202611/processed/pft_monthly_statistics_poligono_v202611.nc
+  -> ok (1 s)
+[2026-12-11T03:39:22Z] TERMINADO

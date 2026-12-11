@@ -1,0 +1,139 @@
+{
+ "5 grupos ponderada 2002-2024": {
+  "DIATO": 26.23,
+  "DINO": 6.58,
+  "GREEN": 33.96,
+  "HAPTO": 21.85,
+  "PROKAR": 11.39
+ },
+ "5 grupos media de % mensuales 2002-2024": {
+  "DIATO": 23.16,
+  "DINO": 6.63,
+  "GREEN": 34.19,
+  "HAPTO": 22.61,
+  "PROKAR": 13.41
+ },
+ "tamaños ponderada 2002-2024": {
+  "MICRO": 32.8,
+  "NANO": 21.85,
+  "PICO": 45.35
+ },
+ "tamaños media de % mensuales 2002-2024": {
+  "MICRO": 29.78,
+  "NANO": 22.61,
+  "PICO": 47.61
+ },
+ "5 grupos ponderada jul2002-2011": {
+  "DIATO": 28.11,
+  "DINO": 5.86,
+  "GREEN": 33.76,
+  "HAPTO": 20.71,
+  "PROKAR": 11.55
+ },
+ "5 grupos media de % mensuales jul2002-2011": {
+  "DIATO": 24.58,
+  "DINO": 5.9,
+  "GREEN": 33.86,
+  "HAPTO": 21.46,
+  "PROKAR": 14.2
+ },
+ "tamaños ponderada jul2002-2011": {
+  "MICRO": 33.97,
+  "NANO": 20.71,
+  "PICO": 45.32
+ },
+ "tamaños media de % mensuales jul2002-2011": {
+  "MICRO": 30.48,
+  "NANO": 21.46,
+  "PICO": 48.06
+ },
+ "5 grupos ponderada 2017-2024": {
+  "DIATO": 26.1,
+  "DINO": 7.45,
+  "GREEN": 34.41,
+  "HAPTO": 22.26,
+  "PROKAR": 9.78
+ },
+ "5 grupos media de % mensuales 2017-2024": {
+  "DIATO": 23.84,
+  "DINO": 7.34,
+  "GREEN": 34.84,
+  "HAPTO": 22.82,
+  "PROKAR": 11.17
+ },
+ "tamaños ponderada 2017-2024": {
+  "MICRO": 33.55,
+  "NANO": 22.26,
+  "PICO": 44.19
+ },
+ "tamaños media de % mensuales 2017-2024": {
+  "MICRO": 31.18,
+  "NANO": 22.82,
+  "PICO": 46.01
+ },
+ "5 grupos ponderada quinquenio 2000-2004": {
+  "DIATO": 27.57,
+  "DINO": 5.51,
+  "GREEN": 34.43,
+  "HAPTO": 20.63,
+  "PROKAR": 11.87
+ },
+ "5 grupos ponderada quinquenio 2005-2009": {
+  "DIATO": 28.6,
+  "DINO": 6.05,
+  "GREEN": 33.03,
+  "HAPTO": 20.79,
+  "PROKAR": 11.53
+ },
+ "5 grupos ponderada quinquenio 2010-2014": {
+  "DIATO": 24.83,
+  "DINO": 6.51,
+  "GREEN": 33.84,
+  "HAPTO": 22.42,
+  "PROKAR": 12.4
+ },
+ "5 grupos ponderada quinquenio 2015-2019": {
+  "DIATO": 22.27,
+  "DINO": 7.16,
+  "GREEN": 35.27,
+  "HAPTO": 23.33,
+  "PROKAR": 11.97
+ },
+ "5 grupos ponderada quinquenio 2020-2024": {
+  "DIATO": 27.36,
+  "DINO": 7.47,
+  "GREEN": 33.77,
+  "HAPTO": 22.05,
+  "PROKAR": 9.35
+ },
+ "PROCHLO/PROKAR medias": {
+  "2002-07..2015-12": 0.51,
+  "2016": 0.555,
+  "2017..2024": 0.514
+ },
+ "meses PROCHLO>PROKAR por año": {
+  "2002": 1,
+  "2003": 0,
+  "2004": 0,
+  "2005": 0,
+  "2006": 0,
+  "2007": 0,
+  "2008": 0,
+  "2009": 0,
+  "2010": 0,
+  "2011": 0,
+  "2012": 0,
+  "2013": 0,
+  "2014": 0,
+  "2015": 0,
+  "2016": 0,
+  "2017": 0,
+  "2018": 0,
+  "2019": 0,
+  "2020": 0,
+  "2021": 0,
+  "2022": 0,
+  "2023": 0,
+  "2024": 0
+ }
+}

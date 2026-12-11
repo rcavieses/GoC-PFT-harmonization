@@ -1,0 +1,56 @@
+configuracion,grupo,mes,registros,satelite,zonas,registros_PacificoSur,product_version
+original,Diatomeas,2016-01-01,128,0.1024569496512413,sin_columna_zona,0,202611
+original,Diatomeas,2016-02-01,55,0.1344055980443954,sin_columna_zona,0,202611
+original,Diatomeas,2016-03-01,82,0.0819657742977142,sin_columna_zona,0,202611
+original,Diatomeas,2016-04-01,123,0.0996275916695594,sin_columna_zona,0,202611
+original,Diatomeas,2016-06-01,39,0.0320794768631458,sin_columna_zona,0,202611
+original,Diatomeas,2016-07-01,93,0.0285466071218252,sin_columna_zona,0,202611
+original,Diatomeas,2016-08-01,119,0.0243710931390523,sin_columna_zona,0,202611
+original,Diatomeas,2016-09-01,283,0.0287277530878782,sin_columna_zona,0,202611
+original,Diatomeas,2016-10-01,327,0.0276941154152154,sin_columna_zona,0,202611
+original,Diatomeas,2016-11-01,269,0.0503995493054389,sin_columna_zona,0,202611
+original,Diatomeas,2016-12-01,128,0.0760927125811576,sin_columna_zona,0,202611
+original,Dinoflagelados,2016-01-01,166,0.0283542089164257,sin_columna_zona,0,202611
+original,Dinoflagelados,2016-02-01,138,0.0315337069332599,sin_columna_zona,0,202611
+original,Dinoflagelados,2016-03-01,118,0.0273144729435443,sin_columna_zona,0,202611
+original,Dinoflagelados,2016-04-01,137,0.0239122584462165,sin_columna_zona,0,202611
+original,Dinoflagelados,2016-06-01,58,0.0160741675645113,sin_columna_zona,0,202611
+original,Dinoflagelados,2016-07-01,59,0.0150446482002735,sin_columna_zona,0,202611
+original,Dinoflagelados,2016-08-01,61,0.0138808153569698,sin_columna_zona,0,202611
+original,Dinoflagelados,2016-09-01,199,0.0162535198032856,sin_columna_zona,0,202611
+original,Dinoflagelados,2016-10-01,547,0.0144392140209674,sin_columna_zona,0,202611
+original,Dinoflagelados,2016-11-01,129,0.020140241831541,sin_columna_zona,0,202611
+original,Dinoflagelados,2016-12-01,50,0.0256920959800481,sin_columna_zona,0,202611
+original,Clorofitas,2016-01-01,367,0.1604100614786148,sin_columna_zona,0,202611
+original,Clorofitas,2016-02-01,140,0.1628166139125824,sin_columna_zona,0,202611
+original,Clorofitas,2016-03-01,150,0.1363583505153656,sin_columna_zona,0,202611
+original,Clorofitas,2016-04-01,340,0.1100349202752113,sin_columna_zona,0,202611
+original,Clorofitas,2016-06-01,200,0.1031842157244682,sin_columna_zona,0,202611
+original,Clorofitas,2016-07-01,164,0.0935413837432861,sin_columna_zona,0,202611
+original,Clorofitas,2016-08-01,116,0.0883687362074852,sin_columna_zona,0,202611
+original,Clorofitas,2016-09-01,308,0.0961682051420211,sin_columna_zona,0,202611
+original,Clorofitas,2016-10-01,917,0.0893427729606628,sin_columna_zona,0,202611
+original,Clorofitas,2016-11-01,573,0.1200247779488563,sin_columna_zona,0,202611
+original,Clorofitas,2016-12-01,210,0.1448058485984802,sin_columna_zona,0,202611
+original,Haptofitas,2016-01-01,53,0.1152956783771514,sin_columna_zona,0,202611
+original,Haptofitas,2016-02-01,24,0.1143425777554512,sin_columna_zona,0,202611
+original,Haptofitas,2016-03-01,26,0.1001494377851486,sin_columna_zona,0,202611
+original,Haptofitas,2016-04-01,30,0.0788274332880973,sin_columna_zona,0,202611
+original,Haptofitas,2016-06-01,17,0.0673827603459358,sin_columna_zona,0,202611
+original,Haptofitas,2016-07-01,21,0.0673498809337616,sin_columna_zona,0,202611
+original,Haptofitas,2016-08-01,22,0.0631320849061012,sin_columna_zona,0,202611
+original,Haptofitas,2016-09-01,60,0.0708009824156761,sin_columna_zona,0,202611
+original,Haptofitas,2016-10-01,133,0.0630382671952247,sin_columna_zona,0,202611
+original,Haptofitas,2016-11-01,44,0.0795023143291473,sin_columna_zona,0,202611
+original,Haptofitas,2016-12-01,13,0.0951957777142524,sin_columna_zona,0,202611
+original,Clorofila total,2016-01-01,715,0.8443628549575806,sin_columna_zona,0,202611
+original,Clorofila total,2016-02-01,358,0.9655307531356812,sin_columna_zona,0,202611
+original,Clorofila total,2016-03-01,376,0.7802857756614685,sin_columna_zona,0,202611
+original,Clorofila total,2016-04-01,630,0.7901223301887512,sin_columna_zona,0,202611
+original,Clorofila total,2016-06-01,314,0.513154923915863,sin_columna_zona,0,202611
+original,Clorofila total,2016-07-01,337,0.4308465719223022,sin_columna_zona,0,202611
+original,Clorofila total,2016-08-01,319,0.4273394644260406,sin_columna_zona,0,202611
+original,Clorofila total,2016-09-01,850,0.5075756311416626,sin_columna_zona,0,202611
+original,Clorofila total,2016-10-01,1928,0.5537683963775635,sin_columna_zona,0,202611
+original,Clorofila total,2016-11-01,1015,0.9523419141769408,sin_columna_zona,0,202611
+original,Clorofila total,2016-12-01,401,0.978326678276062,sin_columna_zona,0,202611
